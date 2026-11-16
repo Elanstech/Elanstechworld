@@ -278,7 +278,7 @@ ${scripts({ extra: extraScripts })}
 `;
 }
 
-// Ad landing pages: no menu, no footer links — the only ways out are the form and the phone number.
+// Ad landing pages: no full menu, so the form and phone number stay the focus — but the logo, a header link and the footer lead to the main site.
 export function landingPage({ meta, body }) {
   const year = new Date().getFullYear();
   return `${head({ robots: 'noindex, follow', ...meta })}
@@ -286,11 +286,12 @@ export function landingPage({ meta, body }) {
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header" id="top">
   <div class="wrap site-header__in">
-    <span class="brand">
+    <a class="brand" href="/" aria-label="${esc(SITE.name)} home">
       <img src="/assets/images/etw-logo.webp?v=${LOGO_V}" alt="" width="58" height="54">
       <span class="brand__name">Elan's Tech World<small>Full-service studio, Queens NYC</small></span>
-    </span>
+    </a>
     <div class="site-header__actions">
+      <a class="lp-site-link" href="/">Visit our full site</a>
       <a class="btn btn--sun btn--sm" href="tel:${SITE.tel}">Call ${SITE.phone}</a>
     </div>
   </div>
@@ -301,7 +302,7 @@ ${body}
 <footer class="lp-foot">
   <div class="wrap lp-foot__in">
     <p>© ${year} Elan's Tech World · Rego Park, Queens, NY · <a href="tel:${SITE.tel}">${SITE.phone}</a></p>
-    <p><a href="/privacy/">Privacy policy</a></p>
+    <p class="lp-foot__nav"><a href="/">Home</a><a href="/services/">Services</a><a href="/portfolio/">Work</a><a href="/whyus/">Why us</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy policy</a></p>
   </div>
 </footer>
 ${scripts()}

@@ -75,11 +75,12 @@ export function landing(l) {
       <p>Real client sites, each designed from a blank page — logo, colors and every line of code.</p>
     </div>
     <ul class="lp-work__grid">
-      ${work.map(p => `<li><figure>
+      ${work.map(p => `<li><a href="/portfolio/${p.slug}/"><figure>
         <span class="lp-shot">${shotImg(p, 'hero', { sizes: '(min-width: 900px) 30vw, 92vw', alt: `${p.name} website designed by Elan's Tech World` })}</span>
         <figcaption><b>${esc(p.name)}</b><span>${esc(p.type)}, ${esc(p.location)}</span></figcaption>
-      </figure></li>`).join('\n      ')}
+      </figure></a></li>`).join('\n      ')}
     </ul>
+    <p class="lp-work__more"><a class="link-arrow" href="/portfolio/">See all ${allProjects.length} projects</a><a class="link-arrow" href="/services/">See everything we do</a></p>
   </div>
 </section>
 
