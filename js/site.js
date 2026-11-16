@@ -409,12 +409,13 @@
   });
 
   /* ── Tracking: no-ops until a Google tag is set in scripts/layout.mjs ── */
+  const sent = new Set();
   const track = (name, params = {}) => {
     try {
       if (typeof window.gtag !== 'function') return;
       gtag('event', name, params);
       const sendTo = window.ETW_CONV?.[name === 'lead_form_submit' ? 'lead' : name === 'phone_click' ? 'call' : ''];
-      if (sendTo) gtag('event', 'conversion', { send_to: sendTo });
+      if (sendTo && !sent.has(sendTo)) { sent.add(sendTo); gtag('event', 'conversion', { send_to: sendTo }); }   // once per page view
     } catch { /* never let tracking break the page */ }
   };
   document.addEventListener('click', e => {

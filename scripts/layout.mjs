@@ -20,7 +20,7 @@ export const SITE = {
   gaId: '',
   adsId: 'AW-16749251365',                 // Google Ads account 643-106-9894
   adsLeadLabel: 'v6_ECKmF57kdEKWW1bI-',     // conversion "Website lead form"
-  adsCallLabel: '',
+  adsCallLabel: 'Q-phCOHM57kdEKWW1bI-',     // conversion "Site call click"
 };
 
 // Google tag (Analytics + Ads). site.js sends lead_form_submit / phone_click through it.
