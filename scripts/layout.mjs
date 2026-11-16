@@ -13,6 +13,26 @@ export const SITE = {
   instagramHandle: '@elan_tech_world',
   area: 'Rego Park, Queens, NY',
   priceFrom: '$2,000',
+  // Tracking. Leave blank until the accounts exist — nothing loads while these are empty.
+  //   gaId:         Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'
+  //   adsId:        Google Ads tag ID, e.g. 'AW-1234567890'
+  //   adsLeadLabel: conversion label for a submitted form, adsCallLabel: for a tap on the phone number
+  gaId: '',
+  adsId: '',
+  adsLeadLabel: '',
+  adsCallLabel: '',
+};
+
+// Google tag (Analytics + Ads). site.js sends lead_form_submit / phone_click through it.
+const tagSnippet = () => {
+  const ids = [SITE.gaId, SITE.adsId].filter(Boolean);
+  if (!ids.length) return '';
+  const conv = {
+    lead: SITE.adsId && SITE.adsLeadLabel ? `${SITE.adsId}/${SITE.adsLeadLabel}` : '',
+    call: SITE.adsId && SITE.adsCallLabel ? `${SITE.adsId}/${SITE.adsCallLabel}` : '',
+  };
+  return `<script async src="https://www.googletagmanager.com/gtag/js?id=${ids[0]}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ids.map(id => `gtag('config','${id}');`).join('')}window.ETW_CONV=${JSON.stringify(conv)};</script>`;
 };
 
 // Filled in by build.mjs so the header/footer can list every service and project.
@@ -44,7 +64,13 @@ export const businessSchema = () => ({
   image: `${SITE.origin}/assets/images/og-image.jpg`,
   telephone: '+1-929-417-6819',
   email: SITE.email,
-  founder: { '@type': 'Person', name: SITE.founder },
+  founder: { '@type': 'Person', name: SITE.founder, jobTitle: 'Founder' },
+  slogan: 'Your whole online presence, run by one team.',
+  contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+1-929-417-6819', email: SITE.email, areaServed: 'US-NY', availableLanguage: ['English'] },
+  makesOffer: [
+    { '@type': 'Offer', name: 'Business website design', price: '2000', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: 2000, priceCurrency: 'USD' }, url: `${SITE.origin}/services/web-design/` },
+    { '@type': 'Offer', name: 'Online store design', price: '3500', priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: 3500, priceCurrency: 'USD' }, url: `${SITE.origin}/services/web-design/` },
+  ],
   address: { '@type': 'PostalAddress', addressLocality: 'Rego Park', addressRegion: 'NY', postalCode: '11374', addressCountry: 'US' },
   geo: { '@type': 'GeoCoordinates', latitude: 40.7264, longitude: -73.8616 },
   areaServed: [
@@ -74,7 +100,7 @@ const NAV = [
   { href: '/contact/', label: 'Contact', key: 'contact' },
 ];
 
-export function head({ title, description, path, image, schema = [], preload = [], extraHead = '' }) {
+export function head({ title, description, path, image, schema = [], preload = [], extraHead = '', robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }) {
   const url = `${SITE.origin}${path}`;
   const og = bust(image || `${SITE.origin}/assets/images/og-image.jpg`);
   return `<!doctype html>
@@ -85,7 +111,7 @@ export function head({ title, description, path, image, schema = [], preload = [
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${url}">
-<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="robots" content="${robots}">
 <meta name="theme-color" content="#fbf8f2">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(SITE.name)}">
@@ -114,6 +140,7 @@ export function head({ title, description, path, image, schema = [], preload = [
 ${preload.map(p => `<link rel="preload" as="image" href="${p.href}"${p.srcset ? ` imagesrcset="${p.srcset}" imagesizes="${p.sizes || '100vw'}"` : ''} fetchpriority="high">`).join('\n')}
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
 ${extraHead}
+${tagSnippet()}
 </head>`;
 }
 
@@ -246,6 +273,38 @@ ${body}
 </main>
 ${footer()}
 ${scripts({ extra: extraScripts })}
+</body>
+</html>
+`;
+}
+
+// Ad landing pages: no menu, no footer links — the only ways out are the form and the phone number.
+export function landingPage({ meta, body }) {
+  const year = new Date().getFullYear();
+  return `${head({ robots: 'noindex, follow', ...meta })}
+<body class="is-landing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="top">
+  <div class="wrap site-header__in">
+    <span class="brand">
+      <img src="/assets/images/etw-logo.webp?v=${LOGO_V}" alt="" width="58" height="54">
+      <span class="brand__name">Elan's Tech World<small>Full-service studio, Queens NYC</small></span>
+    </span>
+    <div class="site-header__actions">
+      <a class="btn btn--sun btn--sm" href="tel:${SITE.tel}">Call ${SITE.phone}</a>
+    </div>
+  </div>
+</header>
+<main id="main">
+${body}
+</main>
+<footer class="lp-foot">
+  <div class="wrap lp-foot__in">
+    <p>© ${year} Elan's Tech World · Rego Park, Queens, NY · <a href="tel:${SITE.tel}">${SITE.phone}</a></p>
+    <p><a href="/privacy/">Privacy policy</a></p>
+  </div>
+</footer>
+${scripts()}
 </body>
 </html>
 `;

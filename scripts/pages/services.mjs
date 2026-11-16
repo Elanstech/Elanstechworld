@@ -82,6 +82,14 @@ ${groups.map((g, gi) => `<section class="svc-group${gi % 2 ? ' svc-group--tint' 
   });
 }
 
+// "From $2,000" style rows become real prices search engines and AI assistants can read.
+const pricedOffers = s => s.price.map(([k, v]) => {
+  const m = /^From \$([\d,]+)$/.exec(v);
+  if (!m) return null;
+  const n = Number(m[1].replace(/,/g, ''));
+  return { '@type': 'Offer', name: k, price: String(n), priceCurrency: 'USD', priceSpecification: { '@type': 'PriceSpecification', minPrice: n, priceCurrency: 'USD' }, url: `${SITE.origin}/services/${s.slug}/` };
+}).filter(Boolean);
+
 export function servicePage(s) {
   const { services, allProjects } = DATA;
   const work = (s.work || []).map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
@@ -97,6 +105,7 @@ export function servicePage(s) {
       provider: { '@id': businessId, '@type': 'ProfessionalService', name: SITE.name },
       areaServed: AREAS.map(a => ({ '@type': 'Place', name: a })),
       hasOfferCatalog: { '@type': 'OfferCatalog', name: s.name, itemListElement: s.includes.map(i => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: i } })) },
+      ...(pricedOffers(s).length ? { offers: pricedOffers(s) } : {}),
     },
     faqSchema(s.faqs),
     breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Services', path: '/services/' }, { name: s.name, path: `/services/${s.slug}/` }]),

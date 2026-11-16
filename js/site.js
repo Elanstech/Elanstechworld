@@ -408,26 +408,42 @@
     }));
   });
 
-  /* ── Contact form (FormSubmit) ── */
-  const form = $('#contactForm');
-  if (form) {
+  /* ── Tracking: no-ops until a Google tag is set in scripts/layout.mjs ── */
+  const track = (name, params = {}) => {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      gtag('event', name, params);
+      const sendTo = window.ETW_CONV?.[name === 'lead_form_submit' ? 'lead' : name === 'phone_click' ? 'call' : ''];
+      if (sendTo) gtag('event', 'conversion', { send_to: sendTo });
+    } catch { /* never let tracking break the page */ }
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) track(a.href.startsWith('tel:') ? 'phone_click' : 'email_click', { page: location.pathname });
+  });
+
+  /* ── Contact + landing-page forms (FormSubmit) ── */
+  $$('#contactForm, form[data-lead-form]').forEach(form => {
     const statusEl = $('.form__status', form);
+    const btn = $('button[type="submit"]', form);
+    const btnLabel = btn.textContent;
     form.addEventListener('submit', async e => {
       e.preventDefault();
       statusEl.className = 'form__status';
       const required = $$('[required]', form);
       let bad = null;
       required.forEach(f => { const ok = f.value.trim() && f.checkValidity(); f.classList.toggle('is-invalid', !ok); if (!ok && !bad) bad = f; });
-      if (bad) { statusEl.textContent = bad.type === 'email' ? 'Please enter a valid email address.' : 'Please fill in your name, email and a short message.'; statusEl.classList.add('is-err'); bad.focus(); return; }
+      if (bad) { statusEl.textContent = bad.type === 'email' ? 'Please enter a valid email address.' : 'Please fill in the highlighted fields.'; statusEl.classList.add('is-err'); bad.focus(); return; }
       const fd = new FormData(form);
       if (fd.get('_honey')) return;
+      const val = k => fd.get(k) || '';
       const payload = {
-        name: fd.get('name'), email: fd.get('email'), phone: fd.get('phone'), business: fd.get('business'),
-        website: fd.get('website'), budget: fd.get('budget'), needs: fd.getAll('needs').join(', '), message: fd.get('message'),
-        _subject: `New project inquiry — ${fd.get('name')}${fd.get('business') ? ` (${fd.get('business')})` : ''}`,
-        _template: 'table', _captcha: 'false', _replyto: fd.get('email'),
+        name: val('name'), email: val('email'), phone: val('phone'), business: val('business'),
+        website: val('website'), budget: val('budget'), needs: fd.getAll('needs').join(', '), message: val('message'),
+        page: location.pathname,
+        _subject: `${form.dataset.subject || 'New project inquiry'} — ${val('name')}${val('business') ? ` (${val('business')})` : ''}`,
+        _template: 'table', _captcha: 'false', _replyto: val('email'),
       };
-      const btn = $('button[type="submit"]', form);
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
         const r = await fetch('https://formsubmit.co/ajax/elan@elanstechworld.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
@@ -437,11 +453,12 @@
         statusEl.textContent = `Thanks, ${first} — your message is in. Elan will reply personally, usually the same day.`;
         statusEl.classList.add('is-ok');
         form.classList.add('is-sent');
+        track('lead_form_submit', { page: location.pathname });
       } catch {
         statusEl.innerHTML = 'Your message didn\'t send. Please call or text <a href="tel:+19294176819">(929) 417-6819</a> or email <a href="mailto:elan@elanstechworld.com">elan@elanstechworld.com</a>.';
         statusEl.classList.add('is-err');
-        btn.disabled = false; btn.textContent = 'Send message';
+        btn.disabled = false; btn.textContent = btnLabel;
       }
     });
-  }
+  });
 })();

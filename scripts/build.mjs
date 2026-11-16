@@ -9,6 +9,8 @@ import { homePage } from './pages/home.mjs';
 import { portfolioIndex, caseStudy } from './pages/portfolio.mjs';
 import { whyUsPage, contactPage, notFoundPage, privacyPage } from './pages/static.mjs';
 import { servicesIndex, servicePage } from './pages/services.mjs';
+import { LANDINGS, landing } from './pages/landing.mjs';
+import { HOME_FAQS } from './pages/home.mjs';
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/portfolio.json'), 'utf8'));
 const allProjects = data.projects.filter(p => !p.hidden);
@@ -46,6 +48,7 @@ write('privacy/index.html', privacyPage());
 write('portfolio/index.html', portfolioIndex());
 allProjects.forEach(p => write(`portfolio/${p.slug}/index.html`, caseStudy(p)));
 write('404.html', notFoundPage());
+LANDINGS.forEach(l => write(`${l.path.slice(1)}index.html`, landing(l)));
 
 // Remove generated folders for projects/services no longer in the JSON.
 for (const [dir, list] of [['portfolio', allProjects], ['services', services]]) {
@@ -70,6 +73,46 @@ ${urls.map(([u, pr]) => {
   return `  <url>\n    <loc>${SITE.origin}${u}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${pr}</priority>${p ? img(p) : ''}\n  </url>`;
 }).join('\n')}
 </urlset>
+`);
+
+// robots.txt — search engines and AI assistants are all welcome; only build files are off limits.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'CCBot'];
+const rules = 'Allow: /\nDisallow: /scripts/\nDisallow: /data/';
+write('robots.txt', `User-agent: *\n${rules}\n\n# AI search and assistants: explicitly allowed.\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\n${rules}\n\nSitemap: ${SITE.origin}/sitemap.xml\n`);
+
+// llms.txt — a plain-language summary AI assistants can read in one request.
+const priceLine = x => x.price.map(([k, v, t]) => `${k}: ${v}${t ? ` (${t})` : ''}`).join('; ');
+write('llms.txt', `# ${SITE.name}
+
+> Full-service creative and digital studio in Rego Park, Queens, New York City. One team for a local business's whole online presence: website design, SEO and Google Ads, Google Business Profile, Instagram filming and management, video, logo design and branding, print, signs and property management systems.
+
+- Location: ${SITE.area} 11374. Serves all five NYC boroughs (Queens, Brooklyn, Manhattan, the Bronx, Staten Island) and Long Island, in person or over video.
+- Phone / text: ${SITE.phone}
+- Email: ${SITE.email}
+- Instagram: ${SITE.instagram}
+- Founder: ${SITE.founder}
+- Pricing: business websites from ${SITE.priceFrom}; online stores from $3,500; everything else is a fixed quote after a free 30-minute call.
+- Best for: small and local businesses in New York — medical and wellness practices, therapists, med spas, salons, accountants, real estate and property managers.
+
+## Services
+
+${services.map(x => `- [${x.name}](${SITE.origin}/services/${x.slug}/): ${x.description} Pricing — ${priceLine(x)}.`).join('\n')}
+
+## Client work
+
+${allProjects.map(p => `- [${p.name}](${SITE.origin}/portfolio/${p.slug}/): ${p.type}, ${p.location}. ${p.summary}`).join('\n')}
+
+## Common questions
+
+${HOME_FAQS.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}
+
+## Pages
+
+- [Home](${SITE.origin}/)
+- [All services](${SITE.origin}/services/)
+- [Portfolio](${SITE.origin}/portfolio/)
+- [Why us](${SITE.origin}/whyus/)
+- [Contact — book a free call](${SITE.origin}/contact/)
 `);
 
 console.log(`Built ${out.length} files:\n  ${out.join('\n  ')}`);
