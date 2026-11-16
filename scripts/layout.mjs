@@ -18,8 +18,8 @@ export const SITE = {
   //   adsId:        Google Ads tag ID, e.g. 'AW-1234567890'
   //   adsLeadLabel: conversion label for a submitted form, adsCallLabel: for a tap on the phone number
   gaId: '',
-  adsId: '',
-  adsLeadLabel: '',
+  adsId: 'AW-16749251365',                 // Google Ads account 643-106-9894
+  adsLeadLabel: 'v6_ECKmF57kdEKWW1bI-',     // conversion "Website lead form"
   adsCallLabel: '',
 };
 
