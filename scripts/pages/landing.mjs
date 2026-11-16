@@ -1,6 +1,7 @@
 // Google Ads landing pages. One offer, one form, one phone number — no menu to wander off into.
 // Kept out of the sitemap and marked noindex so they never compete with the real service pages.
 import { SITE, DATA, esc, landingPage, faqList } from '../layout.mjs';
+import { HOME_FAQS } from './home.mjs';
 import { shotImg } from '../media.mjs';
 
 export const LANDINGS = [
@@ -14,14 +15,60 @@ export const LANDINGS = [
     lede: 'A custom website for your business — designed around your customers, written by hand, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
   },
+  {
+    path: '/marketing-agency-queens/',
+    oneStopFirst: true,
+    subject: 'Marketing lead (Google Ads)',
+    title: "Marketing Agency in Queens, NY — One-Stop Shop | Elan's Tech World",
+    description: 'One team for your website, Google, Instagram, logo, print and signs. Full-service marketing studio in Rego Park, Queens. Call or text (929) 417-6819.',
+    kicker: 'Full-service studio · Rego Park, Queens',
+    h1: 'Your one-stop marketing agency in Queens.',
+    lede: 'Website, Google, Instagram, video, logo, print and signs — planned, made and managed by one local team, so your whole business looks like one brand and you have one number to call.',
+    points: ['One team instead of five vendors', 'Fixed quote before any work starts', 'Month to month — no long contracts', 'You talk to Elan, not a call center'],
+    formTitle: 'Get a free marketing plan',
+    button: 'Get my free plan',
+    placeholder: 'Website, Google, Instagram, signs…',
+    needs: 'Marketing (one-stop)',
+    facts: [
+      ['#services', 'Services under one roof, from your website to the sign on your door.'],
+      ['$2,000', 'Where business websites start. Everything else is a fixed quote.'],
+      [null, 'New York businesses in our portfolio.'],
+      ['1', 'Team and one number to call for all of it.'],
+    ],
+    oneTitle: 'Everything your business needs, in one place.',
+    workTitle: 'Brands we run end to end',
+    workLede: 'Logo, website, Google profile, Instagram and signs — the same team made all of it for each of these businesses.',
+    body: [
+      'Most local businesses end up with a web designer, an SEO company, a social media person, a printer and a sign shop — five vendors who never talk to each other. We replace all five.',
+      'We start with a free 30-minute call about your goals and budget, then send a fixed quote and a plan. Start with one service or hand us everything; monthly work is month to month.',
+    ],
+    includesTitle: 'What we can take off your plate',
+    includes: [
+      'A custom website that loads fast and shows up on Google',
+      'Google Business Profile, local SEO and Google Ads',
+      'Instagram: scripts, on-site filming, reels and posting',
+      'Cinematic video and photo editing',
+      'Logo, brand colors and guidelines',
+      'Business cards, flyers and banners, designed and printed',
+      'Circle signs, glass signs and review QR stands',
+      'One brand across all of it, and one person to call',
+    ],
+    faqs: [0, 2, 3, 4, 6],
+    endLede: 'Thirty minutes on the phone, then a fixed quote and a plan. No obligation.',
+    work: ['alpha-vital-elite-iv', 'evia-aesthetics', 'cohen-associates', 'park-city-34', 'holistic-mental-health-services', 'child-family-psychological-services'],
+  },
 ];
 
 export function landing(l) {
   const { services, allProjects } = DATA;
-  const s = services.find(x => x.slug === l.service);
-  if (!s) throw new Error(`landing ${l.path}: unknown service "${l.service}"`);
+  const s = l.service ? services.find(x => x.slug === l.service) : null;
+  if (l.service && !s) throw new Error(`landing ${l.path}: unknown service "${l.service}"`);
+  const bodyText = l.body || s.body;
+  const includes = l.includes || s.includes;
+  const faqs = l.faqs ? l.faqs.map(i => HOME_FAQS[i]) : s.faqs;
+  const points = l.points || ['One team for your website, Google, Instagram, logo, print and signs', 'Fixed quote before any work starts', "You approve the design before it's built", 'You talk to Elan, the person who builds it'];
   const work = l.work.map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
-  const facts = [
+  const facts = l.facts ? l.facts.map(([v, t]) => [v === '#services' ? String(services.length) : v ?? String(allProjects.length), t]) : [
     [SITE.priceFrom, 'Business websites start here. Online stores from $3,500.'],
     ['2–4 weeks', 'From approved design to a live site.'],
     [String(allProjects.length), 'New York businesses in our portfolio.'],
@@ -31,29 +78,26 @@ export function landing(l) {
 <section class="lp-hero">
   <div class="wrap lp-hero__in">
     <div class="lp-hero__text">
-      <p class="lp-kicker">Your one-stop shop · Rego Park, Queens</p>
+      <p class="lp-kicker">${esc(l.kicker || 'Your one-stop shop · Rego Park, Queens')}</p>
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
       <ul class="lp-points">
-        <li>One team for your website, Google, Instagram, logo, print and signs</li>
-        <li>Fixed quote before any work starts</li>
-        <li>You approve the design before it's built</li>
-        <li>You talk to Elan, the person who builds it</li>
+        ${points.map(x => `<li>${esc(x)}</li>`).join('\n        ')}
       </ul>
       <p class="lp-call">Rather talk? <a href="tel:${SITE.tel}">Call or text ${SITE.phone}</a></p>
     </div>
     <form class="form lp-form" data-lead-form data-subject="${esc(l.subject)}" novalidate>
-      <h2 class="lp-form__h">Get a free quote</h2>
+      <h2 class="lp-form__h">${esc(l.formTitle || 'Get a free quote')}</h2>
       <p class="lp-form__sub">Elan replies personally, usually the same day.</p>
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
       <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
       <label class="field"><span>Business name <em>(optional)</em></span><input name="business" autocomplete="organization"></label>
-      <label class="field"><span>What do you need? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="New site, redesign, online store…"></textarea></label>
-      <input type="hidden" name="needs" value="New website">
+      <label class="field"><span>What do you need? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="${esc(l.placeholder || 'New site, redesign, online store…')}"></textarea></label>
+      <input type="hidden" name="needs" value="${esc(l.needs || 'New website')}">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
-        <button class="btn btn--sun btn--lg" type="submit">Get my free quote</button>
+        <button class="btn btn--sun btn--lg" type="submit">${esc(l.button || 'Get my free quote')}</button>
         <p class="form__note">No spam, no mailing list.</p>
       </div>
       <p class="form__status" role="status" aria-live="polite"></p>
@@ -72,21 +116,21 @@ export function landing(l) {
 <section class="lp-one" aria-labelledby="lp-one-title">
   <div class="wrap">
     <div class="split-head">
-      <h2 id="lp-one-title">More than a website. <span class="nb">A one-stop shop.</span></h2>
+      <h2 id="lp-one-title">${l.oneTitle ? esc(l.oneTitle) : 'More than a website. <span class="nb">A one-stop shop.</span>'}</h2>
       <p>Most businesses juggle a web designer, an SEO company, a social media person, a printer and a sign shop. With us it's one team and one number to call — and everything looks like the same brand.</p>
     </div>
     <ul class="svc-cards lp-one__grid">
       ${services.map(x => `<li><a class="svc-card" href="/services/${x.slug}/"><span class="svc-card__name">${esc(x.menu)}</span><span class="svc-card__blurb">${esc(x.blurb)}</span></a></li>`).join('\n      ')}
     </ul>
-    <p class="lp-one__note">Start with just the website, or hand us everything. <a href="#top">Get a free quote</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
+    <p class="lp-one__note">Start with just ${l.oneStopFirst ? 'one service' : 'the website'}, or hand us everything. <a href="#top">${esc(l.formTitle || 'Get a free quote')}</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
   </div>
 </section>
 
 <section class="lp-work" aria-labelledby="lp-work-title">
   <div class="wrap">
     <div class="split-head">
-      <h2 id="lp-work-title">Websites we've built nearby</h2>
-      <p>Real client sites, each designed from a blank page — logo, colors and every line of code.</p>
+      <h2 id="lp-work-title">${esc(l.workTitle || "Websites we've built nearby")}</h2>
+      <p>${esc(l.workLede || 'Real client sites, each designed from a blank page — logo, colors and every line of code.')}</p>
     </div>
     <ul class="lp-work__grid">
       ${work.map(p => `<li><a href="/portfolio/${p.slug}/"><figure>
@@ -101,11 +145,11 @@ export function landing(l) {
 <section class="svc-detail lp-incl">
   <div class="wrap svc-detail__in">
     <div class="svc-detail__body">
-      ${s.body.map(p => `<p>${esc(p)}</p>`).join('\n      ')}
+      ${bodyText.map(p => `<p>${esc(p)}</p>`).join('\n      ')}
     </div>
     <div>
-      <h2 class="svc-detail__h">What's included</h2>
-      <ul class="ticks">${s.includes.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
+      <h2 class="svc-detail__h">${esc(l.includesTitle || "What's included")}</h2>
+      <ul class="ticks">${includes.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
     </div>
   </div>
 </section>
@@ -113,15 +157,15 @@ export function landing(l) {
 <section class="home-faq lp-faq">
   <div class="wrap split-head split-head--top">
     <h2>Questions before you call</h2>
-    ${faqList(s.faqs)}
+    ${faqList(faqs)}
   </div>
 </section>
 
 <section class="lp-end">
   <div class="wrap lp-end__in">
     <h2>Ready when you are.</h2>
-    <p>Thirty minutes on the phone, then a fixed quote. No obligation.</p>
-    <div class="hero__ctas"><a class="btn btn--sun btn--lg" href="#top">Get my free quote</a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}">Call ${SITE.phone}</a></div>
+    <p>${esc(l.endLede || 'Thirty minutes on the phone, then a fixed quote. No obligation.')}</p>
+    <div class="hero__ctas"><a class="btn btn--sun btn--lg" href="#top">${esc(l.button || 'Get my free quote')}</a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}">Call ${SITE.phone}</a></div>
   </div>
 </section>
 `;
