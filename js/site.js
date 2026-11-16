@@ -187,25 +187,6 @@
       gsap.to('.seal', { rotate: 120, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     }
 
-    // Journey: each step takes the stage as it reaches the middle of the screen.
-    const steps = $$('.journey__step');
-    if (steps.length) {
-      const vis = $$('.journey__vis');
-      const bar = $('.journey__bar');
-      const activate = i => {
-        steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-        vis.forEach((v, k) => v.classList.toggle('is-on', k === i));
-        bar?.style.setProperty('--jp', ((i + 1) / steps.length).toFixed(4));
-      };
-      mm.add('(min-width: 900px)', () => {
-        steps.forEach((s, i) => ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onToggle: self => self.isActive && activate(i) }));
-        return () => steps.forEach(s => s.classList.add('is-on'));
-      });
-      mm.add('(max-width: 899px)', () => {
-        steps.forEach(s => gsap.from($('.journey__mvis', s), { scale: .9, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 85%', once: true } }));
-      });
-    }
-
     // Recent work: vertical scroll drives a horizontal reel on wide screens.
     const hs = $('#workScroll');
     if (hs) {
