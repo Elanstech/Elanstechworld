@@ -943,6 +943,12 @@ section { position: relative; }
 .lp-facts__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .lp-facts dt { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 760; font-stretch: 88%; letter-spacing: -0.026em; color: var(--sun); }
 .lp-facts dd { margin: 6px 0 0; color: #c9ccd6; font-size: .98rem; }
+.lp-one { padding-block: clamp(56px, 8vw, 110px) 0; }
+.lp-one .nb { white-space: nowrap; }
+.lp-one__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lp-one__note { margin-top: clamp(20px, 3vw, 32px); font-size: 1.1rem; color: var(--ink-2); }
+.lp-one__note a { font-weight: 700; color: var(--ink); }
+@media (max-width: 899px) { .lp-one__grid { grid-template-columns: 1fr; } }
 .lp-work { padding-block: clamp(56px, 8vw, 110px) 0; }
 .lp-work__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 28px); }
 .lp-work figure { margin: 0; }

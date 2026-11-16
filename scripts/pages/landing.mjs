@@ -9,7 +9,7 @@ export const LANDINGS = [
     service: 'web-design',
     subject: 'Website lead (Google Ads)',
     title: "Website Design in Queens, NY — From $2,000 | Elan's Tech World",
-    description: 'Custom, hand-coded business websites by a Rego Park studio. From $2,000, fixed quote, live in 2–4 weeks. Call or text (929) 417-6819.',
+    description: 'Custom websites from $2,000 by a one-stop shop in Rego Park: website, SEO, Instagram, logo, print and signs from one team. Call or text (929) 417-6819.',
     h1: 'Website design in Queens, from $2,000.',
     lede: 'A custom website for your business — designed around your customers, written by hand, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
@@ -31,10 +31,11 @@ export function landing(l) {
 <section class="lp-hero">
   <div class="wrap lp-hero__in">
     <div class="lp-hero__text">
-      <p class="lp-kicker">Rego Park studio · Serving Queens &amp; NYC</p>
+      <p class="lp-kicker">Your one-stop shop · Rego Park, Queens</p>
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
       <ul class="lp-points">
+        <li>One team for your website, Google, Instagram, logo, print and signs</li>
         <li>Fixed quote before any work starts</li>
         <li>You approve the design before it's built</li>
         <li>You talk to Elan, the person who builds it</li>
@@ -65,6 +66,19 @@ export function landing(l) {
     <dl class="lp-facts__grid">
       ${facts.map(([v, t]) => `<div><dt>${esc(v)}</dt><dd>${esc(t)}</dd></div>`).join('\n      ')}
     </dl>
+  </div>
+</section>
+
+<section class="lp-one" aria-labelledby="lp-one-title">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 id="lp-one-title">More than a website. <span class="nb">A one-stop shop.</span></h2>
+      <p>Most businesses juggle a web designer, an SEO company, a social media person, a printer and a sign shop. With us it's one team and one number to call — and everything looks like the same brand.</p>
+    </div>
+    <ul class="svc-cards lp-one__grid">
+      ${services.map(x => `<li><a class="svc-card" href="/services/${x.slug}/"><span class="svc-card__name">${esc(x.menu)}</span><span class="svc-card__blurb">${esc(x.blurb)}</span></a></li>`).join('\n      ')}
+    </ul>
+    <p class="lp-one__note">Start with just the website, or hand us everything. <a href="#top">Get a free quote</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
   </div>
 </section>
 
