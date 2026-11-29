@@ -299,6 +299,10 @@ export function landingPage({ meta, body }) {
 <main id="main">
 ${body}
 </main>
+<div class="lp-bar" data-lp-bar>
+  <a class="btn btn--line" href="tel:${SITE.tel}">Call</a>
+  <a class="btn btn--sun" href="#quote">Get a free quote</a>
+</div>
 <footer class="lp-foot">
   <div class="wrap lp-foot__in">
     <p>© ${year} Elan's Tech World · Rego Park, Queens, NY · <a href="tel:${SITE.tel}">${SITE.phone}</a></p>

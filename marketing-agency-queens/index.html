@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=98a6aeaa">
+<link rel="stylesheet" href="/css/site.css?v=cf1ff4da">
 <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motionOK)d.classList.remove('motion')},3000)}})(document.documentElement)</script>
 
 
@@ -54,12 +54,32 @@
 </header>
 <main id="main">
 
-<section class="lp-hero">
+<section class="lp-hero lp-hero--proof">
   <div class="wrap lp-hero__in">
     <div class="lp-hero__text">
       <p class="lp-kicker">Full-service studio · Rego Park, Queens</p>
       <h1 class="lp-hero__title">Your one-stop marketing agency in Queens.</h1>
       <p class="lp-hero__lede">Website, Google, Instagram, video, logo, print and signs — planned, made and managed by one local team, so your whole business looks like one brand and you have one number to call.</p>
+      <div class="lp-proof">
+        <ul class="lp-proof__strip" aria-label="Websites we built for local businesses">
+          <li><figure class="lp-proof__item">
+            <div class="device"><div class="chrome"><span></span><span></span><span></span></div><img src="/assets/work/alpha-vital-elite-iv/hero-1440.webp" srcset="/assets/work/alpha-vital-elite-iv/hero-1440.webp 1440w, /assets/work/alpha-vital-elite-iv/hero.webp 2880w" sizes="(min-width: 900px) 300px, 78vw" width="1440" height="900" alt="Alpha Vital Elite IV website designed by Elan's Tech World" decoding="async"></div>
+            <div class="phone"><img src="/assets/work/alpha-vital-elite-iv/mobile-390.webp" srcset="/assets/work/alpha-vital-elite-iv/mobile-390.webp 390w, /assets/work/alpha-vital-elite-iv/mobile.webp 780w" sizes="90px" width="390" height="844" alt="Alpha Vital Elite IV on a phone" decoding="async"></div>
+            <figcaption><b>Alpha Vital Elite IV</b>IV therapy practice, Middle Village, Queens</figcaption>
+          </figure></li>
+          <li><figure class="lp-proof__item">
+            <div class="device"><div class="chrome"><span></span><span></span><span></span></div><img src="/assets/work/evia-aesthetics/hero-1440.webp" srcset="/assets/work/evia-aesthetics/hero-1440.webp 1440w, /assets/work/evia-aesthetics/hero.webp 2880w" sizes="(min-width: 900px) 300px, 78vw" width="1440" height="900" alt="Eviaesthetics website designed by Elan's Tech World" decoding="async"></div>
+            <div class="phone"><img src="/assets/work/evia-aesthetics/mobile-390.webp" srcset="/assets/work/evia-aesthetics/mobile-390.webp 390w, /assets/work/evia-aesthetics/mobile.webp 780w" sizes="90px" width="390" height="844" alt="Eviaesthetics on a phone" decoding="async"></div>
+            <figcaption><b>Eviaesthetics</b>Medical spa, Midtown Manhattan</figcaption>
+          </figure></li>
+          <li><figure class="lp-proof__item">
+            <div class="device"><div class="chrome"><span></span><span></span><span></span></div><img src="/assets/work/cohen-associates/hero-1440.webp" srcset="/assets/work/cohen-associates/hero-1440.webp 1440w, /assets/work/cohen-associates/hero.webp 2880w" sizes="(min-width: 900px) 300px, 78vw" width="1440" height="900" alt="Cohen &amp; Associates website designed by Elan's Tech World" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="/assets/work/cohen-associates/mobile-390.webp" srcset="/assets/work/cohen-associates/mobile-390.webp 390w, /assets/work/cohen-associates/mobile.webp 780w" sizes="90px" width="390" height="844" alt="Cohen &amp; Associates on a phone" loading="lazy" decoding="async"></div>
+            <figcaption><b>Cohen &amp; Associates</b>Tax &amp; accounting firm, Rego Park, Queens</figcaption>
+          </figure></li>
+        </ul>
+        <p class="lp-proof__more">13 websites built for New York businesses. <a href="#work">See more of them</a></p>
+      </div>
       <ul class="lp-points">
         <li>One team instead of five vendors</li>
         <li>Fixed quote before any work starts</li>
@@ -68,14 +88,12 @@
       </ul>
       <p class="lp-call">Rather talk? <a href="tel:+19294176819">Call or text (929) 417-6819</a></p>
     </div>
-    <form class="form lp-form" data-lead-form data-subject="Marketing lead (Google Ads)" novalidate>
+    <form class="form lp-form" id="quote" data-lead-form data-subject="Marketing lead (Google Ads)" novalidate>
       <h2 class="lp-form__h">Get a free marketing plan</h2>
       <p class="lp-form__sub">Elan replies personally, usually the same day.</p>
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span>Business name <em>(optional)</em></span><input name="business" autocomplete="organization"></label>
-      <label class="field"><span>What do you need? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="Website, Google, Instagram, signs…"></textarea></label>
+      <label class="field"><span>What do you need? <em>(optional)</em></span><input name="message" placeholder="Website, Google, Instagram, signs…"></label>
       <input type="hidden" name="needs" value="Marketing (one-stop)">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
@@ -115,11 +133,11 @@
       <li><a class="svc-card" href="/services/signage/"><span class="svc-card__name">Signs &amp; QR stands</span><span class="svc-card__blurb">Circle logo signs, glass signs and QR stands.</span></a></li>
       <li><a class="svc-card" href="/services/property-management-systems/"><span class="svc-card__name">Property management systems</span><span class="svc-card__blurb">Resident portals, onboarding and management workflows.</span></a></li>
     </ul>
-    <p class="lp-one__note">Start with just one service, or hand us everything. <a href="#top">Get a free marketing plan</a> or call <a href="tel:+19294176819">(929) 417-6819</a>.</p>
+    <p class="lp-one__note">Start with just one service, or hand us everything. <a href="#quote">Get a free marketing plan</a> or call <a href="tel:+19294176819">(929) 417-6819</a>.</p>
   </div>
 </section>
 
-<section class="lp-work" aria-labelledby="lp-work-title">
+<section class="lp-work" id="work" aria-labelledby="lp-work-title">
   <div class="wrap">
     <div class="split-head">
       <h2 id="lp-work-title">Brands we run end to end</h2>
@@ -205,6 +223,10 @@
 </section>
 
 </main>
+<div class="lp-bar" data-lp-bar>
+  <a class="btn btn--line" href="tel:+19294176819">Call</a>
+  <a class="btn btn--sun" href="#quote">Get a free quote</a>
+</div>
 <footer class="lp-foot">
   <div class="wrap lp-foot__in">
     <p>© 2026 Elan's Tech World · Rego Park, Queens, NY · <a href="tel:+19294176819">(929) 417-6819</a></p>
@@ -214,7 +236,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-<script src="/js/site.js?v=18cd1c81" defer></script>
+<script src="/js/site.js?v=c5f7f84d" defer></script>
 
 </body>
 </html>

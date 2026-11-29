@@ -408,6 +408,12 @@
     }));
   });
 
+  /* ── Landing pages: the phone call / quote bar steps aside while the form itself is on screen ── */
+  const lpBar = $('[data-lp-bar]'), lpQuote = $('#quote');
+  if (lpBar && lpQuote && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => lpBar.classList.toggle('is-off', es[0].isIntersecting), { threshold: .2 }).observe(lpQuote);
+  }
+
   /* ── Tracking: no-ops until a Google tag is set in scripts/layout.mjs ── */
   const sent = new Set();
   const track = (name, params = {}) => {
@@ -443,7 +449,7 @@
         website: val('website'), budget: val('budget'), needs: fd.getAll('needs').join(', '), message: val('message'),
         page: location.pathname,
         _subject: `${form.dataset.subject || 'New project inquiry'} — ${val('name')}${val('business') ? ` (${val('business')})` : ''}`,
-        _template: 'table', _captcha: 'false', _replyto: val('email'),
+        _template: 'table', _captcha: 'false', ...(val('email') ? { _replyto: val('email') } : {}),
       };
       btn.disabled = true; btn.textContent = 'Sending…';
       try {

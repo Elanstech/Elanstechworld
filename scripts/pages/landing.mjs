@@ -2,7 +2,7 @@
 // Kept out of the sitemap and marked noindex so they never compete with the real service pages.
 import { SITE, DATA, esc, landingPage, faqList } from '../layout.mjs';
 import { HOME_FAQS } from './home.mjs';
-import { shotImg } from '../media.mjs';
+import { shotImg, hasShot } from '../media.mjs';
 
 export const LANDINGS = [
   {
@@ -12,7 +12,7 @@ export const LANDINGS = [
     title: "Website Design in Queens, NY — From $2,000 | Elan's Tech World",
     description: 'Custom websites from $2,000 by a one-stop shop in Rego Park: website, SEO, Instagram, logo, print and signs from one team. Call or text (929) 417-6819.',
     h1: 'Website design in Queens, from $2,000.',
-    lede: 'A custom website for your business — designed around your customers, written by hand, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
+    lede: 'A custom website for your business — hand-coded, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
   },
   {
@@ -68,6 +68,8 @@ export function landing(l) {
   const faqs = l.faqs ? l.faqs.map(i => HOME_FAQS[i]) : s.faqs;
   const points = l.points || ['One team for your website, Google, Instagram, logo, print and signs', 'Fixed quote before any work starts', "You approve the design before it's built", 'You talk to Elan, the person who builds it'];
   const work = l.work.map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
+  // The work is the pitch: three client sites sit in the first screen (two side by side on desktop, a swipe strip on phones).
+  const proof = work.slice(0, 3);
   const facts = l.facts ? l.facts.map(([v, t]) => [v === '#services' ? String(services.length) : v ?? String(allProjects.length), t]) : [
     [SITE.priceFrom, 'Business websites start here. Online stores from $3,500.'],
     ['2–4 weeks', 'From approved design to a live site.'],
@@ -75,25 +77,33 @@ export function landing(l) {
     ['100%', 'Yours. You get the full source code.'],
   ];
   const body = `
-<section class="lp-hero">
+<section class="lp-hero lp-hero--proof">
   <div class="wrap lp-hero__in">
     <div class="lp-hero__text">
       <p class="lp-kicker">${esc(l.kicker || 'Your one-stop shop · Rego Park, Queens')}</p>
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
+      <div class="lp-proof">
+        <ul class="lp-proof__strip" aria-label="Websites we built for local businesses">
+          ${proof.map((p, i) => `<li><figure class="lp-proof__item">
+            <div class="device"><div class="chrome"><span></span><span></span><span></span></div>${shotImg(p, 'hero', { sizes: '(min-width: 900px) 300px, 78vw', alt: `${p.name} website designed by Elan's Tech World`, lazy: i > 1 })}</div>
+            ${p.mobile?.[0] && hasShot(p.slug, p.mobile[0]) ? `<div class="phone">${shotImg(p, p.mobile[0], { phone: true, sizes: '90px', alt: `${p.name} on a phone`, lazy: i > 1 })}</div>` : ''}
+            <figcaption><b>${esc(p.name)}</b>${esc(p.type)}, ${esc(p.location)}</figcaption>
+          </figure></li>`).join('\n          ')}
+        </ul>
+        <p class="lp-proof__more">${allProjects.length} websites built for New York businesses. <a href="#work">See more of them</a></p>
+      </div>
       <ul class="lp-points">
         ${points.map(x => `<li>${esc(x)}</li>`).join('\n        ')}
       </ul>
       <p class="lp-call">Rather talk? <a href="tel:${SITE.tel}">Call or text ${SITE.phone}</a></p>
     </div>
-    <form class="form lp-form" data-lead-form data-subject="${esc(l.subject)}" novalidate>
+    <form class="form lp-form" id="quote" data-lead-form data-subject="${esc(l.subject)}" novalidate>
       <h2 class="lp-form__h">${esc(l.formTitle || 'Get a free quote')}</h2>
       <p class="lp-form__sub">Elan replies personally, usually the same day.</p>
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
-      <label class="field"><span>Business name <em>(optional)</em></span><input name="business" autocomplete="organization"></label>
-      <label class="field"><span>What do you need? <em>(optional)</em></span><textarea name="message" rows="3" placeholder="${esc(l.placeholder || 'New site, redesign, online store…')}"></textarea></label>
+      <label class="field"><span>What do you need? <em>(optional)</em></span><input name="message" placeholder="${esc(l.placeholder || 'New site, redesign, online store…')}"></label>
       <input type="hidden" name="needs" value="${esc(l.needs || 'New website')}">
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
@@ -122,11 +132,11 @@ export function landing(l) {
     <ul class="svc-cards lp-one__grid">
       ${services.map(x => `<li><a class="svc-card" href="/services/${x.slug}/"><span class="svc-card__name">${esc(x.menu)}</span><span class="svc-card__blurb">${esc(x.blurb)}</span></a></li>`).join('\n      ')}
     </ul>
-    <p class="lp-one__note">Start with just ${l.oneStopFirst ? 'one service' : 'the website'}, or hand us everything. <a href="#top">${esc(l.formTitle || 'Get a free quote')}</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
+    <p class="lp-one__note">Start with just ${l.oneStopFirst ? 'one service' : 'the website'}, or hand us everything. <a href="#quote">${esc(l.formTitle || 'Get a free quote')}</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
   </div>
 </section>
 
-<section class="lp-work" aria-labelledby="lp-work-title">
+<section class="lp-work" id="work" aria-labelledby="lp-work-title">
   <div class="wrap">
     <div class="split-head">
       <h2 id="lp-work-title">${esc(l.workTitle || "Websites we've built nearby")}</h2>
