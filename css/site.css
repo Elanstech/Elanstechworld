@@ -943,6 +943,24 @@ section { position: relative; }
 .lp-facts__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; }
 .lp-facts dt { font-size: clamp(1.8rem, 3.4vw, 2.8rem); font-weight: 760; font-stretch: 88%; letter-spacing: -0.026em; color: var(--sun); }
 .lp-facts dd { margin: 6px 0 0; color: #c9ccd6; font-size: .98rem; }
+/* Landing: Google reviews (rating line in the form + a band of short client quotes) */
+.lp-stars { color: var(--sun); letter-spacing: .08em; }
+.lp-rating { margin-top: 14px; font-size: .98rem; font-weight: 650; }
+.lp-rating a { color: var(--ink); text-decoration: none; }
+.lp-rating a:hover { text-decoration: underline; }
+.lp-rev { padding-block: clamp(48px, 7vw, 96px) 0; scroll-margin-top: var(--header-h); }
+.lp-rev__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 32px; margin-bottom: clamp(22px, 3vw, 36px); }
+.lp-rev__head h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); font-stretch: 90%; letter-spacing: -0.028em; }
+.lp-rev__score { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink-2); font-weight: 600; }
+.lp-rev__score b { font-size: 1.5rem; color: var(--ink); }
+.lp-rev__score:hover span:last-child { text-decoration: underline; }
+.lp-rev__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 2vw, 22px); list-style: none; margin: 0; padding: 0; }
+.lp-rev__grid li { display: grid; align-content: space-between; gap: 18px; padding: 22px; border-radius: var(--r-m); background: #fff; border: 1px solid var(--line); }
+.lp-rev__grid blockquote { margin: 0; font-size: 1.06rem; line-height: 1.45; font-weight: 560; }
+.lp-rev__grid p { display: grid; gap: 2px; font-size: .9rem; color: var(--ink-3); }
+.lp-rev__grid p b { color: var(--ink); font-weight: 650; }
+@media (max-width: 1080px) { .lp-rev__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lp-rev__grid { grid-template-columns: 1fr; } }
 .lp-one { padding-block: clamp(56px, 8vw, 110px) 0; }
 .lp-one .nb { white-space: nowrap; }
 .lp-one__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

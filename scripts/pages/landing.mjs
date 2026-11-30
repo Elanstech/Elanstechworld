@@ -4,6 +4,20 @@ import { SITE, DATA, esc, landingPage, faqList } from '../layout.mjs';
 import { HOME_FAQS } from './home.mjs';
 import { shotImg, hasShot } from '../media.mjs';
 
+// Google reviews shown on the ad landing pages. The rating and the count are TYPED IN: update both when the
+// Google Business Profile changes. Each excerpt is a short piece of a real client review (kept under 15 words).
+const GOOGLE = {
+  rating: '5.0',
+  count: 6,
+  url: 'https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus',
+  quotes: [
+    ['…he helped transform our entire online presence.', "Laura's Beauty Touch", 'Day spa, Rego Park'],
+    ['They handled our full setup including services, business cards, signage, website, and overall marketing…', 'NYC Panache', 'Hair salon, Queens'],
+    ['…each time everything was handled professionally from start to finish.', 'Doug U.', 'Practice owner, three companies'],
+    ['Elan helped our small company create a modern website. All our clients are delighted.', 'Mikhail M.', 'Small business owner'],
+  ],
+};
+
 export const LANDINGS = [
   {
     path: '/website-design-queens/',
@@ -11,6 +25,7 @@ export const LANDINGS = [
     subject: 'Website lead (Google Ads)',
     title: "Website Design in Queens, NY — From $2,000 | Elan's Tech World",
     description: 'Custom websites from $2,000 by a one-stop shop in Rego Park: website, SEO, Instagram, logo, print and signs from one team. Call or text (929) 417-6819.',
+    kicker: 'Local website designer · Rego Park, Queens',
     h1: 'Website design in Queens, from $2,000.',
     lede: 'A custom website for your business — hand-coded, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
@@ -83,6 +98,7 @@ export function landing(l) {
       <p class="lp-kicker">${esc(l.kicker || 'Your one-stop shop · Rego Park, Queens')}</p>
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
+      <p class="lp-rating"><a href="#reviews"><span class="lp-stars" aria-hidden="true">★★★★★</span> ${GOOGLE.rating} on Google · ${GOOGLE.count} client reviews</a></p>
       <div class="lp-proof">
         <ul class="lp-proof__strip" aria-label="Websites we built for local businesses">
           ${proof.map((p, i) => `<li><figure class="lp-proof__item">
@@ -120,6 +136,18 @@ export function landing(l) {
     <dl class="lp-facts__grid">
       ${facts.map(([v, t]) => `<div><dt>${esc(v)}</dt><dd>${esc(t)}</dd></div>`).join('\n      ')}
     </dl>
+  </div>
+</section>
+
+<section class="lp-rev" id="reviews" aria-labelledby="lp-rev-title">
+  <div class="wrap">
+    <div class="lp-rev__head">
+      <h2 id="lp-rev-title">What clients say on Google</h2>
+      <a class="lp-rev__score" href="${GOOGLE.url}" target="_blank" rel="noopener"><b>${GOOGLE.rating}</b><span class="lp-stars" aria-hidden="true">★★★★★</span><span>${GOOGLE.count} reviews on Google</span></a>
+    </div>
+    <ul class="lp-rev__grid">
+      ${GOOGLE.quotes.map(([q, who, what]) => `<li><blockquote>“${esc(q)}”</blockquote><p><b>${esc(who)}</b><span>${esc(what)}</span></p></li>`).join('\n      ')}
+    </ul>
   </div>
 </section>
 
@@ -175,7 +203,7 @@ export function landing(l) {
   <div class="wrap lp-end__in">
     <h2>Ready when you are.</h2>
     <p>${esc(l.endLede || 'Thirty minutes on the phone, then a fixed quote. No obligation.')}</p>
-    <div class="hero__ctas"><a class="btn btn--sun btn--lg" href="#top">${esc(l.button || 'Get my free quote')}</a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}">Call ${SITE.phone}</a></div>
+    <div class="hero__ctas"><a class="btn btn--sun btn--lg" href="#quote">${esc(l.button || 'Get my free quote')}</a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}">Call ${SITE.phone}</a></div>
   </div>
 </section>
 `;
