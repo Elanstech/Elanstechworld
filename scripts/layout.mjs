@@ -21,6 +21,9 @@ export const SITE = {
   adsId: 'AW-16749251365',                 // Google Ads account 643-106-9894
   adsLeadLabel: 'v6_ECKmF57kdEKWW1bI-',     // conversion "Website lead form"
   adsCallLabel: 'Q-phCOHM57kdEKWW1bI-',     // conversion "Site call click"
+  // Quiet counters (Dec 2026): counted in Google Ads, never used for bidding. They show whether ad visitors engage.
+  adsFormStartLabel: 'PTbrCLz4qMMdEKWW1bI-', // conversion "Form started" — first keystroke in a quote / contact form
+  adsWorkViewLabel: 'MTL3CM_8qsMdEKWW1bI-',  // conversion "Scrolled to the work" — the landing page's client work comes on screen
 };
 
 // Google tag (Analytics + Ads). site.js sends lead_form_submit / phone_click through it.
@@ -30,6 +33,8 @@ const tagSnippet = () => {
   const conv = {
     lead: SITE.adsId && SITE.adsLeadLabel ? `${SITE.adsId}/${SITE.adsLeadLabel}` : '',
     call: SITE.adsId && SITE.adsCallLabel ? `${SITE.adsId}/${SITE.adsCallLabel}` : '',
+    start: SITE.adsId && SITE.adsFormStartLabel ? `${SITE.adsId}/${SITE.adsFormStartLabel}` : '',
+    work: SITE.adsId && SITE.adsWorkViewLabel ? `${SITE.adsId}/${SITE.adsWorkViewLabel}` : '',
   };
   return `<script async src="https://www.googletagmanager.com/gtag/js?id=${ids[0]}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ids.map(id => `gtag('config','${id}');`).join('')}window.ETW_CONV=${JSON.stringify(conv)};</script>`;

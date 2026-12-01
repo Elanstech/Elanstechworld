@@ -420,7 +420,7 @@
     try {
       if (typeof window.gtag !== 'function') return;
       gtag('event', name, params);
-      const sendTo = window.ETW_CONV?.[name === 'lead_form_submit' ? 'lead' : name === 'phone_click' ? 'call' : ''];
+      const sendTo = window.ETW_CONV?.[{ lead_form_submit: 'lead', phone_click: 'call', form_start: 'start', work_view: 'work' }[name] || ''];
       if (sendTo && !sent.has(sendTo)) { sent.add(sendTo); gtag('event', 'conversion', { send_to: sendTo }); }   // once per page view
     } catch { /* never let tracking break the page */ }
   };
@@ -429,11 +429,22 @@
     if (a) track(a.href.startsWith('tel:') ? 'phone_click' : 'email_click', { page: location.pathname });
   });
 
+  /* ── Quiet counter: an ad landing page's client work came on screen (once per page view) ── */
+  const lpWork = $('.lp-work');
+  if (lpWork && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); track('work_view', { page: location.pathname }); }
+    }, { rootMargin: '0px 0px -25% 0px' });
+    io.observe(lpWork);
+  }
+
   /* ── Contact + landing-page forms (FormSubmit) ── */
   $$('#contactForm, form[data-lead-form]').forEach(form => {
     const statusEl = $('.form__status', form);
     const btn = $('button[type="submit"]', form);
     const btnLabel = btn.textContent;
+    // Quiet counter: the visitor started the form (first real keystroke or choice; once per page view).
+    form.addEventListener('input', e => { if (e.isTrusted !== false && e.target?.name !== '_honey') track('form_start', { page: location.pathname }); }, { once: true });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       statusEl.className = 'form__status';
