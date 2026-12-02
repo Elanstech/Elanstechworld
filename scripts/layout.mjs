@@ -25,7 +25,7 @@ export const SITE = {
   // Quiet counters (Dec 2026): counted in Google Ads, never used for bidding. They show whether ad visitors engage.
   adsFormStartLabel: 'PTbrCLz4qMMdEKWW1bI-', // conversion "Form started" — first keystroke in a quote / contact form
   adsWorkViewLabel: 'MTL3CM_8qsMdEKWW1bI-',  // conversion "Scrolled to the work" — the landing page's client work comes on screen
-  adsTextLabel: '',                          // conversion "Site text click" — a tap on a text-us (sms:) link; blank until the action exists
+  adsTextLabel: 'CJDDCMqrtMMdEKWW1bI-',      // conversion "Site text click" — a tap on a text-us (sms:) link
 };
 
 // Google tag (Analytics + Ads). site.js sends lead_form_submit / phone_click through it.
