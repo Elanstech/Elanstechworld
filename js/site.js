@@ -420,13 +420,13 @@
     try {
       if (typeof window.gtag !== 'function') return;
       gtag('event', name, params);
-      const sendTo = window.ETW_CONV?.[{ lead_form_submit: 'lead', phone_click: 'call', form_start: 'start', work_view: 'work' }[name] || ''];
+      const sendTo = window.ETW_CONV?.[{ lead_form_submit: 'lead', phone_click: 'call', text_click: 'text', form_start: 'start', work_view: 'work' }[name] || ''];
       if (sendTo && !sent.has(sendTo)) { sent.add(sendTo); gtag('event', 'conversion', { send_to: sendTo }); }   // once per page view
     } catch { /* never let tracking break the page */ }
   };
   document.addEventListener('click', e => {
-    const a = e.target.closest?.('a[href^="tel:"], a[href^="mailto:"]');
-    if (a) track(a.href.startsWith('tel:') ? 'phone_click' : 'email_click', { page: location.pathname });
+    const a = e.target.closest?.('a[href^="tel:"], a[href^="sms:"], a[href^="mailto:"]');
+    if (a) track(a.href.startsWith('tel:') ? 'phone_click' : a.href.startsWith('sms:') ? 'text_click' : 'email_click', { page: location.pathname });
   });
 
   /* ── Quiet counter: an ad landing page's client work came on screen (once per page view) ── */

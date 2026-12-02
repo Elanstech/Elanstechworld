@@ -112,7 +112,7 @@ export function landing(l) {
       <ul class="lp-points">
         ${points.map(x => `<li>${esc(x)}</li>`).join('\n        ')}
       </ul>
-      <p class="lp-call">Rather talk? <a href="tel:${SITE.tel}">Call or text ${SITE.phone}</a></p>
+      <p class="lp-call">Rather talk? <a href="tel:${SITE.tel}">Call ${SITE.phone}</a> or <a href="${SITE.sms}">text us</a></p>
     </div>
     <form class="form lp-form" id="quote" data-lead-form data-subject="${esc(l.subject)}" novalidate>
       <h2 class="lp-form__h">${esc(l.formTitle || 'Get a free quote')}</h2>

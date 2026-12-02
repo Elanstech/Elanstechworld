@@ -8,6 +8,7 @@ export const SITE = {
   founder: 'Elan Cohen',
   phone: '(929) 417-6819',
   tel: '+19294176819',
+  sms: "sms:+19294176819?&body=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20website.",   // one-tap text with a first line filled in
   email: 'elan@elanstechworld.com',
   instagram: 'https://www.instagram.com/elan_tech_world/',
   instagramHandle: '@elan_tech_world',
@@ -24,6 +25,7 @@ export const SITE = {
   // Quiet counters (Dec 2026): counted in Google Ads, never used for bidding. They show whether ad visitors engage.
   adsFormStartLabel: 'PTbrCLz4qMMdEKWW1bI-', // conversion "Form started" — first keystroke in a quote / contact form
   adsWorkViewLabel: 'MTL3CM_8qsMdEKWW1bI-',  // conversion "Scrolled to the work" — the landing page's client work comes on screen
+  adsTextLabel: '',                          // conversion "Site text click" — a tap on a text-us (sms:) link; blank until the action exists
 };
 
 // Google tag (Analytics + Ads). site.js sends lead_form_submit / phone_click through it.
@@ -35,6 +37,7 @@ const tagSnippet = () => {
     call: SITE.adsId && SITE.adsCallLabel ? `${SITE.adsId}/${SITE.adsCallLabel}` : '',
     start: SITE.adsId && SITE.adsFormStartLabel ? `${SITE.adsId}/${SITE.adsFormStartLabel}` : '',
     work: SITE.adsId && SITE.adsWorkViewLabel ? `${SITE.adsId}/${SITE.adsWorkViewLabel}` : '',
+    text: SITE.adsId && SITE.adsTextLabel ? `${SITE.adsId}/${SITE.adsTextLabel}` : '',
   };
   return `<script async src="https://www.googletagmanager.com/gtag/js?id=${ids[0]}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());${ids.map(id => `gtag('config','${id}');`).join('')}window.ETW_CONV=${JSON.stringify(conv)};</script>`;
@@ -306,6 +309,7 @@ ${body}
 </main>
 <div class="lp-bar" data-lp-bar>
   <a class="btn btn--line" href="tel:${SITE.tel}">Call</a>
+  <a class="btn btn--line" href="${SITE.sms}">Text</a>
   <a class="btn btn--sun" href="#quote">Get a free quote</a>
 </div>
 <footer class="lp-foot">
