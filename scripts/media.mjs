@@ -48,8 +48,10 @@ const FRAMES = {
   duoOpen: { file: 'iphone-duo-open-night', w: 1000, h: 1396, small: 500 }, // iPhone Duo, unfolded
   duo: { file: 'iphone-duo-night', w: 800, h: 1117, small: 400 },           // iPhone Duo, closed (cover screen)
   iphone: { file: 'iphone-18-pro-max-silver', w: 800, h: 1658, small: 400 }, // iPhone 18 Pro Max
+  iphoneOrange: { file: 'iphone-17-pro-max-orange', w: 800, h: 1658, small: 400 }, // iPhone 17 Pro Max, Cosmic Orange
+  ipad: { file: 'ipad-pro-13-black', w: 2000, h: 1532, small: 1000 },        // iPad Pro (M5) 13-inch, Space Black, landscape
 };
-const KEBAB = { macbook: 'macbook', duoOpen: 'duo-open', duo: 'duo', iphone: 'iphone' };
+const KEBAB = { macbook: 'macbook', duoOpen: 'duo-open', duo: 'duo', iphone: 'iphone', iphoneOrange: 'iphone', ipad: 'ipad' };
 
 export function device(kind, inner, { cls = '', sizes = '50vw', lazy = true } = {}) {
   const f = FRAMES[kind];

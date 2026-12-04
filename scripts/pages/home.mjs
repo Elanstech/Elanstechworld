@@ -1,5 +1,5 @@
 import { SITE, DATA, esc, page, businessSchema, faqSchema, faqList } from '../layout.mjs';
-import { stage, host, webpSize } from '../media.mjs';
+import { stage, host, webpSize, device, shotImg, hasShot } from '../media.mjs';
 
 export const HOME_FAQS = [
   { q: 'What does Elan\'s Tech World do?', a: 'We are a full-service studio in Rego Park, Queens. We design and build websites, run SEO, Google Ads and Google Business Profiles, film and manage Instagram, edit video and photos, design logos and brands, print business cards and flyers, make indoor signs and QR stands, and build property management systems.' },
@@ -12,22 +12,52 @@ export const HOME_FAQS = [
   { q: 'Do I own my website and content?', a: 'Yes. You receive the complete source code of your website, and every video, photo and design we make for you is yours.' },
 ];
 
-const varName = n => '--' + n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// ── Showroom helpers: colors picked from each client's own palette ──
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const lum = hex => { const [r, g, b] = rgb(hex).map(c => (c <= .03928 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
+const chroma = hex => { const c = rgb(hex); return Math.max(...c) - Math.min(...c); };
+const pick = (list, score) => list.reduce((a, b) => (score(b) > score(a) ? b : a));
+const SERIF = /prata|fraunces|newsreader|cormorant|playfair|garamond|serif/i;
 
-export function liveBuildData(projects) {
-  return projects.map(p => ({
-    name: p.name,
-    slug: p.slug,
-    domain: host(p.liveUrl || p.browseUrl),
-    where: `${p.type}, ${p.location}`,
-    palette: p.palette.map(c => ({ v: varName(c.name), hex: c.hex })),
-    display: p.fonts[0],
-    body: p.bodyFont || p.fonts[p.fonts.length - 1],
-    accent: p.fonts.find(f => f !== p.fonts[0] && f !== (p.bodyFont || p.fonts[p.fonts.length - 1])) || '',
-    img: `/assets/work/${p.slug}/hero-1440.webp`,
-    img2x: `/assets/work/${p.slug}/hero.webp`,
-  }));
+// The ambient light behind the devices: the most colorful swatch in the client's palette.
+const glowOf = p => pick(p.palette.map(c => c.hex), chroma);
+// The section shown on the iPad: the client's second screenshot (falls back to the home page).
+const tabShot = p => (p.shots.find((s, i) => i > 0 && hasShot(p.slug, s.file)) || p.shots[0]);
+
+export function showroomData(projects) {
+  return projects.map(p => {
+    const tab = tabShot(p);
+    return {
+      name: p.name,
+      slug: p.slug,
+      where: `${p.type} · ${p.location}`,
+      url: p.liveUrl || p.browseUrl || '',
+      domain: host(p.liveUrl || p.browseUrl),
+      glow: glowOf(p),
+      mac: { src: `/assets/work/${p.slug}/hero-1440.webp`, srcset: `/assets/work/${p.slug}/hero-1440.webp 1440w, /assets/work/${p.slug}/hero.webp 2880w`, alt: `${p.name} website on a MacBook Pro, designed and built by Elan's Tech World` },
+      ipad: { src: `/assets/work/${p.slug}/${tab.file}-1440.webp`, alt: `${p.name} — ${tab.caption} — on an iPad Pro` },
+      duo: { src: `/assets/work/${p.slug}/duo-669.webp`, srcset: `/assets/work/${p.slug}/duo-669.webp 669w, /assets/work/${p.slug}/duo.webp 1338w`, alt: `${p.name} mobile site on an iPhone Duo` },
+    };
+  });
 }
+
+// The brand card on the iPhone: logo plate, palette and type — the identity we designed, in the client's own colors.
+const brandCard = (p, i) => {
+  const hexes = p.palette.map(c => c.hex);
+  const bg = pick(hexes, h => -lum(h));
+  const plate = p.logoDark ? bg : pick(hexes, lum);
+  const ink = lum(bg) > .35 ? '#13203d' : (lum(plate) > .6 ? plate : '#fff');
+  const display = p.fonts[0];
+  const body = p.bodyFont || p.fonts[p.fonts.length - 1];
+  return `<div class="bc${i === 0 ? ' is-on' : ''}" data-i="${i}" style="--bc-bg:${bg};--bc-plate:${p.logoDark ? 'rgba(255,255,255,.08)' : plate};--bc-ink:${ink}">
+              <span class="bc__bar"><b>9:41</b><i></i></span>
+              <span class="bc__plate"><img src="/assets/work/${p.slug}/logo-320.webp" alt="" loading="lazy" decoding="async"></span>
+              <span class="bc__name">${esc(p.name)}</span>
+              <span class="bc__k">Brand identity</span>
+              <span class="bc__sw">${hexes.slice(0, 4).map(h => `<i style="background:${h}"></i>`).join('')}</span>
+              <span class="bc__type"><b class="${SERIF.test(display) ? 'is-serif' : ''}">Aa</b><span>${esc(display)}${body !== display ? `<br>${esc(body)}` : ''}</span></span>
+            </div>`;
+};
 
 // A logo plate image: the 320px copy for most screens, the full-size one only where the plate is big enough to need it.
 const logoImg = p => {
@@ -57,14 +87,17 @@ const ROTATE = ['websites', 'reels', 'brands', 'logos', 'flyers', 'signs'];
 
 export function homePage() {
   const { projects, allProjects, services } = DATA;
-  const first = projects[0];
   const schema = [
     businessSchema(),
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.origin}/#website`, name: SITE.name, alternateName: SITE.aka, url: `${SITE.origin}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.origin}/#business` } },
     faqSchema(HOME_FAQS),
   ];
 
-  const tabs = projects.map((p, i) => `<button class="lb__tab" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(p.name)}</button>`).join('');
+  // Showroom: the first client on every screen; site.js rotates through the rest.
+  const sr = showroomData(projects);
+  const s0 = sr[0];
+  const layers = (d, { lead = false, sizes } = {}) => `<img class="is-on" src="${d.src}"${d.srcset ? ` srcset="${d.srcset}" sizes="${sizes}"` : ''} alt="${esc(d.alt)}"${lead ? ' fetchpriority="high"' : ''} decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><span class="sr__edge" aria-hidden="true"></span>`;
+  const srNav = sr.map((s, i) => `<button class="sr__tab" type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="sr__bar"><i></i></span><span class="sr__tab-t"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.name)}</span></button>`).join('');
 
   // Recent work: each brand on a MacBook Pro and iPhone Duo, in a swipeable gallery.
   const tiles = projects.map((p, i) => `
@@ -120,30 +153,41 @@ export function homePage() {
     </div>
   </div>
 
-  <div class="lb-stage wrap" aria-label="Live build: real client sites and the code behind them">
-    <div class="lb" id="liveBuild">
-      <div class="lb__bar">
-        <span class="lb__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <div class="lb__tabs" role="tablist" aria-label="Client sites">${tabs}</div>
-      </div>
-      <div class="lb__body">
-        <div class="lb__code" aria-hidden="true">
-          <div class="lb__file"><span class="lb__file-name">brand.css</span><span class="lb__status"><i></i><span class="lb__status-t">writing</span></span></div>
-          <pre><code id="lbCode"></code></pre>
-        </div>
-        <div class="lb__preview">
-          <div class="lb__url"><span class="lb__lock" aria-hidden="true"></span><span id="lbUrl">${esc(host(first.liveUrl || first.browseUrl))}</span></div>
-          <a class="lb__screen" id="lbLink" href="/portfolio/${first.slug}/">
-            <img id="lbImgA" class="is-on" src="/assets/work/${first.slug}/hero-1440.webp" srcset="/assets/work/${first.slug}/hero-1440.webp 1440w, /assets/work/${first.slug}/hero.webp 2880w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="940" alt="${esc(first.name)} website" fetchpriority="high">
-            <img id="lbImgB" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1440" height="940" alt="">
-            <span class="lb__scan" aria-hidden="true"></span>
-          </a>
-        </div>
+</section>
+
+<section class="sr" id="showroom" aria-labelledby="sr-title" style="--glow:${s0.glow}">
+  <div class="sr__bg" aria-hidden="true"></div>
+  <div class="sr__pin">
+    <span class="sr__glow" aria-hidden="true"></span>
+    <div class="sr__frame">
+    <div class="sr__head">
+      <p class="sr__eyebrow">Real clients · every logo, site &amp; screen designed by us</p>
+      <h2 class="sr__title" id="sr-title">One brand. Every screen.</h2>
+    </div>
+    <div class="sr__stage">
+      <div class="sr__scene" id="srScene">
+        <div class="sr__item sr__item--ipad" data-dev="ipad"><div class="sr__pose">${device('ipad', layers(s0.ipad), { lazy: false, sizes: '(min-width: 1024px) 460px, 40vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
+        <div class="sr__item sr__item--mac" data-dev="mac"><div class="sr__pose">${device('macbook', layers(s0.mac, { lead: true, sizes: '(min-width: 1024px) 580px, 76vw' }), { lazy: false, sizes: '(min-width: 1024px) 700px, 90vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
+        <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphoneOrange', `${projects.map(brandCard).join('')}<span class="sr__edge"></span>`, { lazy: false, sizes: '(min-width: 1024px) 130px, 18vw' })}<span class="sr__shadow"></span></div></div>
+        <div class="sr__item sr__item--duo" data-dev="duo"><div class="sr__pose">${device('duoOpen', layers(s0.duo, { sizes: '(min-width: 1024px) 240px, 32vw' }), { lazy: false, sizes: '(min-width: 1024px) 260px, 34vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
       </div>
     </div>
-    <p class="lb-note">Real client sites. The code on the left is each brand's actual color and type system — every logo, site and system you see here was designed by us.</p>
+    </div>
+    <div class="wrap sr__cap">
+      <div class="sr__row">
+        <div class="sr__who">
+          <span class="sr__logo"><img id="srLogo" src="/assets/work/${s0.slug}/logo-320.webp" alt="" width="56" height="56" decoding="async"></span>
+          <p><span class="sr__name" id="srName">${esc(s0.name)}</span><span class="sr__where" id="srWhere">${esc(s0.where)}</span></p>
+        </div>
+        <div class="sr__links">
+          <a class="btn btn--sun" id="srCase" href="/portfolio/${s0.slug}/">See the case study</a>
+          <a class="sr__visit" id="srVisit" href="${esc(s0.url)}" target="_blank" rel="noopener">Visit <span id="srDomain">${esc(s0.domain)}</span></a>
+        </div>
+      </div>
+      <div class="sr__nav" aria-label="Choose a client">${srNav}</div>
+    </div>
   </div>
-  <script type="application/json" id="lbData">${JSON.stringify(liveBuildData(projects)).replace(/</g, '\\u003c')}</script>
+  <script type="application/json" id="srData">${JSON.stringify(sr).replace(/</g, '\\u003c')}</script>
 </section>
 
 <section class="wk" aria-labelledby="work-title">
@@ -228,7 +272,7 @@ ${logoMarquee(allProjects)}
       description: "Elan's Tech World (ETW) is a full-service studio in Queens, NYC: website design, SEO, Instagram filming, branding, business cards and signs. Call (929) 417-6819.",
       path: '/',
       schema,
-      preload: [{ href: `/assets/work/${first.slug}/hero-1440.webp`, srcset: `/assets/work/${first.slug}/hero-1440.webp 1440w, /assets/work/${first.slug}/hero.webp 2880w`, sizes: '(min-width: 900px) 60vw, 92vw' }],
+      preload: [{ href: s0.mac.src, srcset: s0.mac.srcset, sizes: '(min-width: 1024px) 580px, 76vw' }],
     },
     active: 'home',
     body,

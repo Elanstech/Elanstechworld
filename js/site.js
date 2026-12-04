@@ -169,16 +169,57 @@
 
     const mm = gsap.matchMedia();
 
-    // Live-build window: tilted back in 3D, flattens as it scrolls into view.
-    const lb = $('#liveBuild');
-    if (lb) {
-      mm.add({ wide: '(min-width: 861px)', narrow: '(max-width: 860px)' }, ctx => {
-        const tilt = ctx.conditions.wide ? 16 : 7;
-        gsap.fromTo(lb, { rotateX: tilt, scale: ctx.conditions.wide ? 0.92 : 0.97 }, {
-          rotateX: 0, scale: 1, ease: 'none',
-          scrollTrigger: { trigger: '.lb-stage', start: 'top 92%', end: 'top 18%', scrub: 0.7 },
-        });
+    // Showroom: the MacBook stands up as it arrives, then the stage pins, the lights go down
+    // and the iPad, iPhone and iPhone Duo fan out from behind it.
+    const srEl = $('.sr');
+    if (srEl) {
+      const q = s => $(s, srEl);
+      const pinEl = q('.sr__pin'), mac = q('.sr__item--mac'), ipad = q('.sr__item--ipad'), duo = q('.sr__item--duo'), phone = q('.sr__item--phone');
+      const look = item => $$('.dev, .sr__shadow', item);
+      mm.add({ big: '(min-width: 1024px) and (min-height: 620px)', small: '(max-width: 1023px), (max-height: 619px)' }, ctx => {
+        if (ctx.conditions.big) {
+          gsap.fromTo(mac, { yPercent: 10, rotationX: 26, scale: 1.12, transformOrigin: '50% 100%' }, {
+            yPercent: 0, rotationX: 0, scale: 1, ease: 'none',
+            scrollTrigger: { trigger: pinEl, start: 'top 88%', end: 'top top', scrub: 0.6 },
+          });
+          const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: pinEl, start: 'top top', end: '+=115%', pin: true, scrub: 0.7, anticipatePin: 1 } });
+          tl.fromTo(q('.sr__bg'), { opacity: 0 }, { opacity: 1, duration: 0.18 }, 0)
+            .fromTo(q('.sr__title'), { color: '#13203d' }, { color: '#f4efe6', duration: 0.22 }, 0.06)
+            .fromTo(q('.sr__glow'), { opacity: 0, scale: 0.55 }, { opacity: 1, scale: 1, duration: 0.45 }, 0.12)
+            .fromTo(ipad, { xPercent: 52, rotationY: -22, scale: 0.84 }, { xPercent: 0, rotationY: 0, scale: 1, duration: 0.5, ease: 'power2.out' }, 0.14)
+            .fromTo(look(ipad), { opacity: 0 }, { opacity: 1, duration: 0.16 }, 0.14)
+            .fromTo(duo, { xPercent: -100, rotationY: 24, scale: 0.84 }, { xPercent: 0, rotationY: 0, scale: 1, duration: 0.5, ease: 'power2.out' }, 0.2)
+            .fromTo(look(duo), { opacity: 0 }, { opacity: 1, duration: 0.16 }, 0.2)
+            .fromTo(phone, { yPercent: 75, rotationY: -9 }, { yPercent: 0, rotationY: 0, duration: 0.42, ease: 'power3.out' }, 0.3)
+            .fromTo(look(phone), { opacity: 0 }, { opacity: 1, duration: 0.12 }, 0.3)
+            .fromTo(q('.sr__cap'), { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.22, ease: 'power2.out' }, 0.62)
+            .to({}, { duration: 0.2 });
+        } else {
+          const tl = gsap.timeline({ scrollTrigger: { trigger: q('.sr__stage'), start: 'top 82%', once: true } });
+          tl.from(mac, { y: 40, duration: 1.1, ease: 'expo.out' })
+            .fromTo(ipad, { xPercent: 45 }, { xPercent: 0, duration: 1.3, ease: 'expo.out' }, 0.1)
+            .fromTo(look(ipad), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.1)
+            .fromTo(duo, { xPercent: -70 }, { xPercent: 0, duration: 1.3, ease: 'expo.out' }, 0.16)
+            .fromTo(look(duo), { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.16)
+            .fromTo(phone, { yPercent: 50 }, { yPercent: 0, duration: 1.2, ease: 'expo.out' }, 0.26)
+            .fromTo(look(phone), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.26);
+        }
       });
+
+      // The whole line-up turns a little toward the cursor; the glass glare follows it.
+      const scene = q('#srScene'), stageEl = q('.sr__stage');
+      if (fine && scene) {
+        const rx = gsap.quickTo(scene, 'rotationX', { duration: 1.4, ease: 'power3' });
+        const ry = gsap.quickTo(scene, 'rotationY', { duration: 1.4, ease: 'power3' });
+        srEl.addEventListener('pointermove', e => {
+          const r = stageEl.getBoundingClientRect();
+          const nx = Math.max(-0.6, Math.min(0.6, (e.clientX - r.left) / r.width - 0.5));
+          const ny = Math.max(-0.6, Math.min(0.6, (e.clientY - r.top) / r.height - 0.5));
+          ry(nx * 8); rx(-ny * 5);
+          srEl.style.setProperty('--gx', `${(70 - nx * 60).toFixed(1)}%`);
+        });
+        srEl.addEventListener('pointerleave', () => { rx(0); ry(0); srEl.style.removeProperty('--gx'); });
+      }
     }
 
     // Hero copy drifts apart as you scroll away — a little depth.
@@ -216,167 +257,136 @@
   }
   initMotion();
 
-  /* ── Live build: types each client's real brand tokens, then reveals their site ── */
-  const lbRoot = $('#liveBuild');
-  const lbData = $('#lbData');
-  if (lbRoot && lbData) {
-    const sites = JSON.parse(lbData.textContent);
-    const code = $('#lbCode');
-    const pre = code.parentElement;
-    const urlEl = $('#lbUrl');
-    const link = $('#lbLink');
-    const tabs = $$('.lb__tab', lbRoot);
-    const status = $('.lb__status-t', lbRoot);
-    let imgOn = $('#lbImgA');
-    let imgIn = $('#lbImgB');
-    const scan = $('.lb__scan', lbRoot);
-    let idx = 0, run = 0, visible = true, paused = false, holdTimer = 0;
+  /* ── Showroom: one client on every screen, then the next wipes in across all of them ── */
+  const sr = $('.sr');
+  const srData = $('#srData');
+  if (sr && srData) {
+    const sites = JSON.parse(srData.textContent);
+    const tabs = $$('.sr__tab', sr);
+    const cards = $$('.bc', sr);
+    const screen = k => $(`[data-dev="${k}"] .dev__screen`, sr);
+    const screens = { ipad: screen('ipad'), mac: screen('mac'), duo: screen('duo'), phone: screen('phone') };
+    const SIZES = { mac: '(min-width: 1024px) 580px, 76vw', duo: '(min-width: 1024px) 240px, 32vw' };
+    const DELAY = { ipad: 0, phone: 90, mac: 160, duo: 260 };
+    const cap = { who: $('.sr__who', sr), logo: $('#srLogo'), name: $('#srName'), where: $('#srWhere'), cas: $('#srCase'), visit: $('#srVisit'), domain: $('#srDomain') };
+    const HOLD = 5200;
+    const EASE = 'cubic-bezier(.7, 0, .2, 1)';
+    let idx = 0, run = 0, visible = false, paused = false, engaged = false;
 
-    const pad = (s, n) => s + ' '.repeat(Math.max(1, n - s.length));
-    const program = s => {
-      const w = Math.max(...s.palette.map(p => p.v.length), 9) + 2;
-      const ops = [
-        ['c', `/* ${s.domain} */`], ['nl'],
-        ['c', `/* ${s.where} */`], ['nl'], ['nl'],
-        ['s', ':root'], ['p', ' {'], ['nl'],
-      ];
-      s.palette.forEach(p => { ops.push(['p', '  '], ['v', pad(p.v + ':', w)], ['sw', p.hex], ['n', p.hex], ['p', ';'], ['nl']); });
-      ops.push(['p', '  '], ['v', pad('--display:', w)], ['k', `"${s.display}"`], ['p', ';'], ['nl']);
-      if (s.body !== s.display) ops.push(['p', '  '], ['v', pad('--text:', w)], ['k', `"${s.body}"`], ['p', ';'], ['nl']);
-      if (s.accent) ops.push(['p', '  '], ['v', pad('--accent:', w)], ['k', `"${s.accent}"`], ['p', ';'], ['nl']);
-      ops.push(['p', '}'], ['nl'], ['nl']);
-      ops.push(['s', 'h1'], ['p', ' {'], ['nl'], ['p', '  font-family: '], ['v', 'var(--display)'], ['p', ';'], ['nl']);
-      ops.push(['p', '  color: '], ['v', `var(${s.palette[1]?.v || s.palette[0].v})`], ['p', ';'], ['nl'], ['p', '}']);
-      return ops;
+    // what is showing on each screen, and the wipe in progress (if any)
+    const st = new Map(Object.entries(screens).map(([k, el]) => [el, { on: k === 'phone' ? cards[0] : $('img.is-on', el), pending: null }]));
+    const settle = el => {
+      const s = st.get(el);
+      if (!s.pending) return;
+      const { inc, out, anims } = s.pending;
+      s.pending = null;
+      anims.forEach(a => a.cancel());
+      out.classList.remove('is-on');
+      inc.classList.remove('is-in');
+      inc.classList.add('is-on');
+      s.on = inc;
     };
+    const wipe = (el, inc, delay) => {
+      const s = st.get(el);
+      const out = s.on;
+      if (inc === out) return;
+      if (reduced || !inc.animate) { out.classList.remove('is-on'); inc.classList.add('is-on'); s.on = inc; return; }
+      inc.classList.add('is-in');
+      const t = { duration: 1150, delay, easing: EASE, fill: 'both' };
+      const a = inc.animate([{ clipPath: 'inset(0 100% 0 0)', transform: 'scale(1.08)' }, { clipPath: 'inset(0 0% 0 0)', transform: 'scale(1)' }], t);
+      const edge = $('.sr__edge', el);
+      const e = edge.animate([{ left: '0%', opacity: 1 }, { left: '100%', opacity: 1 }], { ...t, fill: 'none' });
+      s.pending = { inc, out, anims: [a, e] };
+      a.finished.then(() => { if (s.pending && s.pending.inc === inc) settle(el); }, () => {});
+    };
+    const warm = s => [s.mac, s.ipad, s.duo].forEach(d => { new Image().src = d.src; });
 
-    const caret = document.createElement('span');
-    caret.className = 'caret';
-
-    function renderInstant(ops) {
-      code.textContent = '';
-      for (const [cls, text] of ops) {
-        if (cls === 'nl') code.append('\n');
-        else if (cls === 'sw') { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = text; code.append(sw); }
-        else { const sp = document.createElement('span'); sp.className = cls; sp.textContent = text; code.append(sp); }
-      }
-      code.append(caret);
-    }
-
-    function typeUrl(domain, myRun) {
-      urlEl.textContent = '';
-      let i = 0;
-      const step = () => {
-        if (myRun !== run) return;
-        urlEl.textContent = domain.slice(0, ++i);
-        if (i < domain.length) setTimeout(step, 22);
+    function caption(s) {
+      const set = () => {
+        cap.logo.src = `/assets/work/${s.slug}/logo-320.webp`;
+        cap.name.textContent = s.name;
+        cap.where.textContent = s.where;
+        cap.cas.href = `/portfolio/${s.slug}/`;
+        cap.visit.href = s.url;
+        cap.domain.textContent = s.domain;
       };
-      step();
+      if (reduced || !cap.who.animate) return set();
+      cap.who.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 220, easing: 'ease-in', fill: 'forwards' })
+        .finished.then(() => { set(); cap.who.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' }); }, set);
     }
 
-    function reveal(s, myRun, first) {
-      if (myRun !== run) return;
-      lbRoot.classList.add('is-done');
-      status.textContent = 'live';
-      lbRoot.classList.remove('is-building');
-      link.href = `/portfolio/${s.slug}/`;
-      link.setAttribute('aria-label', `${s.name} case study`);
-      const done = () => {
-        if (myRun !== run) return;
-        imgOn.classList.remove('is-on');
-        imgIn.classList.remove('is-in');
-        imgIn.classList.add('is-on');
-        [imgOn, imgIn] = [imgIn, imgOn];
-        scheduleNext(myRun);
-      };
-      if (first) { scan.classList.remove('is-run'); void scan.offsetWidth; scan.classList.add('is-run'); scheduleNext(myRun); return; }
-      imgIn.alt = `${s.name} website`;
-      const go = () => {
-        if (myRun !== run) return;
-        if (reduced) return done();
-        imgIn.classList.add('is-in');
-        scan.classList.remove('is-run'); void scan.offsetWidth; scan.classList.add('is-run');
-        setTimeout(done, 1080);
-      };
-      imgIn.srcset = `${s.img} 1440w, ${s.img2x} 2880w`;
-      imgIn.src = s.img;
-      if (imgIn.complete && imgIn.naturalWidth > 1) go(); else imgIn.onload = go;
-    }
-
-    function scheduleNext(myRun) {
-      clearTimeout(holdTimer);
-      if (reduced) return;
-      const hold = 3600;
-      const tab = tabs[idx];
-      tab.style.setProperty('--p', 0);
-      const t0 = performance.now();
-      const bar = () => { if (myRun !== run) return; const k = Math.min(1, (performance.now() - t0) / hold); tab.style.setProperty('--p', k.toFixed(3)); if (k < 1) requestAnimationFrame(bar); };
-      requestAnimationFrame(bar);
-      holdTimer = setTimeout(() => { if (myRun === run) waitThen(() => play((idx + 1) % sites.length)); }, hold);
-    }
-
-    // The first screenshot stays put until the visitor does something (scroll, touch, move the mouse, press a key).
-    // Rotating before that would keep repainting the largest thing on the screen while the page is still settling.
-    let engaged = false;
-    const engage = () => { engaged = true; ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(ev => removeEventListener(ev, engage)); };
-    ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(ev => addEventListener(ev, engage, { passive: true }));
-
-    function waitThen(fn) {
-      const ready = () => engaged && visible && !paused && !document.hidden;
-      if (ready()) return fn();
-      const iv = setInterval(() => { if (ready()) { clearInterval(iv); fn(); } }, 300);
-    }
-
-    function play(i, first = false) {
+    function play(i) {
       const myRun = ++run;
       idx = i;
       const s = sites[i];
-      tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.style.setProperty('--p', 0); });
-      // keep the active tab in view by scrolling the tab strip only (never the page)
-      const strip = tabs[i].parentElement;
-      const tl = tabs[i].offsetLeft - strip.offsetLeft, tr = tl + tabs[i].offsetWidth;
-      if (tl < strip.scrollLeft) strip.scrollLeft = tl - 12; else if (tr > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = tr - strip.clientWidth + 12;
-      lbRoot.classList.remove('is-done');
-      if (!first) lbRoot.classList.add('is-building');
-      status.textContent = 'writing';
-      // warm the next screenshot while we type
-      const nx = sites[(i + 1) % sites.length];
-      const warmNext = () => { new Image().src = nx.img; };
-      if (engaged) warmNext(); else { const iv = setInterval(() => { if (engaged) { clearInterval(iv); warmNext(); } }, 300); }
-      const ops = program(s);
-      if (reduced) { renderInstant(ops); urlEl.textContent = s.domain; return reveal(s, myRun, first); }
-      typeUrl(s.domain, myRun);
-      code.textContent = '';
-      code.append(caret);
-      let o = 0, c = 0, cur = null;
-      const tick = () => {
+      tabs.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === i)); t.style.setProperty('--p', 0); });
+      sr.style.setProperty('--glow', s.glow);
+      caption(s);
+      Object.values(screens).forEach(settle);
+      // load the three screenshots into the hidden layers, then wipe them in together, left to right
+      const jobs = ['ipad', 'mac', 'duo'].map(k => {
+        const el = screens[k];
+        const inc = $$('img', el).find(im => im !== st.get(el).on);
+        const d = s[k];
+        if (d.srcset) { inc.sizes = SIZES[k]; inc.srcset = d.srcset; } else inc.removeAttribute('srcset');
+        inc.src = d.src;
+        inc.alt = d.alt;
+        return { k, el, inc, ready: inc.decode ? inc.decode().catch(() => {}) : Promise.resolve() };
+      });
+      Promise.all(jobs.map(j => j.ready)).then(() => {
         if (myRun !== run) return;
-        if (!visible || document.hidden) return requestAnimationFrame(tick);
-        let budget = 3 + Math.round(Math.random() * 3);
-        while (budget > 0 && o < ops.length) {
-          const [cls, text] = ops[o];
-          if (cls === 'nl') { caret.before('\n'); o++; cur = null; budget -= 2; continue; }
-          if (cls === 'sw') { const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = text; caret.before(sw); o++; continue; }
-          if (!cur) { cur = document.createElement('span'); cur.className = cls; caret.before(cur); c = 0; }
-          const n = Math.min(budget, text.length - c);
-          cur.textContent += text.slice(c, c + n);
-          c += n; budget -= n;
-          if (c >= text.length) { o++; cur = null; }
-        }
-        pre.scrollTop = pre.scrollHeight;
-        if (o < ops.length) requestAnimationFrame(tick);
-        else setTimeout(() => reveal(s, myRun, first), 260);
+        jobs.forEach(j => wipe(j.el, j.inc, DELAY[j.k]));
+        wipe(screens.phone, cards[i], DELAY.phone);
+        countdown(myRun);
+      });
+      warm(sites[(i + 1) % sites.length]);
+    }
+
+    // The orange bar under the active client fills up; when it's full, the next client comes on.
+    // It only runs while the showroom is on screen and the visitor isn't hovering the controls.
+    function countdown(myRun) {
+      if (reduced) return;
+      const tab = tabs[idx];
+      let elapsed = 0, last = performance.now();
+      const tick = now => {
+        if (myRun !== run) return;
+        const live = engaged && visible && !paused && !document.hidden;
+        if (live) elapsed += Math.min(100, now - last);
+        last = now;
+        const k = Math.min(1, elapsed / HOLD);
+        tab.style.setProperty('--p', k.toFixed(4));
+        if (k >= 1) return play((idx + 1) % sites.length);
+        if (!visible) return setTimeout(() => requestAnimationFrame(t => { last = t; tick(t); }), 400);
+        requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     }
 
-    tabs.forEach((t, k) => t.addEventListener('click', () => { clearTimeout(holdTimer); play(k); }));
-    lbRoot.addEventListener('pointerenter', () => { paused = true; });
-    lbRoot.addEventListener('pointerleave', () => { paused = false; });
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.15 }).observe(lbRoot);
+    // The first client stays put until the visitor does something (scroll, touch, move the mouse, press a key),
+    // so the biggest image on the page isn't repainting while it's still loading.
+    const EVENTS = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'];
+    const engage = () => { engaged = true; EVENTS.forEach(ev => removeEventListener(ev, engage)); warm(sites[1 % sites.length]); };
+    EVENTS.forEach(ev => addEventListener(ev, engage, { passive: true }));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.25 }).observe($('.sr__stage', sr));
 
-    // start once the intro animation has settled
-    setTimeout(() => play(0, true), reduced ? 0 : 900);
+    tabs.forEach((t, k) => t.addEventListener('click', () => { if (k !== idx) play(k); }));
+    const ctrl = $('.sr__cap', sr);
+    ctrl.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') paused = true; });
+    ctrl.addEventListener('pointerleave', () => { paused = false; });
+    ctrl.addEventListener('focusin', () => { paused = true; });
+    ctrl.addEventListener('focusout', () => { paused = false; });
+
+    // Tap the devices to open the case study; swipe them to change client.
+    const sceneEl = $('#srScene');
+    let sx = 0, sy = 0, swiped = false;
+    sceneEl.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiped = false; }, { passive: true });
+    sceneEl.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; play((idx + (dx < 0 ? 1 : sites.length - 1)) % sites.length); }
+    }, { passive: true });
+    sceneEl.addEventListener('click', () => { if (!swiped) location.href = cap.cas.href; swiped = false; });
+
+    countdown(run);
   }
 
   /* ── Side-scrolling rails: drag with a mouse, arrow buttons, progress dots ── */
