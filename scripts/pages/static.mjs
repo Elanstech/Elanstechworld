@@ -2,7 +2,7 @@ import { SITE, esc, page, businessSchema, breadcrumbSchema, faqSchema, faqList, 
 
 /* ─────────────────────────── WHY US ─────────────────────────── */
 const WHY_FAQS = [
-  { q: "Who is Elan's Tech World?", a: "Elan's Tech World (ETW for short) is a full-service creative and digital studio based in Rego Park, Queens, serving all five boroughs of New York City and Long Island. Elan Cohen leads every project personally." },
+  { q: "Who is Elan's Tech World?", a: "Elan's Tech World (ETW for short) is a full-service creative and digital studio based in Rego Park, Queens, serving all five boroughs of New York City and Long Island. Elan Cohen leads every project personally. Our registered company name is Elan Tech World Inc." },
   { q: "Is ETW the same as Elan's Tech World?", a: "Yes. ETW is our initials, and you'll also see the name typed as Elans Tech World or Elan Tech World — it's all the same studio in Rego Park, Queens, at elanstechworld.com and (929) 417-6819. We're a web design and marketing studio, not connected to the Windows developer tool that shares the initials." },
   { q: 'What do you actually do?', a: 'Websites, SEO and Google Ads, Google Business Profiles, Instagram filming and management, cinematic video and photo editing, logos and branding, PR, business cards and flyers, circle and glass signs, QR stands and property management systems.' },
   { q: 'What makes you different?', a: 'One team runs your whole presence, and every website is hand-coded from a blank page — no WordPress themes, no Wix, no page builders. You receive the complete source code at handover.' },

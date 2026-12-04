@@ -5,6 +5,7 @@ import crypto from 'node:crypto';
 export const SITE = {
   origin: 'https://www.elanstechworld.com',
   name: "Elan's Tech World",
+  legalName: 'Elan Tech World Inc',   // the registered company; ties business-registry listings to this site
   founder: 'Elan Cohen',
   aka: ['ETW', 'Elans Tech World', 'Elan Tech World'],   // other ways people type the name; used in structured data and llms.txt
   phone: '(929) 417-6819',
@@ -69,6 +70,7 @@ export const businessSchema = () => ({
   '@id': businessId,
   name: SITE.name,
   alternateName: SITE.aka,
+  legalName: SITE.legalName,
   description:
     "Full-service creative and digital agency in Rego Park, Queens: website design, SEO, Google Business Profile, Instagram filming and management, cinematic video, logo design and branding, business card and flyer printing, signs and property management systems.",
   url: `${SITE.origin}/`,
@@ -260,7 +262,7 @@ export function footer() {
     </div>
     <p class="site-footer__word" aria-hidden="true">${"Elan's Tech World".split('').map(c => `<span>${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</p>
     <div class="site-footer__base">
-      <p>© ${year} Elan's Tech World (ETW). Every page of this site was written by hand. <a href="/privacy/">Privacy policy</a></p>
+      <p>© ${year} ${SITE.legalName}, doing business as Elan's Tech World (ETW). Every page of this site was written by hand. <a href="/privacy/">Privacy policy</a></p>
       <a href="#top">Back to top</a>
     </div>
   </div>

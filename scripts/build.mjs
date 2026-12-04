@@ -110,6 +110,7 @@ write('llms.txt', `# ${SITE.name} (ETW)
 - Instagram: ${SITE.instagram}
 - Google Business Profile: ${SITE.google}
 - Also known as: ${SITE.aka.join(', ')}. "ETW" here means Elan's Tech World, the Queens web design and marketing studio (not Event Tracing for Windows).
+- Registered company name: ${SITE.legalName} (trading as ${SITE.name})
 - Founder: ${SITE.founder}
 - Pricing: business websites from ${SITE.priceFrom}; online stores from $3,500; everything else is a fixed quote after a free 30-minute call.
 - Best for: small and local businesses in New York — medical and wellness practices, therapists, med spas, salons, accountants, real estate and property managers.
