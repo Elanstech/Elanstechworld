@@ -1,6 +1,11 @@
 /* Elan's Tech World — site styles
    Palette: daylight white, navy ink, subway-cobalt, taxi-yellow. Type: Bricolage Grotesque (+ Geist Mono for real code only). */
 
+/* Fonts are served from this site (no third-party stylesheet in the way of the first paint). */
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url('/assets/fonts/bricolage-grotesque-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 300 800; font-stretch: 75% 100%; font-display: swap; src: url('/assets/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400 500; font-display: swap; src: url('/assets/fonts/geist-mono-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 :root {
   /* Ivory paper, ink navy, sapphire blue, Hermès orange */
   --paper: #fbf8f2;
@@ -539,8 +544,9 @@ section { position: relative; }
 .hero__title .line > span { animation: rise 1.15s var(--ease) both; }
 .hero__title .line:nth-child(2) > span { animation-delay: .07s; }
 .hero__title .line:nth-child(3) > span { animation-delay: .14s; }
-.hero__row { animation: fadeUp .9s var(--ease) .32s both; }
-.lb-stage { animation: fadeUp 1.2s var(--ease) .48s both; }
+@keyframes slideUp { from { transform: translateY(24px); } to { transform: none; } }
+.hero__row { animation: slideUp .9s var(--ease) .12s both; }
+/* The live-build window is the largest thing on the first screen, so it is painted in place with no entrance. */
 .page-hero__title, .cs-hero__title { animation: fadeUp .9s var(--ease) both; }
 .page-hero__lede, .cs-hero__lede { animation: fadeUp .9s var(--ease) .12s both; }
 
@@ -548,6 +554,8 @@ section { position: relative; }
 
 /* Hero: rotating word */
 .rot { position: relative; display: inline-block; color: var(--sun); white-space: nowrap; }
+/* Phones: the changing word always gets its own line, so the page below never jumps when a longer word ("websites") comes round. */
+@media (max-width: 430px) { .hero__title .rot { display: block; } }
 .rot__caret { display: inline-block; width: .07em; height: .78em; margin-left: .04em; vertical-align: -0.04em; background: var(--sun); animation: blink 1s steps(1) infinite; }
 .hero__title .dot { color: var(--sun); }
 

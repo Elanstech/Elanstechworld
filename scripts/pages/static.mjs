@@ -2,14 +2,15 @@ import { SITE, esc, page, businessSchema, breadcrumbSchema, faqSchema, faqList, 
 
 /* ─────────────────────────── WHY US ─────────────────────────── */
 const WHY_FAQS = [
-  { q: "Who is Elan's Tech World?", a: "Elan's Tech World is a full-service creative and digital studio based in Rego Park, Queens, serving all five boroughs of New York City and Long Island. Elan Cohen leads every project personally." },
+  { q: "Who is Elan's Tech World?", a: "Elan's Tech World (ETW for short) is a full-service creative and digital studio based in Rego Park, Queens, serving all five boroughs of New York City and Long Island. Elan Cohen leads every project personally." },
+  { q: "Is ETW the same as Elan's Tech World?", a: "Yes. ETW is our initials, and you'll also see the name typed as Elans Tech World or Elan Tech World — it's all the same studio in Rego Park, Queens, at elanstechworld.com and (929) 417-6819. We're a web design and marketing studio, not connected to the Windows developer tool that shares the initials." },
   { q: 'What do you actually do?', a: 'Websites, SEO and Google Ads, Google Business Profiles, Instagram filming and management, cinematic video and photo editing, logos and branding, PR, business cards and flyers, circle and glass signs, QR stands and property management systems.' },
   { q: 'What makes you different?', a: 'One team runs your whole presence, and every website is hand-coded from a blank page — no WordPress themes, no Wix, no page builders. You receive the complete source code at handover.' },
   { q: 'What does it cost?', a: 'Business websites start at $2,000 and online stores at $3,500. Everything else is quoted after a free call as a fixed price, with no long-term contract.' },
 ];
 
 export function whyUsPage() {
-  const schema = [businessSchema(), faqSchema(WHY_FAQS), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Why us', path: '/whyus/' }])];
+  const schema = [businessSchema(), { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${SITE.origin}/whyus/#about`, url: `${SITE.origin}/whyus/`, name: "About Elan's Tech World (ETW)", mainEntity: { '@id': `${SITE.origin}/#business` } }, faqSchema(WHY_FAQS), breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Why us', path: '/whyus/' }])];
   const areas = [
     ['Queens', ['Rego Park', 'Forest Hills', 'Kew Gardens', 'Middle Village', 'Jackson Heights', 'Astoria', 'Flushing', 'Bayside', 'Long Island City']],
     ['Manhattan', ['Midtown', 'Financial District', 'Upper East Side', 'Upper West Side', 'Chelsea', 'Harlem']],
@@ -20,7 +21,7 @@ export function whyUsPage() {
 <section class="page-hero">
   <div class="wrap">
     <h1 class="page-hero__title" data-reveal="chars">Why us</h1>
-    <p class="page-hero__lede">New York businesses hire us instead of a template builder, five separate vendors or a 40-person agency. Here's the honest version of why.</p>
+    <p class="page-hero__lede">Elan's Tech World (ETW) is the studio New York businesses hire instead of a template builder, five separate vendors or a 40-person agency. Here's the honest version of why.</p>
   </div>
 </section>
 
@@ -105,8 +106,8 @@ export function whyUsPage() {
 `;
   return page({
     meta: {
-      title: "Why Us — Full-Service Studio in Queens, NYC | Elan's Tech World",
-      description: "One team for your website, SEO, Instagram, branding, print and signs — led by Elan in Rego Park, Queens. Hand-coded sites you own, fixed prices, a direct line.",
+      title: "About Elan's Tech World (ETW) — Why New York Businesses Hire Us",
+      description: "Elan's Tech World (ETW) is one team for your website, SEO, Instagram, branding, print and signs, led by Elan in Rego Park, Queens. Hand-coded sites you own, fixed prices.",
       path: '/whyus/',
       schema,
     },

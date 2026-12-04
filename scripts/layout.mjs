@@ -6,6 +6,7 @@ export const SITE = {
   origin: 'https://www.elanstechworld.com',
   name: "Elan's Tech World",
   founder: 'Elan Cohen',
+  aka: ['ETW', 'Elans Tech World', 'Elan Tech World'],   // other ways people type the name; used in structured data and llms.txt
   phone: '(929) 417-6819',
   tel: '+19294176819',
   sms: "sms:+19294176819?&body=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20website.",   // one-tap text with a first line filled in
@@ -67,7 +68,7 @@ export const businessSchema = () => ({
   '@type': 'ProfessionalService',
   '@id': businessId,
   name: SITE.name,
-  alternateName: ['Elans Tech World', 'ETW'],
+  alternateName: SITE.aka,
   description:
     "Full-service creative and digital agency in Rego Park, Queens: website design, SEO, Google Business Profile, Instagram filming and management, cinematic video, logo design and branding, business card and flyer printing, signs and property management systems.",
   url: `${SITE.origin}/`,
@@ -75,7 +76,7 @@ export const businessSchema = () => ({
   image: `${SITE.origin}/assets/images/og-image.jpg`,
   telephone: '+1-929-417-6819',
   email: SITE.email,
-  founder: { '@type': 'Person', name: SITE.founder, jobTitle: 'Founder' },
+  founder: { '@type': 'Person', '@id': `${SITE.origin}/#founder`, name: SITE.founder, jobTitle: 'Founder', worksFor: { '@id': businessId } },
   slogan: 'Your whole online presence, run by one team.',
   contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+1-929-417-6819', email: SITE.email, areaServed: 'US-NY', availableLanguage: ['English'] },
   makesOffer: [
@@ -144,9 +145,7 @@ export function head({ title, description, path, image, schema = [], preload = [
 <link rel="icon" href="/assets/favicon/favicon-96x96.png?v=${ICON_V}" sizes="96x96" type="image/png">
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=${ICON_V}">
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=${ICON_V}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
 <link rel="stylesheet" href="/css/site.css?v=${CSS_V}">
 <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motionOK)d.classList.remove('motion')},3000)}})(document.documentElement)</script>
 ${preload.map(p => `<link rel="preload" as="image" href="${p.href}"${p.srcset ? ` imagesrcset="${p.srcset}" imagesizes="${p.sizes || '100vw'}"` : ''} fetchpriority="high">`).join('\n')}
@@ -168,7 +167,7 @@ function megaMenu() {
         </ul>
       </div>`).join('\n      ')}
       <a class="mega__feature" href="/portfolio/${feat.slug}/">
-        <span class="mega__feature-logo"><img src="/assets/work/${feat.slug}/logo.webp" alt="" loading="lazy" width="120" height="120"></span>
+        <span class="mega__feature-logo"><img src="/assets/work/${feat.slug}/logo-320.webp" alt="" loading="lazy" width="120" height="120"></span>
         <span class="mega__feature-k">Latest project</span>
         <span class="mega__feature-t">${esc(feat.name)}</span>
         <span class="mega__feature-d">Logo, website, screening flow and Instagram — one studio.</span>
@@ -231,7 +230,7 @@ export function footer() {
     </div>
     <div class="site-footer__grid">
       <div>
-        <p class="site-footer__about">A full-service studio in Rego Park, Queens: websites, SEO, Instagram, video, branding, print and signs — your whole online presence, managed by one team across the five boroughs and Long Island.</p>
+        <p class="site-footer__about">Elan's Tech World (ETW) is a full-service studio in Rego Park, Queens: websites, SEO, Instagram, video, branding, print and signs — your whole online presence, managed by one team across the five boroughs and Long Island.</p>
       </div>
       <nav aria-label="Footer: services">
         <h3>Services</h3>
@@ -254,13 +253,14 @@ export function footer() {
           <li><a href="tel:${SITE.tel}">${SITE.phone}</a></li>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
           <li><a href="${SITE.instagram}" rel="noopener" target="_blank">Instagram ${SITE.instagramHandle}</a></li>
+          <li><a href="${SITE.google}" rel="noopener" target="_blank">Find us on Google</a></li>
           <li>Rego Park, Queens, NY</li>
         </ul>
       </div>
     </div>
     <p class="site-footer__word" aria-hidden="true">${"Elan's Tech World".split('').map(c => `<span>${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</p>
     <div class="site-footer__base">
-      <p>© ${year} Elan's Tech World. Every page of this site was written by hand. <a href="/privacy/">Privacy policy</a></p>
+      <p>© ${year} Elan's Tech World (ETW). Every page of this site was written by hand. <a href="/privacy/">Privacy policy</a></p>
       <a href="#top">Back to top</a>
     </div>
   </div>

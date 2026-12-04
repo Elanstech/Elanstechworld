@@ -315,9 +315,16 @@
       holdTimer = setTimeout(() => { if (myRun === run) waitThen(() => play((idx + 1) % sites.length)); }, hold);
     }
 
+    // The first screenshot stays put until the visitor does something (scroll, touch, move the mouse, press a key).
+    // Rotating before that would keep repainting the largest thing on the screen while the page is still settling.
+    let engaged = false;
+    const engage = () => { engaged = true; ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(ev => removeEventListener(ev, engage)); };
+    ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'wheel', 'scroll'].forEach(ev => addEventListener(ev, engage, { passive: true }));
+
     function waitThen(fn) {
-      if (visible && !paused && !document.hidden) return fn();
-      const iv = setInterval(() => { if (visible && !paused && !document.hidden) { clearInterval(iv); fn(); } }, 300);
+      const ready = () => engaged && visible && !paused && !document.hidden;
+      if (ready()) return fn();
+      const iv = setInterval(() => { if (ready()) { clearInterval(iv); fn(); } }, 300);
     }
 
     function play(i, first = false) {
@@ -325,12 +332,17 @@
       idx = i;
       const s = sites[i];
       tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.style.setProperty('--p', 0); });
-      tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // keep the active tab in view by scrolling the tab strip only (never the page)
+      const strip = tabs[i].parentElement;
+      const tl = tabs[i].offsetLeft - strip.offsetLeft, tr = tl + tabs[i].offsetWidth;
+      if (tl < strip.scrollLeft) strip.scrollLeft = tl - 12; else if (tr > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = tr - strip.clientWidth + 12;
       lbRoot.classList.remove('is-done');
       if (!first) lbRoot.classList.add('is-building');
       status.textContent = 'writing';
       // warm the next screenshot while we type
-      const nx = sites[(i + 1) % sites.length]; const warm = new Image(); warm.src = nx.img;
+      const nx = sites[(i + 1) % sites.length];
+      const warmNext = () => { new Image().src = nx.img; };
+      if (engaged) warmNext(); else { const iv = setInterval(() => { if (engaged) { clearInterval(iv); warmNext(); } }, 300); }
       const ops = program(s);
       if (reduced) { renderInstant(ops); urlEl.textContent = s.domain; return reveal(s, myRun, first); }
       typeUrl(s.domain, myRun);

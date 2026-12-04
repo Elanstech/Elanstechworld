@@ -149,6 +149,11 @@
     <image:image><image:loc>https://www.elanstechworld.com/assets/work/barber-world-nyc/hero.webp</image:loc><image:title>Barber World website</image:title></image:image>
   </url>
   <url>
+    <loc>https://www.elanstechworld.com/events/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://www.elanstechworld.com/privacy/</loc>
     <lastmod>2026-12-04</lastmod>
     <priority>0.3</priority>

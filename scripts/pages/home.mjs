@@ -1,8 +1,9 @@
 import { SITE, DATA, esc, page, businessSchema, faqSchema, faqList } from '../layout.mjs';
-import { stage, host } from '../media.mjs';
+import { stage, host, webpSize } from '../media.mjs';
 
 export const HOME_FAQS = [
   { q: 'What does Elan\'s Tech World do?', a: 'We are a full-service studio in Rego Park, Queens. We design and build websites, run SEO, Google Ads and Google Business Profiles, film and manage Instagram, edit video and photos, design logos and brands, print business cards and flyers, make indoor signs and QR stands, and build property management systems.' },
+  { q: 'What is ETW?', a: "ETW is short for Elan's Tech World, the full-service creative and digital studio in Rego Park, Queens, New York City, led by Elan Cohen. We build websites and run SEO, Google Business Profiles, Instagram, video, branding, print and signs for local businesses across the five boroughs and Long Island." },
   { q: 'How much does a website cost?', a: 'Business websites start at $2,000 and online stores at $3,500. Other services are quoted after a free call, and every quote is a fixed price agreed before work starts.' },
   { q: 'Can you manage our whole online presence?', a: 'Yes. Many clients hand us everything — website, Google Business Profile, SEO, Instagram and print — so it all stays consistent and they have one person to call.' },
   { q: 'Do you come to us to film for Instagram?', a: 'Yes. We write the scripts and shot lists, film on-site across New York City and Long Island, edit the reels and post them.' },
@@ -28,6 +29,14 @@ export function liveBuildData(projects) {
   }));
 }
 
+// A logo plate image: the 320px copy for most screens, the full-size one only where the plate is big enough to need it.
+const logoImg = p => {
+  const base = `/assets/work/${p.slug}/logo`;
+  const full = webpSize(`assets/work/${p.slug}/logo.webp`);
+  const set = full && full.w > 320 ? ` srcset="${base}-320.webp 320w, ${base}.webp ${full.w}w" sizes="(min-width: 1320px) 230px, (min-width: 880px) 18vw, 154px"` : '';
+  return `<img src="${base}-320.webp"${set} alt="${esc(p.name)} logo designed by Elan's Tech World" loading="lazy">`;
+};
+
 // Logos on a slow horizontal scroll: it drifts by itself, and you can swipe or drag it.
 export const logoMarquee = (list, { id = 'logos-title', sectionId = '' } = {}) => `<section class="lm"${sectionId ? ` id="${sectionId}"` : ''} aria-labelledby="${id}">
   <div class="wrap">
@@ -38,7 +47,7 @@ export const logoMarquee = (list, { id = 'logos-title', sectionId = '' } = {}) =
   </div>
   <div class="lm__rail" data-rail data-marquee role="region" aria-label="Logos we've designed — scroll sideways" tabindex="0">
     <ul class="lm__track">
-      ${list.map(p => `<li><a href="/portfolio/${p.slug}/"><span class="lm__plate${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo designed by Elan's Tech World" loading="lazy"></span><span class="lm__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
+      ${list.map(p => `<li><a href="/portfolio/${p.slug}/"><span class="lm__plate${p.logoDark ? ' is-dark' : ''}">${logoImg(p)}</span><span class="lm__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
     </ul>
   </div>
 </section>`;
@@ -51,7 +60,7 @@ export function homePage() {
   const first = projects[0];
   const schema = [
     businessSchema(),
-    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.origin}/#website`, name: SITE.name, url: `${SITE.origin}/`, publisher: { '@id': `${SITE.origin}/#business` } },
+    { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.origin}/#website`, name: SITE.name, alternateName: SITE.aka, url: `${SITE.origin}/`, inLanguage: 'en-US', publisher: { '@id': `${SITE.origin}/#business` } },
     faqSchema(HOME_FAQS),
   ];
 
@@ -66,10 +75,10 @@ export function homePage() {
             <h3><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h3>
             <a class="link-arrow" href="/portfolio/${p.slug}/">See the case study</a>
           </div>
-          <span class="wk__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
+          <span class="wk__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
         </header>
         <a class="wk__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true">
-        ${stage(p, { lazy: i > 0, scale: 'min(1120px, 86vw)' })}
+        ${stage(p, { scale: 'min(1120px, 86vw)' })}
         </a>
       </article>`).join('');
 
@@ -103,7 +112,7 @@ export function homePage() {
       </span>
     </h1>
     <div class="hero__row">
-      <p class="hero__lede">Elan's Tech World is a full-service studio in Rego Park, Queens. Websites, SEO, Instagram filming, branding, print and signs — your whole online presence, run by one team, so you never juggle five vendors again.</p>
+      <p class="hero__lede">Elan's Tech World (ETW) is a full-service studio in Rego Park, Queens. Websites, SEO, Instagram filming, branding, print and signs — your whole online presence, run by one team, so you never juggle five vendors again.</p>
       <div class="hero__ctas">
         <a class="btn btn--sun btn--lg" href="/contact/">Book a free call</a>
         <a class="btn btn--line btn--lg" href="/services/">See all services</a>
@@ -215,8 +224,8 @@ ${logoMarquee(allProjects)}
 
   return page({
     meta: {
-      title: "Web Design, SEO & Social Media Agency in Queens | Elan's Tech World",
-      description: 'Full-service studio in Queens, NYC: website design, SEO, Instagram filming, branding, business cards and signs for New York businesses. Call (929) 417-6819.',
+      title: "Web Design, SEO & Social Media Agency in Queens | Elan's Tech World (ETW)",
+      description: "Elan's Tech World (ETW) is a full-service studio in Queens, NYC: website design, SEO, Instagram filming, branding, business cards and signs. Call (929) 417-6819.",
       path: '/',
       schema,
       preload: [{ href: `/assets/work/${first.slug}/hero-1440.webp`, srcset: `/assets/work/${first.slug}/hero-1440.webp 1440w, /assets/work/${first.slug}/hero.webp 2880w`, sizes: '(min-width: 900px) 60vw, 92vw' }],

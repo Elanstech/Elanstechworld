@@ -27,7 +27,7 @@ export function portfolioIndex() {
     return `
       <article class="wt${big ? ' wt--lead' : ''}" style="--tint:${p.tint || '#b48a5a'}" data-reveal>
         <div class="wt__text">
-          <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
+          <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
           <p class="wt__meta">${esc(p.type)} · ${esc(p.location)}${p.isNew ? ' <span class="tag tag--new">New</span>' : ''}${p.status ? ` <span class="tag">${esc(p.status)}</span>` : ''}</p>
           <h2><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h2>
           ${big ? `<p class="wt__sum">${esc(p.summary)}</p>` : ''}

@@ -3,6 +3,7 @@
 // Vercel runs this automatically on every push (see vercel.json → buildCommand).
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { SITE, DATA } from './layout.mjs';
 import { ROOT } from './media.mjs';
 import { homePage } from './pages/home.mjs';
@@ -58,11 +59,23 @@ for (const [dir, list] of [['portfolio', allProjects], ['services', services]]) 
   }
 }
 
-// Sitemap
+// Sitemap. "lastmod" is the day a page's content last changed (tracked in data/lastmod.json), not the day of the build,
+// so search engines can trust it and re-crawl only what moved.
 const today = new Date().toISOString().slice(0, 10);
+const modFile = path.join(ROOT, 'data/lastmod.json');
+let mods = {};
+try { mods = JSON.parse(fs.readFileSync(modFile, 'utf8')); } catch { /* first run */ }
+const lastmod = u => {
+  const file = path.join(ROOT, u.slice(1), 'index.html');
+  const html = fs.readFileSync(file, 'utf8').replace(/\?v=[0-9a-f]{6,10}/g, '');   // ignore cache-busting stamps
+  const hash = crypto.createHash('sha1').update(html).digest('hex').slice(0, 12);
+  if (!mods[u] || mods[u].hash !== hash) mods[u] = { hash, date: today };
+  return mods[u].date;
+};
 const urls = [
   ['/', '1.0'], ['/services/', '0.9'], ...services.map(x => [`/services/${x.slug}/`, '0.9']), ['/portfolio/', '0.9'], ['/whyus/', '0.7'], ['/contact/', '0.8'],
   ...allProjects.map(p => [`/portfolio/${p.slug}/`, p.featured ? '0.8' : '0.7']),
+  ['/events/', '0.5'],   // hand-made page (not generated here)
   ['/privacy/', '0.3'],
 ];
 const img = p => `\n    <image:image><image:loc>${SITE.origin}/assets/work/${p.slug}/hero.webp</image:loc><image:title>${p.name.replace(/&/g, '&amp;')} website</image:title></image:image>`;
@@ -70,10 +83,11 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(([u, pr]) => {
   const p = allProjects.find(x => u === `/portfolio/${x.slug}/`);
-  return `  <url>\n    <loc>${SITE.origin}${u}</loc>\n    <lastmod>${today}</lastmod>\n    <priority>${pr}</priority>${p ? img(p) : ''}\n  </url>`;
+  return `  <url>\n    <loc>${SITE.origin}${u}</loc>\n    <lastmod>${lastmod(u)}</lastmod>\n    <priority>${pr}</priority>${p ? img(p) : ''}\n  </url>`;
 }).join('\n')}
 </urlset>
 `);
+fs.writeFileSync(modFile, JSON.stringify(Object.fromEntries(urls.map(([u]) => [u, mods[u]])), null, 1) + '\n');
 
 // IndexNow key file: lets us tell Bing (and the assistants that search through it) the moment a page changes.
 write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
@@ -85,7 +99,7 @@ write('robots.txt', `User-agent: *\n${rules}\n\n# AI search and assistants: expl
 
 // llms.txt — a plain-language summary AI assistants can read in one request.
 const priceLine = x => x.price.map(([k, v, t]) => `${k}: ${v}${t ? ` (${t})` : ''}`).join('; ');
-write('llms.txt', `# ${SITE.name}
+write('llms.txt', `# ${SITE.name} (ETW)
 
 > Full-service creative and digital studio in Rego Park, Queens, New York City. One team for a local business's whole online presence: website design, SEO and Google Ads, Google Business Profile, Instagram filming and management, video, logo design and branding, print, signs and property management systems.
 
@@ -95,7 +109,7 @@ write('llms.txt', `# ${SITE.name}
 - Website: ${SITE.origin}/
 - Instagram: ${SITE.instagram}
 - Google Business Profile: ${SITE.google}
-- Also written as: Elans Tech World, ETW
+- Also known as: ${SITE.aka.join(', ')}. "ETW" here means Elan's Tech World, the Queens web design and marketing studio (not Event Tracing for Windows).
 - Founder: ${SITE.founder}
 - Pricing: business websites from ${SITE.priceFrom}; online stores from $3,500; everything else is a fixed quote after a free 30-minute call.
 - Best for: small and local businesses in New York — medical and wellness practices, therapists, med spas, salons, accountants, real estate and property managers.

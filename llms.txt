@@ -1,4 +1,4 @@
-# Elan's Tech World
+# Elan's Tech World (ETW)
 
 > Full-service creative and digital studio in Rego Park, Queens, New York City. One team for a local business's whole online presence: website design, SEO and Google Ads, Google Business Profile, Instagram filming and management, video, logo design and branding, print, signs and property management systems.
 
@@ -8,7 +8,7 @@
 - Website: https://www.elanstechworld.com/
 - Instagram: https://www.instagram.com/elan_tech_world/
 - Google Business Profile: https://www.google.com/maps?cid=16951200880226115955
-- Also written as: Elans Tech World, ETW
+- Also known as: ETW, Elans Tech World, Elan Tech World. "ETW" here means Elan's Tech World, the Queens web design and marketing studio (not Event Tracing for Windows).
 - Founder: Elan Cohen
 - Pricing: business websites from $2,000; online stores from $3,500; everything else is a fixed quote after a free 30-minute call.
 - Best for: small and local businesses in New York — medical and wellness practices, therapists, med spas, salons, accountants, real estate and property managers.
@@ -45,6 +45,9 @@
 
 ### What does Elan's Tech World do?
 We are a full-service studio in Rego Park, Queens. We design and build websites, run SEO, Google Ads and Google Business Profiles, film and manage Instagram, edit video and photos, design logos and brands, print business cards and flyers, make indoor signs and QR stands, and build property management systems.
+
+### What is ETW?
+ETW is short for Elan's Tech World, the full-service creative and digital studio in Rego Park, Queens, New York City, led by Elan Cohen. We build websites and run SEO, Google Business Profiles, Instagram, video, branding, print and signs for local businesses across the five boroughs and Long Island.
 
 ### How much does a website cost?
 Business websites start at $2,000 and online stores at $3,500. Other services are quoted after a free call, and every quote is a fixed price agreed before work starts.
