@@ -84,6 +84,9 @@ export const logoMarquee = (list, { id = 'logos-title', sectionId = '' } = {}) =
 
 const ROTATE = ['websites', 'reels', 'brands', 'logos', 'flyers', 'signs'];
 
+// The clients in the hero showroom, in order (slugs from data/portfolio.json).
+const SHOWROOM = ['alpha-vital-elite-iv', 'cohen-associates', 'lauras-beauty-touch', 'holistic-mental-health-services', 'evia-aesthetics', 'park-city-34'];
+
 
 export function homePage() {
   const { projects, allProjects, services } = DATA;
@@ -94,7 +97,8 @@ export function homePage() {
   ];
 
   // Showroom: the first client on every screen; site.js rotates through the rest.
-  const sr = showroomData(projects);
+  const showroom = SHOWROOM.map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
+  const sr = showroomData(showroom);
   const s0 = sr[0];
   const layers = (d, { lead = false, sizes } = {}) => `<img class="is-on" src="${d.src}"${d.srcset ? ` srcset="${d.srcset}" sizes="${sizes}"` : ''} alt="${esc(d.alt)}"${lead ? ' fetchpriority="high"' : ''} decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><span class="sr__edge" aria-hidden="true"></span>`;
   const srNav = sr.map((s, i) => `<button class="sr__tab" type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="sr__bar"><i></i></span><span class="sr__tab-t"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.name)}</span></button>`).join('');
@@ -168,7 +172,7 @@ export function homePage() {
       <div class="sr__scene" id="srScene">
         <div class="sr__item sr__item--ipad" data-dev="ipad"><div class="sr__pose">${device('ipad', layers(s0.ipad), { lazy: false, sizes: '(min-width: 1024px) 460px, 40vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
         <div class="sr__item sr__item--mac" data-dev="mac"><div class="sr__pose">${device('macbook', layers(s0.mac, { lead: true, sizes: '(min-width: 1024px) 580px, 76vw' }), { lazy: false, sizes: '(min-width: 1024px) 700px, 90vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
-        <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphoneOrange', `${projects.map(brandCard).join('')}<span class="sr__edge"></span>`, { lazy: false, sizes: '(min-width: 1024px) 130px, 18vw' })}<span class="sr__shadow"></span></div></div>
+        <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphoneOrange', `${showroom.map(brandCard).join('')}<span class="sr__edge"></span>`, { lazy: false, sizes: '(min-width: 1024px) 130px, 18vw' })}<span class="sr__shadow"></span></div></div>
         <div class="sr__item sr__item--duo" data-dev="duo"><div class="sr__pose">${device('duoOpen', layers(s0.duo, { sizes: '(min-width: 1024px) 240px, 32vw' }), { lazy: false, sizes: '(min-width: 1024px) 260px, 34vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
       </div>
     </div>
