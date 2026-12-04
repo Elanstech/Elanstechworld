@@ -12,6 +12,8 @@ export const SITE = {
   email: 'elan@elanstechworld.com',
   instagram: 'https://www.instagram.com/elan_tech_world/',
   instagramHandle: '@elan_tech_world',
+  google: 'https://www.google.com/maps?cid=16951200880226115955',   // the Google Business Profile (Maps listing)
+  indexNowKey: '2822c25ce0c759d6ddc645ceaf992724',                          // proves to Bing/IndexNow that URL updates come from this site (served at /<key>.txt)
   area: 'Rego Park, Queens, NY',
   priceFrom: '$2,000',
   // Tracking. Leave blank until the accounts exist — nothing loads while these are empty.
@@ -65,6 +67,7 @@ export const businessSchema = () => ({
   '@type': 'ProfessionalService',
   '@id': businessId,
   name: SITE.name,
+  alternateName: ['Elans Tech World', 'ETW'],
   description:
     "Full-service creative and digital agency in Rego Park, Queens: website design, SEO, Google Business Profile, Instagram filming and management, cinematic video, logo design and branding, business card and flyer printing, signs and property management systems.",
   url: `${SITE.origin}/`,
@@ -97,7 +100,8 @@ export const businessSchema = () => ({
     itemListElement: DATA.services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${SITE.origin}/services/${s.slug}/` } })),
   },
   priceRange: '$$',
-  sameAs: [SITE.instagram],
+  hasMap: SITE.google,
+  sameAs: [SITE.instagram, SITE.google],
 });
 
 const NAV = [

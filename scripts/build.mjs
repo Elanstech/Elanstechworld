@@ -75,6 +75,9 @@ ${urls.map(([u, pr]) => {
 </urlset>
 `);
 
+// IndexNow key file: lets us tell Bing (and the assistants that search through it) the moment a page changes.
+write(`${SITE.indexNowKey}.txt`, SITE.indexNowKey);
+
 // robots.txt — search engines and AI assistants are all welcome; only build files are off limits.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Amazonbot', 'meta-externalagent', 'CCBot'];
 const rules = 'Allow: /\nDisallow: /scripts/\nDisallow: /data/';
@@ -89,7 +92,10 @@ write('llms.txt', `# ${SITE.name}
 - Location: ${SITE.area} 11374. Serves all five NYC boroughs (Queens, Brooklyn, Manhattan, the Bronx, Staten Island) and Long Island, in person or over video.
 - Phone / text: ${SITE.phone}
 - Email: ${SITE.email}
+- Website: ${SITE.origin}/
 - Instagram: ${SITE.instagram}
+- Google Business Profile: ${SITE.google}
+- Also written as: Elans Tech World, ETW
 - Founder: ${SITE.founder}
 - Pricing: business websites from ${SITE.priceFrom}; online stores from $3,500; everything else is a fixed quote after a free 30-minute call.
 - Best for: small and local businesses in New York — medical and wellness practices, therapists, med spas, salons, accountants, real estate and property managers.

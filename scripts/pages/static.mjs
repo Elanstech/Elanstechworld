@@ -208,8 +208,8 @@ export function notFoundPage() {
     <div class="hero__ctas"><a class="btn btn--sun btn--lg" href="/">Go to the home page</a><a class="btn btn--line btn--lg" href="/portfolio/">See the work</a></div>
   </div>
 </section>`;
-  const html = page({ meta: { title: "Page not found | Elan's Tech World", description: 'This page could not be found.', path: '/404' }, active: '', body});
-  return html.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">');
+  // Never indexable, whatever address it is reached at (it is also served as a plain file at /404.html).
+  return page({ meta: { title: "Page not found | Elan's Tech World", description: 'This page could not be found.', path: '/404', robots: 'noindex, follow' }, active: '', body });
 }
 
 /* ─────────────────────────── PRIVACY ─────────────────────────── */

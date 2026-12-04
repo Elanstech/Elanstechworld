@@ -134,7 +134,7 @@ export function caseStudy(p) {
       image: `${SITE.origin}/assets/work/${p.slug}/og.jpg`,
       creator: { '@id': businessId },
       ...(p.year ? { dateCreated: p.year } : {}),
-      about: { '@type': 'Organization', name: p.name, ...(p.liveUrl ? { url: p.liveUrl } : {}) },
+      about: { '@type': 'Organization', name: p.name, ...(p.liveUrl && p.visit !== false ? { url: p.liveUrl } : {}) },
       keywords: [p.type, p.location, ...p.services].join(', '),
     },
     breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Work', path: '/portfolio/' }, { name: p.name, path: `/portfolio/${p.slug}/` }]),

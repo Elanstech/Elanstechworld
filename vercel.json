@@ -163,6 +163,41 @@
       "source": "/portfolio/century-one-properties/",
       "destination": "/portfolio/century-one-management/",
       "permanent": true
+    },
+    {
+      "source": "/portfolio/five-star-laser/",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/portfolio/s-cream/",
+      "destination": "/portfolio/",
+      "permanent": true
+    },
+    {
+      "source": "/admin/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/admin/:path*/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/auth/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/callback/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "/assets/favicon/favicon.svg",
+      "permanent": true
     }
   ],
   "headers": [
