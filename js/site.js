@@ -274,7 +274,7 @@
     let idx = 0, run = 0, visible = false, paused = false, engaged = false;
 
     // what is showing on each screen, and the wipe in progress (if any)
-    const st = new Map(Object.entries(screens).map(([k, el]) => [el, { on: k === 'phone' ? cards[0] : $('img.is-on', el), pending: null }]));
+    const st = new Map(Object.entries(screens).map(([k, el]) => [el, { on: k === 'phone' ? cards[0] : $('img.lay.is-on', el), pending: null }]));
     const settle = el => {
       const s = st.get(el);
       if (!s.pending) return;
@@ -322,11 +322,15 @@
       tabs.forEach((t, k) => { t.setAttribute('aria-pressed', String(k === i)); t.style.setProperty('--p', 0); });
       sr.style.setProperty('--glow', s.glow);
       caption(s);
+      // the address bars and the phone's status bar follow the site
+      $$('.os__domain', sr).forEach(d => { d.textContent = s.host; });
+      $$('.os__mini', sr).forEach(d => { d.textContent = s.domain; });
+      $$('.os--phone', sr).forEach(o => { o.style.setProperty('--bar', s.bar); o.style.setProperty('--bar-ink', s.ink); });
       Object.values(screens).forEach(settle);
       // load the three screenshots into the hidden layers, then wipe them in together, left to right
       const jobs = ['ipad', 'mac', 'duo'].map(k => {
         const el = screens[k];
-        const inc = $$('img', el).find(im => im !== st.get(el).on);
+        const inc = $$('img.lay', el).find(im => im !== st.get(el).on);
         const d = s[k];
         if (d.srcset) { inc.sizes = SIZES[k]; inc.srcset = d.srcset; } else inc.removeAttribute('srcset');
         inc.src = d.src;
@@ -483,21 +487,6 @@
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
-  });
-
-  /* ── The house: the roof line draws in and the windows light up, one by one ── */
-  $$('[data-house]').forEach(house => {
-    const rooms = $$('.room', house);
-    const on = () => {
-      if (house.classList.contains('is-on')) return;
-      // top floor first, with a little randomness so it feels like people switching lamps on
-      rooms.forEach((r, i) => { r.style.transitionDelay = `${(0.35 + i * 0.09 + Math.random() * 0.12).toFixed(2)}s`; $$(':scope > *', r).forEach(c => { c.style.transitionDelay = r.style.transitionDelay; }); });
-      house.classList.add('is-on');
-      setTimeout(() => rooms.forEach(r => { r.style.transitionDelay = ''; $$(':scope > *', r).forEach(c => { c.style.transitionDelay = ''; }); }), 2600);
-    };
-    if (reduced || !('IntersectionObserver' in window)) return on();
-    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); on(); } }, { rootMargin: '0px 0px -22% 0px' });
-    io.observe(house);
   });
 
   /* ── Landing pages: the phone call / quote bar steps aside while the form itself is on screen ── */

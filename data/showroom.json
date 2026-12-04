@@ -1,0 +1,11 @@
+{
+  "_about": "Clients in the homepage device showroom, in this order. Each needs assets/work/<slug>/sr-mac.webp (1728x1032, Mac Safari), sr-ipad.webp (1376x955, iPad Safari) and sr-duo.webp (669x900 @2x, phone Safari) — real-size captures of the live site. bar = the page's top color, which Safari puts behind the phone status bar.",
+  "clients": [
+    { "slug": "alpha-vital-elite-iv", "bar": "#a79a87" },
+    { "slug": "cohen-associates", "bar": "#cbc8cb" },
+    { "slug": "lauras-beauty-touch", "bar": "#1c1c1c" },
+    { "slug": "holistic-mental-health-services", "bar": "#d98d33" },
+    { "slug": "evia-aesthetics", "bar": "#1b140e" },
+    { "slug": "park-city-34", "bar": "#141e16" }
+  ]
+}

@@ -1,5 +1,7 @@
 import { SITE, DATA, esc, page, businessSchema, faqSchema, faqList } from '../layout.mjs';
-import { stage, host, webpSize, device, shotImg, hasShot } from '../media.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, stage, host, webpSize, device, shotImg, hasShot, fullHost, macScreen, ipadScreen, phoneScreen, GLYPH } from '../media.mjs';
 
 export const HOME_FAQS = [
   { q: 'What does Elan\'s Tech World do?', a: 'We are a full-service studio in Rego Park, Queens. We design and build websites, run SEO, Google Ads and Google Business Profiles, film and manage Instagram, edit video and photos, design logos and brands, print business cards and flyers, make indoor signs and QR stands, and build property management systems.' },
@@ -24,19 +26,38 @@ const glowOf = p => pick(p.palette.map(c => c.hex), chroma);
 // The section shown on the iPad: the client's second screenshot (falls back to the home page).
 const tabShot = p => (p.shots.find((s, i) => i > 0 && hasShot(p.slug, s.file)) || p.shots[0]);
 
-export function showroomData(projects) {
-  return projects.map(p => {
+// Black or white text on a color, whichever reads better.
+const inkOn = hex => (lum(hex) > .36 ? '#000000' : '#ffffff');
+const has = rel => fs.existsSync(path.join(ROOT, rel));
+
+// The showroom's clients and their screens (data/showroom.json). Each device shows a real-size capture of the live
+// site — the Mac at Safari's window size, the iPad at iPad Safari's size, the phone at phone width — with older
+// screenshots as a fallback.
+export function showroomData(list) {
+  return list.map(({ p, bar }) => {
+    const dir = `/assets/work/${p.slug}`;
     const tab = tabShot(p);
+    const url = p.liveUrl || p.browseUrl || '';
+    const fresh = has(`assets/work/${p.slug}/sr-mac.webp`) && has(`assets/work/${p.slug}/sr-ipad.webp`) && has(`assets/work/${p.slug}/sr-duo.webp`);
     return {
       name: p.name,
       slug: p.slug,
       where: `${p.type} · ${p.location}`,
-      url: p.liveUrl || p.browseUrl || '',
-      domain: host(p.liveUrl || p.browseUrl),
+      url,
+      domain: host(url),
+      host: fullHost(url),
       glow: glowOf(p),
-      mac: { src: `/assets/work/${p.slug}/hero-1440.webp`, srcset: `/assets/work/${p.slug}/hero-1440.webp 1440w, /assets/work/${p.slug}/hero.webp 2880w`, alt: `${p.name} website on a MacBook Pro, designed and built by Elan's Tech World` },
-      ipad: { src: `/assets/work/${p.slug}/${tab.file}-1440.webp`, alt: `${p.name} — ${tab.caption} — on an iPad Pro` },
-      duo: { src: `/assets/work/${p.slug}/duo-669.webp`, srcset: `/assets/work/${p.slug}/duo-669.webp 669w, /assets/work/${p.slug}/duo.webp 1338w`, alt: `${p.name} mobile site on an iPhone Duo` },
+      bar: bar || '#ffffff',
+      ink: inkOn(bar || '#ffffff'),
+      mac: fresh
+        ? { src: `${dir}/sr-mac-1200.webp`, srcset: `${dir}/sr-mac-1200.webp 1200w, ${dir}/sr-mac.webp 1728w`, alt: `${p.name} website in Safari on a MacBook Pro, designed and built by Elan's Tech World` }
+        : { src: `${dir}/hero-1440.webp`, srcset: `${dir}/hero-1440.webp 1440w, ${dir}/hero.webp 2880w`, alt: `${p.name} website on a MacBook Pro, designed and built by Elan's Tech World` },
+      ipad: fresh
+        ? { src: `${dir}/sr-ipad.webp`, alt: `${p.name} website in Safari on an iPad Pro` }
+        : { src: `${dir}/${tab.file}-1440.webp`, alt: `${p.name} — ${tab.caption} — on an iPad Pro` },
+      duo: fresh
+        ? { src: `${dir}/sr-duo-669.webp`, srcset: `${dir}/sr-duo-669.webp 669w, ${dir}/sr-duo.webp 1338w`, alt: `${p.name} mobile site in Safari on an iPhone Duo` }
+        : { src: `${dir}/duo-669.webp`, srcset: `${dir}/duo-669.webp 669w, ${dir}/duo.webp 1338w`, alt: `${p.name} mobile site on an iPhone Duo` },
     };
   });
 }
@@ -50,7 +71,7 @@ const brandCard = (p, i) => {
   const display = p.fonts[0];
   const body = p.bodyFont || p.fonts[p.fonts.length - 1];
   return `<div class="bc${i === 0 ? ' is-on' : ''}" data-i="${i}" style="--bc-bg:${bg};--bc-plate:${p.logoDark ? 'rgba(255,255,255,.08)' : plate};--bc-ink:${ink}">
-              <span class="bc__bar"><b>9:41</b><i></i></span>
+              <span class="bc__sb"><b>9:41</b><span>${GLYPH.cell}${GLYPH.wifi}${GLYPH.batt}</span></span>
               <span class="bc__plate"><img src="/assets/work/${p.slug}/logo-320.webp" alt="" loading="lazy" decoding="async"></span>
               <span class="bc__name">${esc(p.name)}</span>
               <span class="bc__k">Brand identity</span>
@@ -84,8 +105,7 @@ export const logoMarquee = (list, { id = 'logos-title', sectionId = '' } = {}) =
 
 const ROTATE = ['websites', 'reels', 'brands', 'logos', 'flyers', 'signs'];
 
-// The clients in the hero showroom, in order (slugs from data/portfolio.json).
-const SHOWROOM = ['alpha-vital-elite-iv', 'cohen-associates', 'lauras-beauty-touch', 'holistic-mental-health-services', 'evia-aesthetics', 'park-city-34'];
+
 
 
 export function homePage() {
@@ -97,10 +117,12 @@ export function homePage() {
   ];
 
   // Showroom: the first client on every screen; site.js rotates through the rest.
-  const showroom = SHOWROOM.map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
-  const sr = showroomData(showroom);
+  const srList = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/showroom.json'), 'utf8')).clients
+    .map(c => ({ ...c, p: allProjects.find(p => p.slug === c.slug) })).filter(c => c.p);
+  const showroom = srList.map(c => c.p);
+  const sr = showroomData(srList);
   const s0 = sr[0];
-  const layers = (d, { lead = false, sizes } = {}) => `<img class="is-on" src="${d.src}"${d.srcset ? ` srcset="${d.srcset}" sizes="${sizes}"` : ''} alt="${esc(d.alt)}"${lead ? ' fetchpriority="high"' : ''} decoding="async"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><span class="sr__edge" aria-hidden="true"></span>`;
+  const layers = (d, { lead = false, sizes } = {}) => `<img class="lay is-on" src="${d.src}"${d.srcset ? ` srcset="${d.srcset}" sizes="${sizes}"` : ''} alt="${esc(d.alt)}"${lead ? ' fetchpriority="high"' : ''} decoding="async"><img class="lay" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><span class="sr__edge" aria-hidden="true"></span>`;
   const srNav = sr.map((s, i) => `<button class="sr__tab" type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="sr__bar"><i></i></span><span class="sr__tab-t"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.name)}</span></button>`).join('');
 
   // Recent work: each brand on a MacBook Pro and iPhone Duo, in a swipeable gallery.
@@ -119,19 +141,33 @@ export function homePage() {
         </a>
       </article>`).join('');
 
-  // Services as a building: one roof, four floors, a lit window for each service and the front door to book.
-  const floors = [...DATA.groups].map((g, gi) => {
-    const rooms = services.filter(s => s.group === g);
-    const ground = gi === DATA.groups.length - 1;
-    return `
-        <div class="house__floor${ground ? ' house__floor--ground' : ''}">
-          <p class="house__label"><span>${DATA.groups.length - gi}F</span>${esc(g)}</p>
-          <ul class="house__rooms">
-            ${rooms.map(s => `<li><a class="room" href="/services/${s.slug}/"><span class="room__t">${esc(s.menu)}</span><span class="room__d">${esc(s.blurb)}</span><span class="room__go" aria-hidden="true"></span></a></li>`).join('\n            ')}${ground ? `
-            <li class="house__door"><a class="room room--door" href="/contact/"><span class="room__k">Front door</span><span class="room__t">Come on in</span><span class="room__d">Book a free 30-minute call.</span><span class="room__knob" aria-hidden="true"></span></a></li>` : ''}
-          </ul>
-        </div>`;
+  // Services as an Apple-style bento: every tile shows real work for that service.
+  const bySlug = slug => allProjects.find(p => p.slug === slug);
+  const img = (src, alt, cls = '', w = '', h = '') => `<img${cls ? ` class="${cls}"` : ''} src="${src}" alt="${esc(alt)}"${w ? ` width="${w}" height="${h}"` : ''} loading="lazy" decoding="async">`;
+  const winOf = slug => { const p = bySlug(slug); return p ? `<span class="bx-win"><span class="bx-win__bar"><i></i><i></i><i></i><span>${esc(fullHost(p.liveUrl || p.browseUrl))}</span></span>${img(`/assets/work/${slug}/sr-mac-1200.webp`, `${p.name} website`, '', 1200, 717)}</span>` : ''; };
+  const brandSheets = showroom.map(p => {
+    const hexes = p.palette.map(c => c.hex);
+    return `<span class="bx-sheet"><span class="bx-sheet__plate${p.logoDark ? ' is-dark' : ''}">${img(`/assets/work/${p.slug}/logo-320.webp`, `${p.name} logo`)}</span><span class="bx-sheet__side"><span class="bx-sheet__t"><b class="${SERIF.test(p.fonts[0]) ? 'is-serif' : ''}">Aa</b><span>${esc(p.fonts[0])}</span></span><span class="bx-sheet__sw">${hexes.slice(0, 4).map(h => `<i style="background:${h}"></i>`).join('')}</span><span class="bx-sheet__n">${esc(p.name)}</span></span></span>`;
   }).join('');
+  const lauras = bySlug('lauras-beauty-touch');
+  const VIS = {
+    'web-design': `<span class="bx-web">${['lauras-beauty-touch', 'evia-aesthetics', 'park-city-34'].map(winOf).join('')}</span><span class="bx__chip">Websites from $2,000</span>`,
+    seo: `<span class="bx-seo"><span class="bx-seo__q"><i></i>eviaesthetics</span><span class="bx-seo__card">${img('/assets/work/evia-aesthetics/social-google-search.webp', 'Eviaesthetics on Google search, with sitelinks', '', 1010, 785)}</span></span>`,
+    'google-business-profile': `<span class="bx-gbp"><span class="bx-gbp__map" aria-hidden="true"><i></i></span><span class="bx-gbp__phone">${lauras ? device('iphone', shotImg(lauras, 'gbp', { sizes: '230px', alt: "Laura's Beauty Touch Google Business Profile" }), { sizes: '240px' }) : ''}</span></span>`,
+    'social-media': `<span class="bx-ig"><span class="bx-ig__card">${img('/assets/work/evia-aesthetics/social-instagram.webp', 'Eviaesthetics Instagram, filmed and run by Elan\'s Tech World', '', 1600, 1087)}</span></span><span class="bx__chip bx__chip--dark">@eviaesthetics</span>`,
+    'video-production': `<span class="bx-film"><span class="bx-film__frames">${img('/assets/services/film-alpha.webp', 'Film still: Alpha Vital Elite IV infusion room', '', 900, 377)}${img('/assets/services/film-park.webp', 'Drone still: Park City 3 & 4 pool', '', 900, 377)}</span><span class="bx-film__ui" aria-hidden="true"><span class="bx-film__rec"><i></i>REC</span><span class="bx-film__tc">00:00:12:08</span><span class="bx-film__play"></span><span class="bx-film__bar"><i></i></span></span></span>`,
+    branding: `<span class="bx-brand">${brandSheets}</span>`,
+    print: `<span class="bx-photo">${img('/assets/work/alpha-vital-elite-iv/photo-banner.webp', 'Roll-up banner designed and printed for Alpha Vital Elite IV', '', 1400, 934)}</span><span class="bx__chip">Roll-up banner · Alpha Vital Elite IV</span>`,
+    signage: `<span class="bx-photo">${img('/assets/work/alpha-vital-elite-iv/photo-sign.webp', 'Circle logo sign for Alpha Vital Elite IV', '', 1600, 1067)}<span class="bx-photo__inset">${img('/assets/work/alpha-vital-elite-iv/photo-qr-stand.webp', 'QR review stand for Alpha Vital Elite IV', '', 1600, 1066)}</span></span><span class="bx__chip">Circle sign + QR stand</span>`,
+    'property-management-systems': `<span class="bx-pm" aria-hidden="true"><span class="bx-pm__side"><i class="is-on"></i><i></i><i></i><i></i></span><span class="bx-pm__main"><span class="bx-pm__h">Resident portal</span><span class="bx-pm__row"><b>Rent</b><em class="ok">Paid</em></span><span class="bx-pm__row"><b>Maintenance request</b><em class="go">Scheduled</em></span><span class="bx-pm__row"><b>Lease renewal</b><em class="ok">Signed</em></span><span class="bx-pm__row"><b>New resident onboarding</b><em class="new">Step 3 of 4</em></span></span></span>`,
+  };
+  const DARK = new Set(['social-media', 'video-production']);
+  const bxTiles = services.map(s => `
+      <li class="bx__t bx__t--${s.slug}${DARK.has(s.slug) ? ' is-dark' : ''}"><a href="/services/${s.slug}/">
+        <span class="bx__txt"><span class="bx__k">${esc(s.group)}</span><span class="bx__h">${esc(s.menu)}</span><span class="bx__d">${esc(s.blurb)}</span></span>
+        <span class="bx__go" aria-hidden="true"></span>
+        <span class="bx__vis">${VIS[s.slug] || ''}</span>
+      </a></li>`).join('');
 
   const body = `
 <section class="hero" aria-labelledby="hero-title">
@@ -170,10 +206,10 @@ export function homePage() {
     </div>
     <div class="sr__stage">
       <div class="sr__scene" id="srScene">
-        <div class="sr__item sr__item--ipad" data-dev="ipad"><div class="sr__pose">${device('ipad', layers(s0.ipad), { lazy: false, sizes: '(min-width: 1024px) 460px, 40vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
-        <div class="sr__item sr__item--mac" data-dev="mac"><div class="sr__pose">${device('macbook', layers(s0.mac, { lead: true, sizes: '(min-width: 1024px) 580px, 76vw' }), { lazy: false, sizes: '(min-width: 1024px) 700px, 90vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
-        <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphoneOrange', `${showroom.map(brandCard).join('')}<span class="sr__edge"></span>`, { lazy: false, sizes: '(min-width: 1024px) 130px, 18vw' })}<span class="sr__shadow"></span></div></div>
-        <div class="sr__item sr__item--duo" data-dev="duo"><div class="sr__pose">${device('duoOpen', layers(s0.duo, { sizes: '(min-width: 1024px) 240px, 32vw' }), { lazy: false, sizes: '(min-width: 1024px) 260px, 34vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
+        <div class="sr__item sr__item--ipad" data-dev="ipad"><div class="sr__pose">${device('ipad', ipadScreen(layers(s0.ipad, { sizes: '(min-width: 1024px) 440px, 40vw' }), s0.host), { lazy: false, sizes: '(min-width: 1024px) 460px, 40vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
+        <div class="sr__item sr__item--mac" data-dev="mac"><div class="sr__pose">${device('macbook', macScreen(layers(s0.mac, { lead: true, sizes: '(min-width: 1024px) 640px, 76vw' }), s0.host), { lazy: false, sizes: '(min-width: 1024px) 760px, 90vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
+        <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphone', `${showroom.map(brandCard).join('')}<span class="sr__edge"></span>`, { lazy: false, sizes: '(min-width: 1024px) 140px, 18vw' })}<span class="sr__shadow"></span></div></div>
+        <div class="sr__item sr__item--duo" data-dev="duo"><div class="sr__pose">${device('duoOpen', phoneScreen(layers(s0.duo, { sizes: '(min-width: 1024px) 240px, 32vw' }), s0.host, { bar: s0.bar, ink: s0.ink }), { lazy: false, sizes: '(min-width: 1024px) 260px, 34vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
       </div>
     </div>
     </div>
@@ -220,20 +256,18 @@ export function homePage() {
 
 ${logoMarquee(allProjects)}
 
-<section class="roof" aria-labelledby="svc-title">
+<section class="bx" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="split-head">
       <h2 id="svc-title" data-reveal="lines">Everything, under one roof</h2>
-      <p>One studio for the website and everything that brings people to it — and through your door. You work with the person who builds it.</p>
+      <p>One studio for the website and everything that brings people to it — and through your door. Every tile below is real work for a real client.</p>
     </div>
-    <div class="house" data-house>
-      <div class="house__roof" aria-hidden="true">
-        <svg viewBox="0 0 1200 132" preserveAspectRatio="none" focusable="false"><path class="house__gable" d="M0 132 L600 6 L1200 132 Z"/><path class="house__ridge" d="M0 132 L600 6 L1200 132" pathLength="1"/></svg>
-        <span class="house__chimney"></span>
-        <span class="house__attic">ETW</span>
-      </div>
-      <div class="house__body">${floors}
-      </div>
+    <ul class="bx__grid" data-reveal="stagger">${bxTiles}
+    </ul>
+    <div class="bx-cta" data-reveal="">
+      <p class="bx-cta__h">Not sure where to start?</p>
+      <p class="bx-cta__d">Tell us about your business on a free 30-minute call. We'll tell you exactly what we'd do first.</p>
+      <div class="bx-cta__b"><a class="btn btn--lg" href="/contact/">Book a free call</a><a class="bx-cta__tel" href="tel:+19294176819">or call (929) 417-6819</a></div>
     </div>
   </div>
 </section>
@@ -276,7 +310,7 @@ ${logoMarquee(allProjects)}
       description: "Elan's Tech World (ETW) is a full-service studio in Queens, NYC: website design, SEO, Instagram filming, branding, business cards and signs. Call (929) 417-6819.",
       path: '/',
       schema,
-      preload: [{ href: s0.mac.src, srcset: s0.mac.srcset, sizes: '(min-width: 1024px) 580px, 76vw' }],
+      preload: [{ href: s0.mac.src, srcset: s0.mac.srcset, sizes: '(min-width: 1024px) 640px, 76vw' }],
     },
     active: 'home',
     body,
