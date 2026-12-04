@@ -1,5 +1,6 @@
 import { SITE, DATA, esc, page, breadcrumbSchema, businessId } from '../layout.mjs';
-import { shotImg, host, hasShot } from '../media.mjs';
+import { shotImg, host, hasShot, stage, device } from '../media.mjs';
+import { logoMarquee } from './home.mjs';
 
 const clip = (t, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,.;:]$/, '') + '…');
 
@@ -8,27 +9,38 @@ const fontSpecimenHref = fonts =>
   fonts.map(f => `family=${encodeURIComponent(f).replace(/%20/g, '+')}`).join('&') +
   `&text=${encodeURIComponent('Aa' + fonts.join(''))}&display=swap`;
 
+// Where a project's "Visit" button goes: the live site, or the preview build while it is launching.
+const visitUrl = p => (p.visit === false ? '' : p.liveUrl || p.browseUrl || '');
+const visitBtn = (p, cls = 'btn btn--line') => {
+  const url = visitUrl(p);
+  if (!url) return '';
+  return `<a class="${cls} is-ext" href="${esc(url)}" target="_blank" rel="noopener">${p.liveUrl ? `Visit ${esc(host(url))}` : 'Preview the site'}</a>`;
+};
+
 export function portfolioIndex() {
-  const { projects, allProjects } = DATA;
-  const more = allProjects.filter(p => !p.featured);
-  const rows = projects.map((p, i) => `
-    <article class="pf-row${i % 2 ? ' pf-row--flip' : ''}">
-      <a class="pf-row__media" href="/portfolio/${p.slug}/" aria-label="${esc(p.name)} case study">
-        <div class="device">
-          <div class="chrome"><span></span><span></span><span></span><em>${esc(host(p.liveUrl || p.browseUrl))}</em></div>
-          ${shotImg(p, 'hero', { sizes: '(min-width: 900px) 58vw, 92vw', alt: `${p.name} website designed and built by Elan's Tech World`, lazy: i > 0 })}
+  const { allProjects } = DATA;
+  const LEAD = 3;   // the first few get a full-width tile; the rest sit two to a row
+  const withGbp = allProjects.filter(p => p.gbp && hasShot(p.slug, 'gbp'));
+
+  const tile = (p, i) => {
+    const big = i < LEAD;
+    return `
+      <article class="wt${big ? ' wt--lead' : ''}" style="--tint:${p.tint || '#b48a5a'}" data-reveal>
+        <div class="wt__text">
+          <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
+          <p class="wt__meta">${esc(p.type)} · ${esc(p.location)}${p.isNew ? ' <span class="tag tag--new">New</span>' : ''}${p.status ? ` <span class="tag">${esc(p.status)}</span>` : ''}</p>
+          <h2><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h2>
+          ${big ? `<p class="wt__sum">${esc(p.summary)}</p>` : ''}
+          <div class="wt__ctas">
+            <a class="btn btn--ink btn--sm" href="/portfolio/${p.slug}/">Case study</a>
+            ${visitBtn(p, 'btn btn--line btn--sm')}
+          </div>
         </div>
-        ${p.mobile?.[0] && hasShot(p.slug, p.mobile[0]) ? `<div class="phone phone--float">${shotImg(p, p.mobile[0], { phone: true, sizes: '200px', alt: `${p.name} on a phone` })}</div>` : ''}
-      </a>
-      <div class="pf-row__text">
-        <img class="pf-row__logo" src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy">
-        <p class="pf-row__meta"><span>${esc(p.type)}</span><span>${esc(p.location)}</span>${p.isNew ? '<span class="tag tag--new">New</span>' : ''}${p.status ? `<span class="tag">${esc(p.status)}</span>` : ''}</p>
-        <h2><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h2>
-        <p>${esc(p.summary)}</p>
-        <ul class="chips">${p.services.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
-        <a class="link-arrow" href="/portfolio/${p.slug}/">See the case study</a>
-      </div>
-    </article>`).join('');
+        <a class="wt__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true">
+        ${stage(p, { lazy: i > 0, trio: big, scale: big ? 'min(1180px, 92vw)' : '(min-width: 900px) min(600px, 46vw), 92vw' })}
+        </a>
+      </article>`;
+  };
 
   const schema = [
     {
@@ -46,35 +58,46 @@ export function portfolioIndex() {
   ];
 
   const body = `
-<section class="page-hero">
+<section class="page-hero wp-hero">
   <div class="wrap">
     <h1 class="page-hero__title" data-reveal="chars">Work</h1>
-    <p class="page-hero__lede">Brands we built end to end for practices, firms and buildings across New York — logos, websites, content and more. Open any case study to browse the real site.</p>
+    <p class="page-hero__lede">Brands we built end to end for practices, firms and buildings across New York — logos, websites, Google profiles and more. Open a case study for the full story, or go straight to the live site.</p>
+    <nav class="jump" aria-label="On this page">
+      <a href="#websites">Websites <span>${allProjects.length}</span></a>
+      ${withGbp.length ? `<a href="#google">Google profiles <span>${withGbp.length}</span></a>` : ''}
+      <a href="#logos">Logos <span>${allProjects.length}</span></a>
+    </nav>
   </div>
 </section>
-<section class="pf-list">
-  <div class="wrap">${rows}
+
+<section class="wp" id="websites" aria-label="Websites">
+  <div class="wrap wp__grid">${allProjects.map(tile).join('')}
   </div>
 </section>
-${more.length ? `<section class="pf-more" id="more" aria-labelledby="more-title">
+
+${withGbp.length ? `<section class="gp" id="google" aria-labelledby="gp-title">
   <div class="wrap">
     <div class="split-head">
-      <h2 id="more-title" data-reveal="lines">More projects</h2>
-      <p>Salons, spas, therapists, real estate, property management and an online store — ${more.length} more sites we designed and built across Queens, Manhattan and Brooklyn.</p>
+      <h2 id="gp-title" data-reveal="lines">Found on Google</h2>
+      <p>A website is half of it. We also set up and look after the Google Business Profile — photos, hours, posts and reviews — so the business shows up on Maps when someone nearby is searching.</p>
     </div>
-    <ul class="pf-cards" data-reveal="stagger">
-      ${more.map(p => `<li><a class="pf-card" href="/portfolio/${p.slug}/">
-        <span class="pf-card__shot"><span class="chrome"><span></span><span></span><span></span><em>${esc(host(p.liveUrl || p.browseUrl))}</em></span>${shotImg(p, 'hero', { sizes: '(min-width: 1100px) 400px, (min-width: 700px) 46vw, 92vw', alt: `${p.name} website designed by Elan's Tech World` })}</span>
-        <span class="pf-card__body">
-          <span class="pf-card__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="" loading="lazy"></span>
-          <span class="pf-card__name">${esc(p.name)}</span>
-          <span class="pf-card__meta">${esc(p.type)}, ${esc(p.location)}</span>
-          <span class="pf-card__go">See the project</span>
-        </span>
-      </a></li>`).join('\n      ')}
-    </ul>
   </div>
-</section>` : ''}`;
+  <div class="gp__rail" id="gpRail" data-rail role="region" aria-label="Google Business Profiles — scroll sideways" tabindex="0">
+    ${withGbp.map(p => `<figure class="gp__item">
+      <a href="/portfolio/${p.slug}/" aria-label="${esc(p.name)} case study">${device('iphone', shotImg(p, 'gbp', { sizes: '260px', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '280px' })}</a>
+      <figcaption>${esc(p.name)}<span>${esc(p.location)}</span></figcaption>
+    </figure>`).join('\n    ')}
+  </div>
+  <div class="wrap wk__ctrl" data-rail-ctrl="gpRail">
+    <p class="gp__note">Captured from Google Maps, December 2026.</p>
+    <div class="paddles">
+      <button class="paddle" type="button" data-dir="-1" aria-label="Previous profile" disabled></button>
+      <button class="paddle" type="button" data-dir="1" aria-label="Next profile"></button>
+    </div>
+  </div>
+</section>` : ''}
+
+${logoMarquee(allProjects, { sectionId: 'logos' })}`;
 
   return page({
     meta: {
@@ -82,6 +105,7 @@ ${more.length ? `<section class="pf-more" id="more" aria-labelledby="more-title"
       description: `${allProjects.length} client websites we designed and built: medical practices, therapists, med spas, salons, real estate, property management and e-commerce across NYC.`,
       path: '/portfolio/',
       schema,
+      preload: [{ href: `/assets/work/${allProjects[0].slug}/hero-1440.webp`, srcset: `/assets/work/${allProjects[0].slug}/hero-1440.webp 1440w, /assets/work/${allProjects[0].slug}/hero.webp 2880w`, sizes: 'calc(min(1180px, 92vw) * 2 / 3)' }],
     },
     active: 'work',
     body,
@@ -92,10 +116,12 @@ export function caseStudy(p) {
   const { allProjects } = DATA;
   const i = allProjects.indexOf(p);
   const next = allProjects[(i + 1) % allProjects.length];
-  const liveHost = host(p.liveUrl || p.browseUrl);
   const shots = p.shots.filter(s => hasShot(p.slug, s.file));
   const gallery = shots.slice(1);
   const phones = (p.mobile || []).filter(m => hasShot(p.slug, m));
+  const duoShots = phones.length && hasShot(p.slug, 'duo');   // new captures: show them on the iPhone Duo
+  const gbp = p.gbp && hasShot(p.slug, 'gbp');
+  const heroCtas = [visitBtn(p, 'btn btn--sun'), p.liveUrl ? '' : `<span class="tag">${esc(p.status || 'Launching soon')}</span>`].filter(Boolean).join('\n        ');
 
   const schema = [
     {
@@ -131,20 +157,15 @@ export function caseStudy(p) {
       <dl class="facts">
         ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
       </dl>
-      <div class="cs-hero__ctas">
-        <a class="btn btn--sun" href="#browse">Browse the live site</a>
-        ${p.liveUrl ? `<a class="btn btn--line" href="${p.liveUrl}" target="_blank" rel="noopener">Visit ${esc(liveHost)}</a>` : `<span class="tag">${esc(p.status || 'Launching soon')}</span>`}
-      </div>
+      ${heroCtas ? `<div class="cs-hero__ctas">${heroCtas}</div>` : ''}
     </div>
   </header>
 
-  <section class="cs-stage" aria-label="Home page">
-    <div class="wrap cs-stage__in">
-      <div class="device device--xl">
-        <div class="chrome"><span></span><span></span><span></span><em>${esc(liveHost)}</em></div>
-        ${shotImg(p, 'hero', { sizes: '(min-width: 1320px) 1240px, 94vw', alt: `${p.name} home page`, lazy: false })}
+  <section class="cs-stage" aria-label="Home page" style="--tint:${p.tint || '#b48a5a'}">
+    <div class="wrap">
+      <div class="cs-stage__in">
+        ${stage(p, { lazy: false, scale: 'min(1240px, 92vw)' })}
       </div>
-      ${phones[0] ? `<div class="phone phone--stage">${shotImg(p, phones[0], { phone: true, sizes: '(min-width: 900px) 260px, 34vw', alt: `${p.name} home page on a phone`, lazy: false })}</div>` : ''}
     </div>
   </section>
 
@@ -161,38 +182,12 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  <section class="browse" id="browse" aria-labelledby="browse-title">
-    <div class="wrap">
-      <div class="browse__head">
-        <h2 id="browse-title" data-reveal="lines">Browse it live</h2>
-        <p>This is the real site, running inside this page. Scroll it, open the menus, click through.</p>
-      </div>
-      <div class="browse__frame" data-browse="${esc(p.browseUrl)}" data-mode="desktop">
-        <div class="browse__bar">
-          <span class="lb__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="browse__url">${esc(host(p.browseUrl))}</span>
-          <div class="browse__modes" role="group" aria-label="Device">
-            <button type="button" data-mode="desktop" aria-pressed="true">Desktop</button>
-            <button type="button" data-mode="phone" aria-pressed="false">Phone</button>
-          </div>
-          <a class="browse__open" href="${esc(p.browseUrl)}" target="_blank" rel="noopener">Open in new tab</a>
-        </div>
-        <div class="browse__viewport">
-          <button class="browse__start" type="button">
-            ${shotImg(p, 'hero', { sizes: '(min-width: 1320px) 1240px, 94vw', alt: '' })}
-            <span class="browse__play"><span>Load the live site</span></span>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
   ${gallery.length ? `<section class="cs-gallery" aria-label="Screens">
     <div class="wrap">
       <h2 class="sr-only">Screens</h2>
       <div class="shots">
         ${gallery.map((s, k) => `<figure class="shot${k === 0 || k === 3 ? ' shot--wide' : ''}">
-          <div class="device"><div class="chrome"><span></span><span></span><span></span></div>${shotImg(p, s.file, { sizes: k === 0 || k === 3 ? '(min-width: 1320px) 1240px, 94vw' : '(min-width: 900px) 46vw, 94vw', alt: `${p.name} — ${s.caption}` })}</div>
+          <div class="device">${shotImg(p, s.file, { sizes: k === 0 || k === 3 ? '(min-width: 1320px) 1240px, 94vw' : '(min-width: 900px) 46vw, 94vw', alt: `${p.name} — ${s.caption}` })}</div>
           <figcaption>${esc(s.caption)}</figcaption>
         </figure>`).join('\n        ')}
       </div>
@@ -203,10 +198,25 @@ export function caseStudy(p) {
     <div class="wrap cs-phones__in">
       <div class="cs-phones__text">
         <h2 data-reveal="lines">Built for the phone first</h2>
-        <p>Most visitors find ${esc(p.name)} on a phone. Every layout was designed and tested for small screens before desktop.</p>
+        <p>Most visitors find ${esc(p.name)} on a phone. Every layout was designed and tested for small screens before desktop${duoShots ? ' — shown here on the iPhone Duo, folded and open' : ''}.</p>
       </div>
-      <div class="cs-phones__row">
-        ${phones.map(m => `<div class="phone">${shotImg(p, m, { phone: true, sizes: '(min-width: 900px) 280px, 44vw', alt: `${p.name} on a phone` })}</div>`).join('\n        ')}
+      ${duoShots ? `<div class="cs-phones__row cs-phones__row--duo">
+        ${device('duo', shotImg(p, phones[0], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw' })}
+        ${device('duoOpen', shotImg(p, 'duo', { sizes: '(min-width: 900px) 300px, 42vw', alt: `${p.name} on the iPhone Duo, unfolded` }), { sizes: '(min-width: 900px) 320px, 44vw' })}
+        ${phones[1] ? device('duo', shotImg(p, phones[1], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw', cls: 'dev--third' }) : ''}
+      </div>` : `<div class="cs-phones__row">
+        ${phones.map(m => `<div class="phone">${shotImg(p, m, { sizes: '(min-width: 900px) 280px, 44vw', alt: `${p.name} on a phone` })}</div>`).join('\n        ')}
+      </div>`}
+    </div>
+  </section>` : ''}
+
+  ${gbp ? `<section class="cs-gbp" aria-labelledby="gbp-title">
+    <div class="wrap cs-gbp__in">
+      <div class="cs-gbp__phone">${device('iphone', shotImg(p, 'gbp', { sizes: '(min-width: 900px) 300px, 60vw', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '(min-width: 900px) 320px, 64vw' })}</div>
+      <div class="cs-gbp__text">
+        <h2 id="gbp-title" data-reveal="lines">Found on Google</h2>
+        <p>The website is where people land. The Google Business Profile is how they find it — on Maps, on a phone, a few blocks away. We set up and look after ${esc(p.name)}'s profile: photos, hours, services and reviews.</p>
+        <a class="link-arrow" href="/services/google-business-profile/">Google Business Profile management</a>
       </div>
     </div>
   </section>` : ''}
@@ -254,11 +264,11 @@ export function caseStudy(p) {
   return page({
     meta: {
       title: `${p.name} Website Design | Elan's Tech World`,
-      description: clip(`${p.name}: ${p.type.toLowerCase()} in ${p.location}. See how we designed and hand-coded the site, and browse it live.`),
+      description: clip(`${p.name}: ${p.type.toLowerCase()} in ${p.location}. See how we designed and hand-coded the site, on desktop and phone.`),
       path: `/portfolio/${p.slug}/`,
       image: `${SITE.origin}/assets/work/${p.slug}/og.jpg`,
       schema,
-      preload: [{ href: `/assets/work/${p.slug}/hero-1440.webp`, srcset: `/assets/work/${p.slug}/hero-1440.webp 1440w, /assets/work/${p.slug}/hero.webp 2880w`, sizes: '(min-width: 1320px) 1240px, 94vw' }],
+      preload: [{ href: `/assets/work/${p.slug}/hero-1440.webp`, srcset: `/assets/work/${p.slug}/hero-1440.webp 1440w, /assets/work/${p.slug}/hero.webp 2880w`, sizes: 'calc(min(1240px, 92vw) * 2 / 3)' }],
       extraHead: `<link rel="stylesheet" href="${fontSpecimenHref(p.fonts)}">`,
     },
     active: 'work',

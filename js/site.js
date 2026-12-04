@@ -187,30 +187,17 @@
       gsap.to('.seal', { rotate: 120, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
     }
 
-    // Recent work: vertical scroll drives a horizontal reel on wide screens.
-    const hs = $('#workScroll');
-    if (hs) {
-      mm.add('(min-width: 900px)', () => {
-        const track = $('.hs__track', hs);
-        hs.classList.add('is-pinned');
-        const dist = () => Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
-        const tween = gsap.to(track, {
-          x: () => -dist(), ease: 'none',
-          scrollTrigger: { trigger: hs, start: 'center center', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
-        });
-        $$('.hs__media img', hs).forEach(img => {
-          gsap.fromTo(img, { scale: 1.08, xPercent: 3 }, { scale: 1.08, xPercent: -3, ease: 'none', scrollTrigger: { trigger: img.closest('.hs__panel'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-        });
-        $$('.hs__text', hs).forEach(t => {
-          gsap.from(t.children, { y: 30, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06, scrollTrigger: { trigger: t, containerAnimation: tween, start: 'left 85%', once: true } });
-        });
-        return () => hs.classList.remove('is-pinned');
-      });
-    }
+    // Device line-ups: the MacBook settles first, then the iPhones step in front of it.
+    $$('.stage').forEach(st => {
+      const mac = $('.dev--macbook', st), phones = $$('.dev--duo-open, .dev--duo', st);
+      const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: 'top 90%', once: true } });
+      tl.from(mac, { y: 46, opacity: 0, scale: .97, duration: 1.2, ease: 'expo.out' });
+      if (phones.length) tl.from(phones, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '<.18');
+    });
 
     // Phones and devices drift a little against the scroll.
-    $$('.phone--stage, .cs-phones__row .phone:nth-child(2), .phone--float').forEach(el => {
-      gsap.fromTo(el, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+    $$('.cs-phones__row .phone:nth-child(2), .cs-phones__row--duo .dev--duo, .cs-gbp__phone').forEach(el => {
+      gsap.fromTo(el, { y: 30 }, { y: -30, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
     // Footer wordmark: letters rise one by one.
@@ -380,32 +367,115 @@
     setTimeout(() => play(0, true), reduced ? 0 : 900);
   }
 
-  /* ── Browse the live site ── */
-  $$('.browse__frame').forEach(frame => {
-    const vp = $('.browse__viewport', frame);
-    const start = $('.browse__start', frame);
-    const url = frame.dataset.browse;
-    const load = () => {
-      const loading = document.createElement('div');
-      loading.className = 'browse__loading';
-      loading.textContent = `Loading ${new URL(url).host.replace(/^www\./, '')}…`;
-      const iframe = document.createElement('iframe');
-      iframe.src = url;
-      iframe.title = `Live preview of ${new URL(url).host}`;
-      iframe.setAttribute('loading', 'eager');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.addEventListener('load', () => loading.classList.add('is-gone'));
-      setTimeout(() => { if (!loading.classList.contains('is-gone')) loading.innerHTML = `Still loading… <a href="${url}" target="_blank" rel="noopener">open it in a new tab</a>`; }, 9000);
-      start.replaceWith(iframe);
-      vp.append(loading);
-      iframe.focus({ preventScroll: true });
+  /* ── Side-scrolling rails: drag with a mouse, arrow buttons, progress dots ── */
+  $$('[data-rail]').forEach(rail => {
+    const ctrl = rail.id ? $(`[data-rail-ctrl="${rail.id}"]`) : null;
+    const items = [...rail.children].filter(c => c.matches('article, figure'));
+    const dots = ctrl ? $$('.wk__dots i', ctrl) : [];
+    const prev = ctrl ? $('[data-dir="-1"]', ctrl) : null, next = ctrl ? $('[data-dir="1"]', ctrl) : null;
+    const pad = () => (items[0] ? items[0].offsetLeft : 0);   // the rail is the offset parent, so this is its left padding
+    const current = () => {
+      const x = rail.scrollLeft + pad() + 4;
+      let k = 0;
+      items.forEach((it, i) => { if (it.offsetLeft <= x) k = i; });
+      if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4) k = items.length - 1;
+      return k;
     };
-    start?.addEventListener('click', load, { once: true });
-    $$('.browse__modes button', frame).forEach(b => b.addEventListener('click', () => {
-      frame.dataset.mode = b.dataset.mode;
-      $$('.browse__modes button', frame).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-      setTimeout(() => window.ScrollTrigger?.refresh(), 750);
-    }));
+    const go = i => { const it = items[Math.max(0, Math.min(items.length - 1, i))]; rail.scrollTo({ left: it.offsetLeft - pad(), behavior: reduced ? 'auto' : 'smooth' }); };
+
+    // drag to scroll (mouse only — touch already scrolls natively)
+    let down = false, moved = false, startX = 0, startLeft = 0, startAt = 0, lastX = 0;
+    rail.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; down = true; moved = false; startX = lastX = e.clientX; startLeft = rail.scrollLeft; startAt = current(); });
+    addEventListener('pointermove', e => {
+      if (!down) return;
+      lastX = e.clientX;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('is-drag'); }
+      if (moved) rail.scrollLeft = startLeft - dx;
+    });
+    const end = () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      const dx = lastX - startX;
+      // settle on the tile the drag was heading for, instead of snapping back
+      if (items.length) {
+        const w = items[0].offsetWidth || 1;
+        const steps = Math.abs(dx) > 50 ? Math.max(1, Math.round(Math.abs(dx) / w)) : 0;
+        const left = Math.max(0, Math.min(rail.scrollWidth - rail.clientWidth, items[Math.max(0, Math.min(items.length - 1, startAt + (dx < 0 ? steps : -steps)))].offsetLeft - pad()));
+        rail.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' });
+        setTimeout(() => rail.classList.remove('is-drag'), 520);
+      } else setTimeout(() => rail.classList.remove('is-drag'), 0);
+    };
+    addEventListener('pointerup', end);
+    addEventListener('pointercancel', end);
+    rail.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    rail.addEventListener('dragstart', e => e.preventDefault());
+
+    const sync = () => {
+      const k = current();
+      dots.forEach((d, i) => d.classList.toggle('is-on', i === k));
+      if (prev) prev.disabled = rail.scrollLeft < 8;
+      if (next) next.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8;
+      // phones drift a little against the swipe
+      if (rail.classList.contains('wk__rail') && !reduced) {
+        const mid = rail.scrollLeft + rail.clientWidth / 2;
+        items.forEach(it => it.style.setProperty('--px', (((it.offsetLeft + it.offsetWidth / 2) - mid) / rail.clientWidth * 34).toFixed(1)));
+      }
+    };
+    let raf = 0;
+    rail.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; sync(); }); }, { passive: true });
+    prev?.addEventListener('click', () => go(current() - 1));
+    next?.addEventListener('click', () => go(current() + 1));
+    rail.addEventListener('keydown', e => {
+      if (e.target !== rail || !items.length) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current() - 1); }
+    });
+    addEventListener('resize', sync);
+    sync();
+  });
+
+  /* ── Logos: the row drifts by itself and loops; hover, touch or drag takes over ── */
+  $$('[data-marquee]').forEach(rail => {
+    const track = $('.lm__track', rail);
+    if (!track || reduced) return;
+    const originals = [...track.children];
+    originals.forEach(li => { const c = li.cloneNode(true); c.setAttribute('aria-hidden', 'true'); $$('a', c).forEach(a => { a.tabIndex = -1; }); track.append(c); });
+    let hold = 0, visible = false, last = 0, pos = 0;
+    const loopAt = () => originals.length ? track.children[originals.length].offsetLeft - originals[0].offsetLeft : 0;
+    const pause = ms => { hold = performance.now() + ms; };
+    ['pointerdown', 'wheel', 'touchstart', 'focusin'].forEach(ev => rail.addEventListener(ev, () => pause(2600), { passive: true }));
+    rail.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pause(700); }, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '120px' }).observe(rail);
+    const tick = t => {
+      const dt = Math.min(48, t - (last || t)); last = t;
+      const w = loopAt();
+      if (visible && w > 0 && !document.hidden) {
+        if (t > hold) { pos = (Math.abs(pos - rail.scrollLeft) > 2 ? rail.scrollLeft : pos) + dt * 0.045; }
+        else pos = rail.scrollLeft;
+        if (pos >= w) pos -= w;
+        if (t > hold) rail.scrollLeft = pos;
+        else if (rail.scrollLeft >= w) rail.scrollLeft -= w;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+
+  /* ── The house: the roof line draws in and the windows light up, one by one ── */
+  $$('[data-house]').forEach(house => {
+    const rooms = $$('.room', house);
+    const on = () => {
+      if (house.classList.contains('is-on')) return;
+      // top floor first, with a little randomness so it feels like people switching lamps on
+      rooms.forEach((r, i) => { r.style.transitionDelay = `${(0.35 + i * 0.09 + Math.random() * 0.12).toFixed(2)}s`; $$(':scope > *', r).forEach(c => { c.style.transitionDelay = r.style.transitionDelay; }); });
+      house.classList.add('is-on');
+      setTimeout(() => rooms.forEach(r => { r.style.transitionDelay = ''; $$(':scope > *', r).forEach(c => { c.style.transitionDelay = ''; }); }), 2600);
+    };
+    if (reduced || !('IntersectionObserver' in window)) return on();
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); on(); } }, { rootMargin: '0px 0px -22% 0px' });
+    io.observe(house);
   });
 
   /* ── Landing pages: the phone call / quote bar steps aside while the form itself is on screen ── */

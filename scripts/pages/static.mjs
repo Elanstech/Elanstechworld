@@ -37,7 +37,7 @@ export function whyUsPage() {
   <div class="wrap">
     <h2 data-reveal="lines">Six reasons, and how to check each one</h2>
     <ol class="reason-list">
-      <li><h3>No templates. Ever.</h3><p>Every site starts as an empty file: no theme bloat, no plugin security holes, and no competitor two neighborhoods over running the same layout.</p><p class="reason-list__proof">Check it: open any project in our <a href="/portfolio/">portfolio</a> and browse it live.</p></li>
+      <li><h3>No templates. Ever.</h3><p>Every site starts as an empty file: no theme bloat, no plugin security holes, and no competitor two neighborhoods over running the same layout.</p><p class="reason-list__proof">Check it: open any project in our <a href="/portfolio/">portfolio</a> and visit the live site.</p></li>
       <li><h3>You own it outright.</h3><p>At handover you get the complete source code. Host it anywhere, hire anyone to change it, keep it forever.</p><p class="reason-list__proof">Check it: source-code handover is written into every agreement, not sold as an upgrade.</p></li>
       <li><h3>Built to be found.</h3><p>Structured data, clean markup, fast loads, a sitemap and Search Console are part of the build, not a phase bolted on at the end.</p><p class="reason-list__proof">Check it: run any of our client sites through Google PageSpeed Insights.</p></li>
       <li><h3>You get Elan, not a queue.</h3><p>The person who scopes your project writes the code and answers the phone. No account managers, no ticket numbers, no junior handoff.</p><p class="reason-list__proof">Check it: <a href="tel:${SITE.tel}">${SITE.phone}</a> is a cell phone, not a switchboard.</p></li>

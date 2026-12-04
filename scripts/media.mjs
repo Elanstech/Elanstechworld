@@ -27,12 +27,45 @@ export function webpSize(rel) {
 
 export const hasShot = (slug, file) => fs.existsSync(path.join(ROOT, 'assets/work', slug, `${file}.webp`));
 
-// Desktop shots: <file>.webp (2x) + <file>-1440.webp (1x). Phone shots: <file>.webp (3x) + <file>-390.webp.
-export function shotImg(p, file, { sizes = '100vw', alt = '', lazy = true, phone = false, cls = '' } = {}) {
+// Every capture is saved twice: <file>.webp (retina) and <file>-<css width>.webp.
+// Laptop shots are -1440, iPhone Duo inner screen -669, Duo cover screen -466, Google profile -408 (older phone shots: -390).
+const SMALL = ['1440', '669', '466', '408', '390'];
+export function shotImg(p, file, { sizes = '100vw', alt = '', lazy = true, cls = '' } = {}) {
   const base = `/assets/work/${p.slug}/${file}`;
-  const small = phone ? `${base}-390.webp` : `${base}-1440.webp`;
   const big = `${base}.webp`;
-  const dim = webpSize(small.slice(1)) || (phone ? { w: 390, h: 844 } : { w: 1440, h: 900 });
+  const suffix = SMALL.find(s => fs.existsSync(path.join(ROOT, `${base.slice(1)}-${s}.webp`)));
+  const small = suffix ? `${base}-${suffix}.webp` : big;
+  const dim = webpSize(small.slice(1)) || { w: 1440, h: 940 };
   const bigW = webpSize(big.slice(1))?.w || dim.w * 2;
-  return `<img${cls ? ` class="${cls}"` : ''} src="${small}" srcset="${small} ${dim.w}w, ${big} ${bigW}w" sizes="${sizes}" width="${dim.w}" height="${dim.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"'}>`;
+  const srcset = small === big ? '' : ` srcset="${small} ${dim.w}w, ${big} ${bigW}w" sizes="${sizes}"`;
+  return `<img${cls ? ` class="${cls}"` : ''} src="${small}"${srcset} width="${dim.w}" height="${dim.h}" alt="${esc(alt)}"${lazy ? ' loading="lazy" decoding="async"' : ' decoding="async"'}>`;
+}
+
+// Apple device frames (assets/devices/). The frame is a transparent-screen PNG→WebP laid over the capture;
+// the screen's position inside each frame is set in css/site.css (.dev--*).
+const FRAMES = {
+  macbook: { file: 'macbook-pro-black', w: 2400, h: 1454, small: 1200 },   // MacBook Pro with PROLED XDR display, 16-inch, Space Black
+  duoOpen: { file: 'iphone-duo-open-night', w: 1000, h: 1396, small: 500 }, // iPhone Duo, unfolded
+  duo: { file: 'iphone-duo-night', w: 800, h: 1117, small: 400 },           // iPhone Duo, closed (cover screen)
+  iphone: { file: 'iphone-18-pro-max-silver', w: 800, h: 1658, small: 400 }, // iPhone 18 Pro Max
+};
+const KEBAB = { macbook: 'macbook', duoOpen: 'duo-open', duo: 'duo', iphone: 'iphone' };
+
+export function device(kind, inner, { cls = '', sizes = '50vw', lazy = true } = {}) {
+  const f = FRAMES[kind];
+  const src = `/assets/devices/${f.file}`;
+  return `<span class="dev dev--${KEBAB[kind]}${cls ? ` ${cls}` : ''}"><span class="dev__screen">${inner}</span><img class="dev__frame" src="${src}-${f.small}.webp" srcset="${src}-${f.small}.webp ${f.small}w, ${src}.webp ${f.w}w" sizes="${sizes}" width="${f.w}" height="${f.h}" alt="" aria-hidden="true"${lazy ? ' loading="lazy"' : ''} decoding="async"></span>`;
+}
+
+// The line-up used across the site: the client's site on a MacBook Pro, with the iPhone Duo unfolded on the right
+// and (when trio) folded on the left. `scale` is roughly how wide the whole line-up renders, as a CSS length for `sizes`.
+export function stage(p, { lazy = true, trio = true, scale = '92vw', cls = '' } = {}) {
+  const frac = (n, d) => `calc(${scale} * ${n} / ${d})`;
+  const open = hasShot(p.slug, 'duo');
+  const cover = trio && hasShot(p.slug, (p.mobile || [])[0] || 'cover') ? (p.mobile || [])[0] || 'cover' : null;
+  return `<span class="stage${open ? '' : ' stage--solo'}${cover && open ? ' stage--trio' : ''}${cls ? ` ${cls}` : ''}">
+          ${device('macbook', shotImg(p, 'hero', { sizes: frac(2, 3), alt: `${p.name} website on a MacBook Pro, designed and built by Elan's Tech World`, lazy }), { sizes: frac(4, 5), lazy })}
+          ${open ? device('duoOpen', shotImg(p, 'duo', { sizes: frac(1, 5), alt: `${p.name} website on an iPhone Duo`, lazy }), { sizes: frac(1, 4), lazy }) : ''}
+          ${cover && open ? device('duo', shotImg(p, cover, { sizes: frac(1, 6), alt: `${p.name} website on the iPhone Duo cover screen`, lazy }), { sizes: frac(1, 6), lazy }) : ''}
+        </span>`;
 }

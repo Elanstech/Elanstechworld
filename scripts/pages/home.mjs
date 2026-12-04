@@ -1,5 +1,5 @@
 import { SITE, DATA, esc, page, businessSchema, faqSchema, faqList } from '../layout.mjs';
-import { shotImg, host } from '../media.mjs';
+import { stage, host } from '../media.mjs';
 
 export const HOME_FAQS = [
   { q: 'What does Elan\'s Tech World do?', a: 'We are a full-service studio in Rego Park, Queens. We design and build websites, run SEO, Google Ads and Google Business Profiles, film and manage Instagram, edit video and photos, design logos and brands, print business cards and flyers, make indoor signs and QR stands, and build property management systems.' },
@@ -28,13 +28,27 @@ export function liveBuildData(projects) {
   }));
 }
 
+// Logos on a slow horizontal scroll: it drifts by itself, and you can swipe or drag it.
+export const logoMarquee = (list, { id = 'logos-title', sectionId = '' } = {}) => `<section class="lm"${sectionId ? ` id="${sectionId}"` : ''} aria-labelledby="${id}">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 id="${id}" data-reveal="lines">Logos we've designed</h2>
+      <p>Every brand in our portfolio started here — then carried onto the website, Instagram, print and the front door.</p>
+    </div>
+  </div>
+  <div class="lm__rail" data-rail data-marquee role="region" aria-label="Logos we've designed — scroll sideways" tabindex="0">
+    <ul class="lm__track">
+      ${list.map(p => `<li><a href="/portfolio/${p.slug}/"><span class="lm__plate${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo designed by Elan's Tech World" loading="lazy"></span><span class="lm__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>`;
+
 const ROTATE = ['websites', 'reels', 'brands', 'logos', 'flyers', 'signs'];
 
 
 export function homePage() {
   const { projects, allProjects, services } = DATA;
   const first = projects[0];
-  const moreCount = allProjects.length - projects.length;
   const schema = [
     businessSchema(),
     { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE.origin}/#website`, name: SITE.name, url: `${SITE.origin}/`, publisher: { '@id': `${SITE.origin}/#business` } },
@@ -43,22 +57,35 @@ export function homePage() {
 
   const tabs = projects.map((p, i) => `<button class="lb__tab" type="button" role="tab" aria-selected="${i === 0}" data-i="${i}">${esc(p.name)}</button>`).join('');
 
-  const panels = projects.map((p, i) => `
-        <article class="hs__panel">
-          <a class="hs__media" href="/portfolio/${p.slug}/" aria-label="${esc(p.name)} case study">
-            <div class="chrome"><span></span><span></span><span></span><em>${esc(host(p.liveUrl || p.browseUrl))}</em></div>
-            ${shotImg(p, 'hero', { sizes: '(min-width: 900px) 62vw, 92vw', alt: `${p.name} website home page designed by Elan's Tech World`, lazy: i > 1 })}
-          </a>
-          <div class="hs__text">
-            <p class="hs__count">${String(i + 1).padStart(2, '0')} of ${String(projects.length).padStart(2, '0')}</p>
-            <img class="hs__logo" src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy">
+  // Recent work: each brand on a MacBook Pro and iPhone Duo, in a swipeable gallery.
+  const tiles = projects.map((p, i) => `
+      <article class="wk__tile" style="--tint:${p.tint || '#b48a5a'}" aria-label="${esc(p.name)}">
+        <header class="wk__top">
+          <div class="wk__id">
+            <p class="wk__count">${String(i + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}<span>${esc(p.type)} · ${esc(p.location)}</span></p>
             <h3><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h3>
-            <p class="hs__meta"><span>${esc(p.type)}</span><span>${esc(p.location)}</span></p>
-            <p>${esc(p.summary)}</p>
             <a class="link-arrow" href="/portfolio/${p.slug}/">See the case study</a>
           </div>
-        </article>`).join('');
+          <span class="wk__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
+        </header>
+        <a class="wk__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true">
+        ${stage(p, { lazy: i > 0, scale: 'min(1120px, 86vw)' })}
+        </a>
+      </article>`).join('');
 
+  // Services as a building: one roof, four floors, a lit window for each service and the front door to book.
+  const floors = [...DATA.groups].map((g, gi) => {
+    const rooms = services.filter(s => s.group === g);
+    const ground = gi === DATA.groups.length - 1;
+    return `
+        <div class="house__floor${ground ? ' house__floor--ground' : ''}">
+          <p class="house__label"><span>${DATA.groups.length - gi}F</span>${esc(g)}</p>
+          <ul class="house__rooms">
+            ${rooms.map(s => `<li><a class="room" href="/services/${s.slug}/"><span class="room__t">${esc(s.menu)}</span><span class="room__d">${esc(s.blurb)}</span><span class="room__go" aria-hidden="true"></span></a></li>`).join('\n            ')}${ground ? `
+            <li class="house__door"><a class="room room--door" href="/contact/"><span class="room__k">Front door</span><span class="room__t">Come on in</span><span class="room__d">Book a free 30-minute call.</span><span class="room__knob" aria-hidden="true"></span></a></li>` : ''}
+          </ul>
+        </div>`;
+  }).join('');
 
   const body = `
 <section class="hero" aria-labelledby="hero-title">
@@ -98,8 +125,8 @@ export function homePage() {
         <div class="lb__preview">
           <div class="lb__url"><span class="lb__lock" aria-hidden="true"></span><span id="lbUrl">${esc(host(first.liveUrl || first.browseUrl))}</span></div>
           <a class="lb__screen" id="lbLink" href="/portfolio/${first.slug}/">
-            <img id="lbImgA" class="is-on" src="/assets/work/${first.slug}/hero-1440.webp" srcset="/assets/work/${first.slug}/hero-1440.webp 1440w, /assets/work/${first.slug}/hero.webp 2880w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="900" alt="${esc(first.name)} website" fetchpriority="high">
-            <img id="lbImgB" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1440" height="900" alt="">
+            <img id="lbImgA" class="is-on" src="/assets/work/${first.slug}/hero-1440.webp" srcset="/assets/work/${first.slug}/hero-1440.webp 1440w, /assets/work/${first.slug}/hero.webp 2880w" sizes="(min-width: 900px) 60vw, 92vw" width="1440" height="940" alt="${esc(first.name)} website" fetchpriority="high">
+            <img id="lbImgB" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1440" height="940" alt="">
             <span class="lb__scan" aria-hidden="true"></span>
           </a>
         </div>
@@ -110,56 +137,47 @@ export function homePage() {
   <script type="application/json" id="lbData">${JSON.stringify(liveBuildData(projects)).replace(/</g, '\\u003c')}</script>
 </section>
 
-<section class="work-hs" aria-labelledby="work-title">
-  <div class="wrap work-hs__head">
+<section class="wk" aria-labelledby="work-title">
+  <div class="wrap wk__head">
     <h2 id="work-title" data-reveal="lines">Recent work</h2>
-    <p>Six brands we built end to end — logo, website and more — for medical practices, therapists, an accounting firm and a six-building co-op across Queens, Long Island and Manhattan. Open any of them and click around.</p>
+    <p>Six brands we built end to end — logo, website and more — for medical practices, therapists, an accounting firm and a six-building co-op across Queens, Long Island and Manhattan. Swipe through, then open any of them for the full story.</p>
     <a class="link-arrow" href="/portfolio/">See all ${allProjects.length} projects</a>
   </div>
-  <div class="hs" id="workScroll">
-    <div class="hs__track">${panels}
-      <article class="hs__panel hs__panel--end">
-        <div class="hs__end">
-          <p class="hs__end-big">Yours could be next.</p>
+  <div class="wk__rail" id="workRail" data-rail role="region" aria-label="Recent work — scroll sideways" tabindex="0">${tiles}
+      <article class="wk__tile wk__tile--end" aria-label="Start a project">
+        <div class="wk__end">
+          <p class="wk__end-big">Yours could be next.</p>
           <p>Tell us what your business does and who you want to reach. We'll show you what we'd build — from the logo to the sign on the door.</p>
-          <div class="hs__end-ctas"><a class="btn btn--sun btn--lg" href="/contact/">Start a project</a>${moreCount > 0 ? `<a class="btn btn--line btn--lg hs__more" href="/portfolio/#more">See ${moreCount} more projects</a>` : ''}</div>
+          <div class="wk__end-ctas"><a class="btn btn--sun btn--lg" href="/contact/">Start a project</a><a class="btn btn--line btn--lg" href="/portfolio/">See all ${allProjects.length} projects</a></div>
         </div>
       </article>
+  </div>
+  <div class="wrap wk__ctrl" data-rail-ctrl="workRail">
+    <div class="wk__dots" aria-hidden="true">${projects.map((_, i) => `<i${i === 0 ? ' class="is-on"' : ''}></i>`).join('')}<i></i></div>
+    <div class="paddles">
+      <button class="paddle" type="button" data-dir="-1" aria-label="Previous project" disabled></button>
+      <button class="paddle" type="button" data-dir="1" aria-label="Next project"></button>
     </div>
   </div>
 </section>
 
-${moreCount > 0 ? `<section class="more-strip" aria-labelledby="more-strip-title">
-  <div class="wrap more-strip__in">
-    <h2 id="more-strip-title" class="more-strip__title" data-reveal="lines">And ${moreCount} more</h2>
-    <ul class="more-strip__list" data-reveal="stagger">
-      ${allProjects.filter(p => !p.featured).map(p => `<li><a href="/portfolio/${p.slug}/" title="${esc(p.name)}"><span class="more-strip__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)}" loading="lazy"></span><span class="more-strip__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
-    </ul>
-    <a class="btn btn--line more-strip__btn" href="/portfolio/#more">See more projects</a>
-  </div>
-</section>
+${logoMarquee(allProjects)}
 
-` : ''}<section class="logo-wall" aria-labelledby="logos-title">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 id="logos-title" data-reveal="lines">Logos we've designed</h2>
-      <p>Every brand in our portfolio started here — then carried onto the website, Instagram, print and the front door.</p>
-    </div>
-    <ul class="logo-grid" data-reveal="stagger">
-      ${projects.map(p => `<li><a href="/portfolio/${p.slug}/"><span class="logo-grid__tile"><img src="/assets/work/${p.slug}/logo.webp" alt="${esc(p.name)} logo designed by Elan's Tech World" loading="lazy"></span><span class="logo-grid__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
-    </ul>
-  </div>
-</section>
-
-<section class="services-list" aria-labelledby="svc-title">
+<section class="roof" aria-labelledby="svc-title">
   <div class="wrap">
     <div class="split-head">
       <h2 id="svc-title" data-reveal="lines">Everything, under one roof</h2>
       <p>One studio for the website and everything that brings people to it — and through your door. You work with the person who builds it.</p>
     </div>
-    <ul class="svc-rows" data-reveal="stagger">
-      ${services.map(s => `<li><a href="/services/${s.slug}/"><span class="svc-rows__t">${esc(s.menu)}</span><span class="svc-rows__d">${esc(s.blurb)}</span><span class="svc-rows__p">${esc(s.group)}</span></a></li>`).join('\n      ')}
-    </ul>
+    <div class="house" data-house>
+      <div class="house__roof" aria-hidden="true">
+        <svg viewBox="0 0 1200 132" preserveAspectRatio="none" focusable="false"><path class="house__gable" d="M0 132 L600 6 L1200 132 Z"/><path class="house__ridge" d="M0 132 L600 6 L1200 132" pathLength="1"/></svg>
+        <span class="house__chimney"></span>
+        <span class="house__attic">ETW</span>
+      </div>
+      <div class="house__body">${floors}
+      </div>
+    </div>
   </div>
 </section>
 

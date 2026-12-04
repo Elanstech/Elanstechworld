@@ -1,5 +1,5 @@
 {
-  "_readme": "Portfolio content. Edit this file, push to main, and the site rebuilds itself on Vercel (scripts/build.mjs). Projects show in the order listed. Images live in /assets/work/<slug>/ (logo.webp = the client's logo, photo-*.webp = real-world photos).",
+  "_readme": "Portfolio content. Edit this file, push to main, and the site rebuilds itself on Vercel (scripts/build.mjs). Projects show in the order listed. Images live in /assets/work/<slug>/: hero + the files named in \"shots\" are 1440x940 laptop captures (file.webp at 2x, file-1440.webp at 1x); duo.webp is the iPhone Duo's inner screen (669x951); cover.webp / cover-2.webp are its cover screen (466x678); gbp.webp is the Google Business Profile capture shown in an iPhone (set \"gbp\": true); logo.webp is the client's logo; photo-*.webp are real-world photos. \"tint\" colors the backdrop behind the devices. \"visit\": false hides the button to the live site.",
   "projects": [
     {
       "slug": "alpha-vital-elite-iv",
@@ -67,25 +67,25 @@
           "caption": "Home"
         },
         {
-          "file": "screening",
-          "caption": "Step one of the free eligibility screening — pick an infusion"
+          "file": "reviews",
+          "caption": "Google reviews, shown right on the home page"
         },
         {
-          "file": "physician",
-          "caption": "Meet the physician"
+          "file": "infusions",
+          "caption": "The infusion menu"
         },
         {
           "file": "clinic",
           "caption": "Inside the practice"
         },
         {
-          "file": "drip",
-          "caption": "An individual infusion page"
+          "file": "physician",
+          "caption": "Meet the physician"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-drip"
+        "cover",
+        "cover-2"
       ],
       "logo": "logo.webp",
       "photos": [
@@ -103,7 +103,9 @@
           "caption": "The welcome banner in the waiting area"
         }
       ],
-      "featured": true
+      "featured": true,
+      "tint": "#C1963F",
+      "gbp": true
     },
     {
       "slug": "cohen-associates",
@@ -164,25 +166,25 @@
           "caption": "Home"
         },
         {
-          "file": "about",
-          "caption": "The firm's story"
+          "file": "services",
+          "caption": "Services"
         },
         {
-          "file": "services",
-          "caption": "The services page"
+          "file": "about",
+          "caption": "About the firm"
         },
         {
           "file": "process",
-          "caption": "How working with the firm runs"
+          "caption": "How working together goes"
         },
         {
-          "file": "team",
-          "caption": "The team page"
+          "file": "reviews",
+          "caption": "Client reviews"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-about"
+        "cover",
+        "cover-2"
       ],
       "bodyFont": "Plus Jakarta Sans",
       "logo": "logo.webp",
@@ -192,7 +194,9 @@
           "caption": "The logo on the lobby wall"
         }
       ],
-      "featured": true
+      "featured": true,
+      "tint": "#1A237E",
+      "gbp": true
     },
     {
       "slug": "child-family-psychological-services",
@@ -253,24 +257,29 @@
           "caption": "Home"
         },
         {
-          "file": "training",
-          "caption": "The play-therapy training season"
+          "file": "services",
+          "caption": "Therapeutic services"
         },
         {
           "file": "team",
-          "caption": "Clinician profiles"
+          "caption": "Meet the staff"
         },
         {
-          "file": "faq",
-          "caption": "A tabbed FAQ across five topics"
+          "file": "training",
+          "caption": "Play therapist certification and supervision"
+        },
+        {
+          "file": "locations",
+          "caption": "Find an office near you"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-services"
+        "cover",
+        "cover-2"
       ],
       "logo": "logo.webp",
-      "featured": true
+      "featured": true,
+      "tint": "#0F6E8C"
     },
     {
       "slug": "holistic-mental-health-services",
@@ -330,23 +339,28 @@
         },
         {
           "file": "offer",
-          "caption": "The $80 offer, with a live booking-window clock"
+          "caption": "The $80 session offer"
         },
         {
           "file": "founder",
           "caption": "Meet the founder"
         },
         {
-          "file": "faq",
-          "caption": "A filterable FAQ"
+          "file": "services",
+          "caption": "Services"
+        },
+        {
+          "file": "team",
+          "caption": "The team"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-offer"
+        "cover",
+        "cover-2"
       ],
       "logo": "logo.webp",
-      "featured": true
+      "featured": true,
+      "tint": "#0F5F68"
     },
     {
       "slug": "evia-aesthetics",
@@ -403,24 +417,24 @@
         },
         {
           "file": "physician",
-          "caption": "The physician"
+          "caption": "Meet the physician"
         },
         {
           "file": "treatments",
           "caption": "The treatment index"
         },
         {
-          "file": "menu",
-          "caption": "The complete menu, with prices"
+          "file": "products",
+          "caption": "Skincare curated by Dr. Nano"
         },
         {
-          "file": "consult",
-          "caption": "Booking a consultation"
+          "file": "social",
+          "caption": "Google reviews and Instagram, live on the site"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-menu"
+        "cover",
+        "cover-2"
       ],
       "logo": "logo.webp",
       "photos": [
@@ -432,13 +446,6 @@
           "h": 1087
         },
         {
-          "file": "social-google-profile",
-          "caption": "Google Business Profile: 5.0 stars from 86 Google reviews",
-          "w": 1272,
-          "h": 615,
-          "contain": true
-        },
-        {
           "file": "social-google-search",
           "caption": "Search results: eviaesthetics.com shows with sitelinks to its key pages",
           "w": 1010,
@@ -446,7 +453,9 @@
           "contain": true
         }
       ],
-      "featured": true
+      "featured": true,
+      "tint": "#FF6B00",
+      "gbp": true
     },
     {
       "slug": "park-city-34",
@@ -509,29 +518,30 @@
           "caption": "Home"
         },
         {
-          "file": "gallery",
-          "caption": "The photo archive"
+          "file": "philosophy",
+          "caption": "A welcoming home in Rego Park since 1955"
         },
         {
           "file": "buildings",
-          "caption": "Six buildings, one directory"
+          "caption": "The six buildings"
         },
         {
-          "file": "gallery-grid",
-          "caption": "Lobbies & interiors"
+          "file": "amenities",
+          "caption": "Amenities"
         },
         {
-          "file": "amenities-page",
-          "caption": "The amenities page"
+          "file": "lifestyle",
+          "caption": "Around the neighborhood"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-gallery"
+        "cover",
+        "cover-2"
       ],
       "bodyFont": "Inter",
       "logo": "logo.webp",
-      "featured": true
+      "featured": true,
+      "tint": "#7A8568"
     },
     {
       "slug": "lauras-beauty-touch",
@@ -590,21 +600,32 @@
       "shots": [
         {
           "file": "hero",
-          "caption": "Home — a video hero of real treatments"
+          "caption": "Home"
         },
         {
           "file": "about",
-          "caption": "Meet Laura, the founder"
+          "caption": "Meet Laura"
+        },
+        {
+          "file": "services",
+          "caption": "Treatments"
         },
         {
           "file": "team",
           "caption": "The team"
+        },
+        {
+          "file": "blog",
+          "caption": "Beauty tips and seasonal specials"
         }
       ],
       "mobile": [
-        "mobile"
+        "cover",
+        "cover-2"
       ],
-      "logo": "logo.webp"
+      "logo": "logo.webp",
+      "tint": "#7FA36F",
+      "gbp": true
     },
     {
       "slug": "nyc-panache-salon",
@@ -667,26 +688,29 @@
           "caption": "Home"
         },
         {
-          "file": "showcase",
-          "caption": "Drag-to-compare before and after results"
+          "file": "results",
+          "caption": "Real results from the chair"
         },
         {
-          "file": "waxing",
-          "caption": "The waxing price list"
+          "file": "services",
+          "caption": "Services and starting prices"
         },
         {
-          "file": "story",
-          "caption": "The salon's story"
+          "file": "marina",
+          "caption": "Meet Marina"
         },
         {
-          "file": "faq",
-          "caption": "FAQ"
+          "file": "reviews",
+          "caption": "Google reviews"
         }
       ],
       "mobile": [
-        "mobile"
+        "cover",
+        "cover-2"
       ],
-      "logo": "logo.webp"
+      "logo": "logo.webp",
+      "tint": "#CB9B51",
+      "gbp": true
     },
     {
       "slug": "doug-uhlig-psychological",
@@ -744,30 +768,32 @@
       "shots": [
         {
           "file": "hero",
-          "caption": "Home — therapy or executive coaching, one click"
+          "caption": "Home"
         },
         {
           "file": "about",
-          "caption": "Dr. Uhlig's story"
-        },
-        {
-          "file": "coaching",
-          "caption": "The Manhattan Executive Coaching Consortium page"
-        },
-        {
-          "file": "team",
-          "caption": "The clinical team"
+          "caption": "Story and mission"
         },
         {
           "file": "services",
           "caption": "Services"
+        },
+        {
+          "file": "team",
+          "caption": "The practitioners"
+        },
+        {
+          "file": "locations",
+          "caption": "Three NYC offices"
         }
       ],
       "mobile": [
-        "mobile",
-        "mobile-coaching"
+        "cover",
+        "cover-2"
       ],
-      "logo": "logo.webp"
+      "logo": "logo.webp",
+      "tint": "#1A237E",
+      "gbp": true
     },
     {
       "slug": "century-one-management",
@@ -828,7 +854,7 @@
         },
         {
           "file": "services",
-          "caption": "Residential, commercial and luxury management"
+          "caption": "Services"
         },
         {
           "file": "process",
@@ -844,9 +870,12 @@
         }
       ],
       "mobile": [
-        "mobile"
+        "cover",
+        "cover-2"
       ],
-      "logo": "logo.webp"
+      "logo": "logo.webp",
+      "tint": "#046307",
+      "gbp": true
     },
     {
       "slug": "east-coast-realty",
@@ -905,21 +934,28 @@
         },
         {
           "file": "about",
-          "caption": "Meet Zarina"
+          "caption": "About"
         },
         {
           "file": "tools",
-          "caption": "Mortgage, debt-to-income and home-value tools"
+          "caption": "Home financing tools"
+        },
+        {
+          "file": "properties",
+          "caption": "Featured properties"
         },
         {
           "file": "faq",
-          "caption": "FAQ"
+          "caption": "Common questions"
         }
       ],
       "mobile": [
-        "mobile"
+        "cover",
+        "cover-2"
       ],
-      "logo": "logo.webp"
+      "logo": "logo.webp",
+      "tint": "#00AAFF",
+      "gbp": true
     },
     {
       "slug": "iconic-aesthetics",
@@ -992,7 +1028,9 @@
         "mobile"
       ],
       "logo": "logo.webp",
-      "logoDark": true
+      "logoDark": true,
+      "tint": "#D8A39D",
+      "visit": false
     },
     {
       "slug": "barber-world-nyc",
@@ -1049,22 +1087,20 @@
       "shots": [
         {
           "file": "hero",
-          "caption": "Shop by brand and category"
+          "caption": "Home"
         },
         {
           "file": "about",
           "caption": "About the store"
-        },
-        {
-          "file": "why",
-          "caption": "Why buy from Barber World"
         }
       ],
       "mobile": [
-        "mobile"
+        "cover",
+        "cover-2"
       ],
       "logo": "logo.webp",
-      "logoDark": true
+      "logoDark": true,
+      "tint": "#D4AF37"
     }
   ]
 }
