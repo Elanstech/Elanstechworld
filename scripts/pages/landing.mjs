@@ -25,9 +25,10 @@ export const LANDINGS = [
     subject: 'Website lead (Google Ads)',
     title: "Website Design in Queens, NY — From $2,000 | Elan's Tech World",
     description: 'Custom websites from $2,000 by a one-stop shop in Rego Park: website, SEO, Instagram, logo, print and signs from one team. Call or text (929) 417-6819.',
-    kicker: 'Local web designer · Queens, Brooklyn, Long Island & NYC',
+    // Dec 4 2026: Google rates 'web designer near me' and 'web design nyc' LOW QUALITY (Local Web Designer ad group) - the first screen now says both.
+    kicker: 'Web designer near you · Queens, Brooklyn, Long Island & NYC',
     h1: 'Website design in Queens, from $2,000.',
-    lede: 'Hire a local web designer for a custom website — hand-coded, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
+    lede: 'Hire a local web designer for a custom website — NYC web design that is hand-coded, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
   },
   // Dec 2 2026: one page per ad group, so the first screen says what the person searched (Google Ads landing page checker:
