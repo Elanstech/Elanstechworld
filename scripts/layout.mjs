@@ -251,7 +251,6 @@ export function footer() {
           <li><a href="/">Home</a></li>
           <li><a href="/whyus/">Why us</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/shop/">Shop</a></li>
           <li><a href="tel:${SITE.tel}">${SITE.phone}</a></li>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
           <li><a href="${SITE.instagram}" rel="noopener" target="_blank">Instagram ${SITE.instagramHandle}</a></li>

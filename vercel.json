@@ -198,6 +198,21 @@
       "source": "/favicon.svg",
       "destination": "/assets/favicon/favicon.svg",
       "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*/",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

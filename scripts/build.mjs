@@ -63,7 +63,7 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [
   ['/', '1.0'], ['/services/', '0.9'], ...services.map(x => [`/services/${x.slug}/`, '0.9']), ['/portfolio/', '0.9'], ['/whyus/', '0.7'], ['/contact/', '0.8'],
   ...allProjects.map(p => [`/portfolio/${p.slug}/`, p.featured ? '0.8' : '0.7']),
-  ['/shop/', '0.4'], ['/privacy/', '0.3'],
+  ['/privacy/', '0.3'],
 ];
 const img = p => `\n    <image:image><image:loc>${SITE.origin}/assets/work/${p.slug}/hero.webp</image:loc><image:title>${p.name.replace(/&/g, '&amp;')} website</image:title></image:image>`;
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
