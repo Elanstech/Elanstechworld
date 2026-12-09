@@ -123,6 +123,10 @@ ${services.map(x => `- [${x.name}](${SITE.origin}/services/${x.slug}/): ${x.desc
 
 ${allProjects.map(p => `- [${p.name}](${SITE.origin}/portfolio/${p.slug}/): ${p.type}, ${p.location}. ${p.summary}`).join('\n')}
 
+## Press
+
+${SITE.press.map(p => `- [${p.title}](${p.url}) — ${p.name}, ${p.date}`).join('\n')}
+
 ## Common questions
 
 ${HOME_FAQS.map(f => `### ${f.q}\n${f.a}`).join('\n\n')}

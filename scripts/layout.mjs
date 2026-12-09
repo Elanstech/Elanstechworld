@@ -17,6 +17,11 @@ export const SITE = {
   google: 'https://www.google.com/maps?cid=16951200880226115955',   // the Google Business Profile (Maps listing)
   indexNowKey: '2822c25ce0c759d6ddc645ceaf992724',                          // proves to Bing/IndexNow that URL updates come from this site (served at /<key>.txt)
   area: 'Rego Park, Queens, NY',
+  // Press coverage. Shown in the "As seen on" strip on the home page, in structured data (subjectOf) and in llms.txt.
+  press: [
+    { name: 'NY Review', logo: '/assets/press/nyreview.webp', url: 'https://nyreview.com/elans-tech-world-etw-a-marketing-agency-in-queens-built-around-one-team/', title: "Elan's Tech World (ETW): A Marketing Agency in Queens Built Around One Team", date: '2026-12-09' },
+    { name: 'USA News', url: 'https://usanews.com/elans-tech-world-etw-website-design-in-queens-and-everything-around-it', title: "Elan's Tech World (ETW): Website Design in Queens, and Everything Around It", date: '2026-12-09' },
+  ],
   priceFrom: '$2,000',
   // Tracking. Leave blank until the accounts exist — nothing loads while these are empty.
   //   gaId:         Google Analytics 4 measurement ID, e.g. 'G-XXXXXXXXXX'
@@ -105,6 +110,7 @@ export const businessSchema = () => ({
   priceRange: '$$',
   hasMap: SITE.google,
   sameAs: [SITE.instagram, SITE.google],
+  subjectOf: SITE.press.map(p => ({ '@type': 'Article', headline: p.title, url: p.url, datePublished: p.date, publisher: { '@type': 'Organization', name: p.name }, about: { '@id': businessId } })),
 });
 
 const NAV = [
