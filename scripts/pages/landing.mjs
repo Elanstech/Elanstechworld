@@ -1,6 +1,6 @@
 // Google Ads landing pages. One offer, one form, one phone number — no menu to wander off into.
 // Kept out of the sitemap and marked noindex so they never compete with the real service pages.
-import { SITE, DATA, esc, landingPage, faqList } from '../layout.mjs';
+import { SITE, DATA, esc, landingPage, faqList, pressStrip } from '../layout.mjs';
 import { HOME_FAQS } from './home.mjs';
 import { shotImg, hasShot } from '../media.mjs';
 
@@ -130,6 +130,7 @@ export function landing(l) {
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
       <p class="lp-rating"><a href="#reviews"><span class="lp-stars" aria-hidden="true">★★★★★</span> ${GOOGLE.rating} on Google · ${GOOGLE.count} client reviews</a></p>
+      ${pressStrip('press--lp')}
       <div class="lp-proof">
         <ul class="lp-proof__strip" aria-label="Websites we built for local businesses">
           ${proof.map((p, i) => `<li><figure class="lp-proof__item">

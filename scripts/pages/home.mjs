@@ -1,4 +1,4 @@
-import { SITE, DATA, esc, page, businessSchema, faqSchema, faqList } from '../layout.mjs';
+import { SITE, DATA, esc, page, pressStrip, businessSchema, faqSchema, faqList } from '../layout.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, stage, host, webpSize, device, shotImg, hasShot, fullHost, macScreen, ipadScreen, phoneScreen, GLYPH } from '../media.mjs';
@@ -191,10 +191,7 @@ export function homePage() {
         <a class="btn btn--line btn--lg" href="/services/">See all services</a>
       </div>
     </div>
-    <div class="press">
-      <p class="press__k"><img class="press__laurel" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"><span>As seen on</span><img class="press__laurel press__laurel--r" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"></p>
-      <ul class="press__list">${SITE.press.map(p => `<li><a class="press__a" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.title)}">${p.logo ? `<img class="press__logo" src="${p.logo}" alt="${esc(p.name)}" width="480" height="437" decoding="async">` : `<span class="press__wm">${esc(p.name)}</span>`}<span class="sr-only"> — read the feature (opens in a new tab)</span></a></li>`).join('')}</ul>
-    </div>
+    ${pressStrip()}
   </div>
 
 </section>

@@ -67,6 +67,12 @@ const bust = u => u.startsWith(SITE.origin + '/') ? `${u}?v=${ver(u.slice(SITE.o
 export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// "As seen on" press strip (home hero and the ad landing pages). Logos link to the articles in a new tab.
+export const pressStrip = (cls = '') => `<div class="press${cls ? ` ${cls}` : ''}">
+      <p class="press__k"><img class="press__laurel" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"><span>As seen on</span><img class="press__laurel press__laurel--r" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"></p>
+      <ul class="press__list">${SITE.press.map(p => `<li><a class="press__a" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.title)}">${p.logo ? `<img class="press__logo" src="${p.logo}" alt="${esc(p.name)}" width="480" height="437" decoding="async">` : `<span class="press__wm">${esc(p.name)}</span>`}<span class="sr-only"> — read the feature (opens in a new tab)</span></a></li>`).join('')}</ul>
+    </div>`;
+
 export const businessId = `${SITE.origin}/#business`;
 
 export const businessSchema = () => ({
