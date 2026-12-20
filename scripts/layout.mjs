@@ -303,7 +303,8 @@ ${scripts({ extra: extraScripts })}
 `;
 }
 
-// Ad landing pages: no full menu, so the form and phone number stay the focus — but the logo, a header link and the footer lead to the main site.
+// Ad landing pages: a short menu (two stops on the page, three pages of the site), so the form and phone number stay the focus.
+const LP_NAV = [['#work', 'Our work'], ['#prices', 'Prices'], ['#reviews', 'Reviews'], ['/services/', 'Services'], ['/whyus/', 'Why us']];
 export function landingPage({ meta, body }) {
   const year = new Date().getFullYear();
   return `${head({ robots: 'noindex, follow', ...meta })}
@@ -315,12 +316,27 @@ export function landingPage({ meta, body }) {
       <img src="/assets/images/etw-logo.webp?v=${LOGO_V}" alt="" width="58" height="54">
       <span class="brand__name">Elan's Tech World<small>Full-service studio, Queens NYC</small></span>
     </a>
+    <nav class="nav lp-nav" aria-label="Main">
+      <ul>
+        ${LP_NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('\n        ')}
+      </ul>
+    </nav>
     <div class="site-header__actions">
-      <a class="lp-site-link" href="/">Visit our full site</a>
+      <a class="lp-site-link" href="${SITE.sms}">Text us</a>
       <a class="btn btn--sun btn--sm" href="tel:${SITE.tel}">Call ${SITE.phone}</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <ul class="mobile-nav__main">
+      ${LP_NAV.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('\n      ')}
+    </ul>
+    <div class="mobile-nav__contact">
+      <a class="btn btn--sun" href="#quote">Get a free quote</a>
+      <a href="tel:${SITE.tel}">Call or text ${SITE.phone}</a>
+    </div>
+  </div>
 <main id="main">
 ${body}
 </main>

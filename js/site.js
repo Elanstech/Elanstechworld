@@ -67,7 +67,7 @@
     if (open && window.gsap && !reduced) gsap.fromTo($$('.mobile-nav__main li, .mobile-nav__services > div, .mobile-nav__contact', mobileNav), { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .045 });
   };
   menuBtn?.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
-  mobileNav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  mobileNav?.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); }, true);   // capture: unlock scrolling before a same-page link tries to scroll
   addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); setMega(false); } });
 
   /* ── Hero: type out a rotating word ── */
@@ -489,8 +489,8 @@
     requestAnimationFrame(tick);
   });
 
-  /* ── Landing pages: the phone call / quote bar steps aside while the form itself is on screen ── */
-  const lpBar = $('[data-lp-bar]'), lpQuote = $('#quote');
+  /* ── Landing pages: the phone call / quote bar steps aside only when the form's own send button is on screen ── */
+  const lpBar = $('[data-lp-bar]'), lpQuote = $('#quote .form__foot');
   if (lpBar && lpQuote && 'IntersectionObserver' in window) {
     new IntersectionObserver(es => lpBar.classList.toggle('is-off', es[0].isIntersecting), { threshold: .2 }).observe(lpQuote);
   }

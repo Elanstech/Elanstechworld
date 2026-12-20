@@ -1293,3 +1293,45 @@ a:hover > .stage .dev--duo { rotate: -1.6deg; scale: 1.04; }
   .lp-facts__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .lp-work__grid { grid-template-columns: 1fr; }
 }
+
+/* ── Ad landing pages, Dec 19 2026: form on the first phone screen, work right after the prices, a short menu ── */
+.lp-facts, .lp-work, .lp-rev, .lp-faq { scroll-margin-top: var(--header-h); }
+.lp-pick { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lp-pick legend { font-weight: 650; font-size: .95rem; padding: 0; margin-bottom: 8px; }
+.lp-pick label { flex: 1 1 auto; position: relative; cursor: pointer; }
+.lp-pick input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.lp-pick span { display: grid; place-items: center; min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 999px; background: #fffdf9; font-weight: 600; font-size: .95rem; white-space: nowrap; transition: background-color .25s, border-color .25s, color .25s; }
+.lp-pick label:hover span { border-color: var(--ink); }
+.lp-pick input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.lp-pick input:focus-visible + span { box-shadow: 0 0 0 4px rgba(31, 63, 149, .22); border-color: var(--cobalt); }
+.lp-form .form__status:empty { min-height: 0; margin-top: -16px; }
+@media (max-width: 899px) {
+  .lp-hero--proof { padding-top: 14px; }
+  .lp-hero--proof .lp-hero__in { gap: 0; }
+  .lp-hero--proof .lp-hero__text { display: contents; }
+  .lp-hero--proof .lp-hero__text > *, .lp-hero--proof .lp-form { order: 1; min-width: 0; }
+  .lp-hero--proof .lp-points, .lp-hero--proof .lp-call { order: 2; }
+  .lp-kicker { margin-bottom: 8px; font-size: .9rem; }
+  .lp-hero__lede { margin-top: 12px; font-size: 1.04rem; line-height: 1.45; }
+  .lp-rating { margin-top: 10px; }
+  .press--lp { margin-top: 10px; flex-wrap: nowrap; gap: 14px; justify-content: flex-start; }
+  .press--lp .press__laurel { display: none; }
+  .press--lp .press__k { letter-spacing: .12em; font-size: .68rem; white-space: nowrap; }
+  .press--lp .press__a { min-height: 44px; }
+  .press--lp .press__logo { height: 32px; }
+  .press--lp .press__wm { font-size: 1rem; }
+  .press--lp .press__list li + li { margin-left: 14px; padding-left: 14px; }
+  .lp-proof { margin-top: 8px; }
+  .lp-proof__strip li { flex-basis: 62%; }
+  .lp-proof figcaption { display: none; }
+  .lp-proof__more { display: none; }
+  .lp-hero--proof .lp-form { margin-top: 16px; gap: 14px; padding: 20px; }
+  .lp-hero--proof .lp-points { margin-top: 28px; }
+  .lp-form__sub { font-size: .95rem; }
+  .lp-pick { gap: 6px; }
+  .lp-pick span { padding: 0 9px; font-size: .88rem; letter-spacing: -.01em; }
+  .lp-work__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
+  .lp-work figcaption { padding-top: 8px; }
+  .lp-work figcaption b { font-size: .98rem; line-height: 1.25; }
+  .lp-work figcaption span { font-size: .84rem; }
+}

@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png?v=df0a1f41">
 <link rel="manifest" href="/assets/favicon/site.webmanifest?v=df0a1f41">
 <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/bricolage-grotesque-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=61f6097d">
+<link rel="stylesheet" href="/css/site.css?v=fd5d16a6">
 <script>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motionOK)d.classList.remove('motion')},3000)}})(document.documentElement)</script>
 
 
@@ -44,20 +44,43 @@
       <img src="/assets/images/etw-logo.webp?v=f572eb5a" alt="" width="58" height="54">
       <span class="brand__name">Elan's Tech World<small>Full-service studio, Queens NYC</small></span>
     </a>
+    <nav class="nav lp-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Our work</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/whyus/">Why us</a></li>
+      </ul>
+    </nav>
     <div class="site-header__actions">
-      <a class="lp-site-link" href="/">Visit our full site</a>
+      <a class="lp-site-link" href="sms:+19294176819?&body=Hi%2C%20I%27d%20like%20a%20quote%20for%20a%20website.">Text us</a>
       <a class="btn btn--sun btn--sm" href="tel:+19294176819">Call (929) 417-6819</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu"><span></span><span></span></button>
     </div>
   </div>
 </header>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <ul class="mobile-nav__main">
+      <li><a href="#work">Our work</a></li>
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="/services/">Services</a></li>
+      <li><a href="/whyus/">Why us</a></li>
+    </ul>
+    <div class="mobile-nav__contact">
+      <a class="btn btn--sun" href="#quote">Get a free quote</a>
+      <a href="tel:+19294176819">Call or text (929) 417-6819</a>
+    </div>
+  </div>
 <main id="main">
 
 <section class="lp-hero lp-hero--proof">
   <div class="wrap lp-hero__in">
     <div class="lp-hero__text">
-      <p class="lp-kicker">Web developers · Queens, Brooklyn &amp; all of NYC</p>
+      <p class="lp-kicker">Web developers near you · Queens &amp; NYC</p>
       <h1 class="lp-hero__title">Web development in New York, from $2,000.</h1>
-      <p class="lp-hero__lede">A local web development company that hand-codes your website — no templates, fast on every phone and built to show up on Google. Fixed price, agreed before we start.</p>
+      <p class="lp-hero__lede">A local web development company that hand-codes your website, never a template. Fixed price, agreed before we start.</p>
       <p class="lp-rating"><a href="#reviews"><span class="lp-stars" aria-hidden="true">★★★★★</span> 5.0 on Google · 6 client reviews</a></p>
       <div class="press press--lp">
       <p class="press__k"><img class="press__laurel" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"><span>As seen on</span><img class="press__laurel press__laurel--r" src="/assets/press/laurel.webp" alt="" width="160" height="257" decoding="async"></p>
@@ -94,10 +117,12 @@
     <form class="form lp-form" id="quote" data-lead-form data-subject="Website lead (Google Ads, web development)" novalidate>
       <h2 class="lp-form__h">Get a free quote</h2>
       <p class="lp-form__sub">Elan replies personally, usually the same day.</p>
+      <fieldset class="lp-pick"><legend>What do you need?</legend>
+        <label><input type="radio" name="needs" value="New website"><span>New website</span></label><label><input type="radio" name="needs" value="Redesign"><span>Redesign</span></label><label><input type="radio" name="needs" value="Online store"><span>Online store</span></label>
+      </fieldset>
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="field"><span>What do you need? <em>(optional)</em></span><input name="message" placeholder="New site, redesign, online store…"></label>
-      <input type="hidden" name="needs" value="New website">
+      
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
         <button class="btn btn--sun btn--lg" type="submit">Get my free quote</button>
@@ -108,7 +133,7 @@
   </div>
 </section>
 
-<section class="lp-facts" aria-label="At a glance">
+<section class="lp-facts" id="prices" aria-label="At a glance">
   <div class="wrap">
     <dl class="lp-facts__grid">
       <div><dt>$2,000</dt><dd>Business websites start here. Online stores from $3,500.</dd></div>
@@ -116,42 +141,6 @@
       <div><dt>13</dt><dd>New York businesses in our portfolio.</dd></div>
       <div><dt>100%</dt><dd>Yours. You get the full source code.</dd></div>
     </dl>
-  </div>
-</section>
-
-<section class="lp-rev" id="reviews" aria-labelledby="lp-rev-title">
-  <div class="wrap">
-    <div class="lp-rev__head">
-      <h2 id="lp-rev-title">What clients say on Google</h2>
-      <a class="lp-rev__score" href="https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus" target="_blank" rel="noopener"><b>5.0</b><span class="lp-stars" aria-hidden="true">★★★★★</span><span>6 reviews on Google</span></a>
-    </div>
-    <ul class="lp-rev__grid">
-      <li><blockquote>“…he helped transform our entire online presence.”</blockquote><p><b>Laura's Beauty Touch</b><span>Day spa, Rego Park</span></p></li>
-      <li><blockquote>“They handled our full setup including services, business cards, signage, website, and overall marketing…”</blockquote><p><b>NYC Panache</b><span>Hair salon, Queens</span></p></li>
-      <li><blockquote>“…each time everything was handled professionally from start to finish.”</blockquote><p><b>Doug U.</b><span>Practice owner, three companies</span></p></li>
-      <li><blockquote>“Elan helped our small company create a modern website. All our clients are delighted.”</blockquote><p><b>Mikhail M.</b><span>Small business owner</span></p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="lp-one" aria-labelledby="lp-one-title">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 id="lp-one-title">More than a website. <span class="nb">A one-stop shop.</span></h2>
-      <p>Most businesses juggle a web designer, an SEO company, a social media person, a printer and a sign shop. With us it's one team and one number to call — and everything looks like the same brand.</p>
-    </div>
-    <ul class="svc-cards lp-one__grid">
-      <li><a class="svc-card" href="/services/web-design/"><span class="svc-card__name">Website design</span><span class="svc-card__blurb">Custom, hand-coded websites built to rank and convert.</span></a></li>
-      <li><a class="svc-card" href="/services/seo/"><span class="svc-card__name">SEO &amp; Google Ads</span><span class="svc-card__blurb">Local SEO and ad campaigns that bring in nearby customers.</span></a></li>
-      <li><a class="svc-card" href="/services/google-business-profile/"><span class="svc-card__name">Google Business Profile</span><span class="svc-card__blurb">Show up on Google Maps — and stay active there.</span></a></li>
-      <li><a class="svc-card" href="/services/social-media/"><span class="svc-card__name">Instagram &amp; social</span><span class="svc-card__blurb">We script, film, edit and post — you run your business.</span></a></li>
-      <li><a class="svc-card" href="/services/video-production/"><span class="svc-card__name">Cinematic video &amp; photo</span><span class="svc-card__blurb">Brand films, website hero videos, reels and retouching.</span></a></li>
-      <li><a class="svc-card" href="/services/branding/"><span class="svc-card__name">Logo design &amp; branding</span><span class="svc-card__blurb">Logos and identities that carry from screen to storefront.</span></a></li>
-      <li><a class="svc-card" href="/services/print/"><span class="svc-card__name">Business cards &amp; print</span><span class="svc-card__blurb">Designed here, printed and delivered.</span></a></li>
-      <li><a class="svc-card" href="/services/signage/"><span class="svc-card__name">Signs &amp; QR stands</span><span class="svc-card__blurb">Circle logo signs, glass signs and QR stands.</span></a></li>
-      <li><a class="svc-card" href="/services/property-management-systems/"><span class="svc-card__name">Property management systems</span><span class="svc-card__blurb">Resident portals, onboarding and management workflows.</span></a></li>
-    </ul>
-    <p class="lp-one__note">Start with just the website, or hand us everything. <a href="#quote">Get a free quote</a> or call <a href="tel:+19294176819">(929) 417-6819</a>.</p>
   </div>
 </section>
 
@@ -191,6 +180,22 @@
   </div>
 </section>
 
+<section class="lp-rev" id="reviews" aria-labelledby="lp-rev-title">
+  <div class="wrap">
+    <div class="lp-rev__head">
+      <h2 id="lp-rev-title">What clients say on Google</h2>
+      <a class="lp-rev__score" href="https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus" target="_blank" rel="noopener"><b>5.0</b><span class="lp-stars" aria-hidden="true">★★★★★</span><span>6 reviews on Google</span></a>
+    </div>
+    <ul class="lp-rev__grid">
+      <li><blockquote>“…he helped transform our entire online presence.”</blockquote><p><b>Laura's Beauty Touch</b><span>Day spa, Rego Park</span></p></li>
+      <li><blockquote>“They handled our full setup including services, business cards, signage, website, and overall marketing…”</blockquote><p><b>NYC Panache</b><span>Hair salon, Queens</span></p></li>
+      <li><blockquote>“…each time everything was handled professionally from start to finish.”</blockquote><p><b>Doug U.</b><span>Practice owner, three companies</span></p></li>
+      <li><blockquote>“Elan helped our small company create a modern website. All our clients are delighted.”</blockquote><p><b>Mikhail M.</b><span>Small business owner</span></p></li>
+    </ul>
+  </div>
+</section>
+
+
 <section class="svc-detail lp-incl">
   <div class="wrap svc-detail__in">
     <div class="svc-detail__body">
@@ -204,7 +209,7 @@
   </div>
 </section>
 
-<section class="home-faq lp-faq">
+<section class="home-faq lp-faq" id="questions">
   <div class="wrap split-head split-head--top">
     <h2>Questions before you call</h2>
     <div class="faq" data-reveal="stagger">
@@ -247,7 +252,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js" defer></script>
-<script src="/js/site.js?v=157e0f12" defer></script>
+<script src="/js/site.js?v=73b1a5e4" defer></script>
 
 </body>
 </html>

@@ -1,4 +1,7 @@
-// Google Ads landing pages. One offer, one form, one phone number — no menu to wander off into.
+// Google Ads landing pages. One offer, one form, one phone number, and a short menu: since 2025 Google shows ads less often
+// when the page behind them has little or no navigation. The website pages sell websites only (Elan, Nov 23 2026); the
+// one-stop section shows only on the marketing page (oneStopFirst).
+// Order (Dec 19 2026): 86 paid visitors, 7 reached the work, none started the form. So prices and work come right after the form.
 // Kept out of the sitemap and marked noindex so they never compete with the real service pages.
 import { SITE, DATA, esc, landingPage, faqList, pressStrip } from '../layout.mjs';
 import { HOME_FAQS } from './home.mjs';
@@ -24,11 +27,11 @@ export const LANDINGS = [
     service: 'web-design',
     subject: 'Website lead (Google Ads)',
     title: "Website Design in Queens, NY — From $2,000 | Elan's Tech World",
-    description: 'Custom websites from $2,000 by a one-stop shop in Rego Park: website, SEO, Instagram, logo, print and signs from one team. Call or text (929) 417-6819.',
+    description: 'Custom, hand-coded websites from $2,000 by a local web designer in Rego Park, Queens. Fixed price before any work starts. Call or text (929) 417-6819.',
     // Dec 4 2026: Google rates 'web designer near me' and 'web design nyc' LOW QUALITY (Local Web Designer ad group) - the first screen now says both.
-    kicker: 'Web designer near you · Queens, Brooklyn, Long Island & NYC',
+    kicker: 'Web designer near you · Queens & NYC',
     h1: 'Website design in Queens, from $2,000.',
-    lede: 'Hire a local web designer for a custom website — NYC web design that is hand-coded, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
+    lede: 'NYC web design by a local designer: hand-coded, fast on every phone. Fixed price, agreed before we start.',
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
   },
   // Dec 2 2026: one page per ad group, so the first screen says what the person searched (Google Ads landing page checker:
@@ -39,9 +42,9 @@ export const LANDINGS = [
     subject: 'Website lead (Google Ads, web development)',
     title: "Web Development Company in NYC — From $2,000 | Elan's Tech World",
     description: 'Local web developers in Queens, NY. Hand-coded websites and online stores from $2,000, with a fixed quote before work starts. Call or text (929) 417-6819.',
-    kicker: 'Web developers · Queens, Brooklyn & all of NYC',
+    kicker: 'Web developers near you · Queens & NYC',
     h1: 'Web development in New York, from $2,000.',
-    lede: 'A local web development company that hand-codes your website — no templates, fast on every phone and built to show up on Google. Fixed price, agreed before we start.',
+    lede: 'A local web development company that hand-codes your website, never a template. Fixed price, agreed before we start.',
     points: ['Hand-coded by our own developers, never a template', 'Fixed quote before any work starts', 'You own the full source code', 'You talk to Elan, the developer who builds it'],
     workTitle: "Websites we've developed nearby",
     work: ['alpha-vital-elite-iv', 'cohen-associates', 'evia-aesthetics', 'child-family-psychological-services', 'holistic-mental-health-services', 'park-city-34'],
@@ -54,7 +57,7 @@ export const LANDINGS = [
     description: 'A custom business website starts at $2,000 and an online store at $3,500. One fixed price before any work starts, no hourly bills. Call or text (929) 417-6819.',
     kicker: 'Website prices · Rego Park, Queens',
     h1: 'How much does a website cost? From $2,000.',
-    lede: 'A custom business website starts at $2,000 and an online store at $3,500. Tell us what you need and you get one fixed price before any work starts — no hourly bills, no surprises.',
+    lede: 'A business website starts at $2,000, an online store at $3,500. One fixed price before any work starts, no hourly bills.',
     points: ['One fixed price, agreed before we start', 'Design, development and launch included', 'No hourly bills and no long contracts', 'You talk to Elan, the person who builds it'],
     formTitle: 'Get your exact price',
     button: 'Get my price',
@@ -112,7 +115,7 @@ export function landing(l) {
   const bodyText = l.body || s.body;
   const includes = l.includes || s.includes;
   const faqs = l.faqs ? l.faqs.map(i => HOME_FAQS[i]) : s.faqs;
-  const points = l.points || ['One team for your website, Google, Instagram, logo, print and signs', 'Fixed quote before any work starts', "You approve the design before it's built", 'You talk to Elan, the person who builds it'];
+  const points = l.points || ['Hand-coded for your business, never a template', 'Fixed quote before any work starts', "You approve the design before it's built", 'You talk to Elan, the person who builds it'];
   const work = l.work.map(slug => allProjects.find(p => p.slug === slug)).filter(Boolean);
   // The work is the pitch: three client sites sit in the first screen (two side by side on desktop, a swipe strip on phones).
   const proof = work.slice(0, 3);
@@ -149,10 +152,13 @@ export function landing(l) {
     <form class="form lp-form" id="quote" data-lead-form data-subject="${esc(l.subject)}" novalidate>
       <h2 class="lp-form__h">${esc(l.formTitle || 'Get a free quote')}</h2>
       <p class="lp-form__sub">Elan replies personally, usually the same day.</p>
+      ${l.oneStopFirst ? '' : `<fieldset class="lp-pick"><legend>What do you need?</legend>
+        ${['New website', 'Redesign', 'Online store'].map(x => `<label><input type="radio" name="needs" value="${x}"><span>${x}</span></label>`).join('')}
+      </fieldset>`}
       <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
       <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
-      <label class="field"><span>What do you need? <em>(optional)</em></span><input name="message" placeholder="${esc(l.placeholder || 'New site, redesign, online store…')}"></label>
-      <input type="hidden" name="needs" value="${esc(l.needs || 'New website')}">
+      ${l.oneStopFirst ? `<label class="field"><span>What do you need? <em>(optional)</em></span><input name="message" placeholder="${esc(l.placeholder)}"></label>
+      <input type="hidden" name="needs" value="${esc(l.needs)}">` : ''}
       <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="form__foot">
         <button class="btn btn--sun btn--lg" type="submit">${esc(l.button || 'Get my free quote')}</button>
@@ -163,36 +169,11 @@ export function landing(l) {
   </div>
 </section>
 
-<section class="lp-facts" aria-label="At a glance">
+<section class="lp-facts" id="prices" aria-label="At a glance">
   <div class="wrap">
     <dl class="lp-facts__grid">
       ${facts.map(([v, t]) => `<div><dt>${esc(v)}</dt><dd>${esc(t)}</dd></div>`).join('\n      ')}
     </dl>
-  </div>
-</section>
-
-<section class="lp-rev" id="reviews" aria-labelledby="lp-rev-title">
-  <div class="wrap">
-    <div class="lp-rev__head">
-      <h2 id="lp-rev-title">What clients say on Google</h2>
-      <a class="lp-rev__score" href="${GOOGLE.url}" target="_blank" rel="noopener"><b>${GOOGLE.rating}</b><span class="lp-stars" aria-hidden="true">★★★★★</span><span>${GOOGLE.count} reviews on Google</span></a>
-    </div>
-    <ul class="lp-rev__grid">
-      ${GOOGLE.quotes.map(([q, who, what]) => `<li><blockquote>“${esc(q)}”</blockquote><p><b>${esc(who)}</b><span>${esc(what)}</span></p></li>`).join('\n      ')}
-    </ul>
-  </div>
-</section>
-
-<section class="lp-one" aria-labelledby="lp-one-title">
-  <div class="wrap">
-    <div class="split-head">
-      <h2 id="lp-one-title">${l.oneTitle ? esc(l.oneTitle) : 'More than a website. <span class="nb">A one-stop shop.</span>'}</h2>
-      <p>Most businesses juggle a web designer, an SEO company, a social media person, a printer and a sign shop. With us it's one team and one number to call — and everything looks like the same brand.</p>
-    </div>
-    <ul class="svc-cards lp-one__grid">
-      ${services.map(x => `<li><a class="svc-card" href="/services/${x.slug}/"><span class="svc-card__name">${esc(x.menu)}</span><span class="svc-card__blurb">${esc(x.blurb)}</span></a></li>`).join('\n      ')}
-    </ul>
-    <p class="lp-one__note">Start with just ${l.oneStopFirst ? 'one service' : 'the website'}, or hand us everything. <a href="#quote">${esc(l.formTitle || 'Get a free quote')}</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
   </div>
 </section>
 
@@ -212,6 +193,31 @@ export function landing(l) {
   </div>
 </section>
 
+<section class="lp-rev" id="reviews" aria-labelledby="lp-rev-title">
+  <div class="wrap">
+    <div class="lp-rev__head">
+      <h2 id="lp-rev-title">What clients say on Google</h2>
+      <a class="lp-rev__score" href="${GOOGLE.url}" target="_blank" rel="noopener"><b>${GOOGLE.rating}</b><span class="lp-stars" aria-hidden="true">★★★★★</span><span>${GOOGLE.count} reviews on Google</span></a>
+    </div>
+    <ul class="lp-rev__grid">
+      ${GOOGLE.quotes.map(([q, who, what]) => `<li><blockquote>“${esc(q)}”</blockquote><p><b>${esc(who)}</b><span>${esc(what)}</span></p></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>
+
+${l.oneStopFirst ? `<section class="lp-one" aria-labelledby="lp-one-title">
+  <div class="wrap">
+    <div class="split-head">
+      <h2 id="lp-one-title">${l.oneTitle ? esc(l.oneTitle) : 'More than a website. <span class="nb">A one-stop shop.</span>'}</h2>
+      <p>Most businesses juggle a web designer, an SEO company, a social media person, a printer and a sign shop. With us it's one team and one number to call — and everything looks like the same brand.</p>
+    </div>
+    <ul class="svc-cards lp-one__grid">
+      ${services.map(x => `<li><a class="svc-card" href="/services/${x.slug}/"><span class="svc-card__name">${esc(x.menu)}</span><span class="svc-card__blurb">${esc(x.blurb)}</span></a></li>`).join('\n      ')}
+    </ul>
+    <p class="lp-one__note">Start with just ${l.oneStopFirst ? 'one service' : 'the website'}, or hand us everything. <a href="#quote">${esc(l.formTitle || 'Get a free quote')}</a> or call <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>
+  </div>
+</section>
+` : ''}
 <section class="svc-detail lp-incl">
   <div class="wrap svc-detail__in">
     <div class="svc-detail__body">
@@ -224,7 +230,7 @@ export function landing(l) {
   </div>
 </section>
 
-<section class="home-faq lp-faq">
+<section class="home-faq lp-faq" id="questions">
   <div class="wrap split-head split-head--top">
     <h2>Questions before you call</h2>
     ${faqList(faqs)}
