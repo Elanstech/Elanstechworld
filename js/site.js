@@ -540,6 +540,18 @@
     countdown(run);
   }
 
+  /* ── Sideways scenes: start loading their pictures a screen early, so nothing slides in blank ── */
+  if ('IntersectionObserver' in window) {
+    $$('.reel, .gp, .sv').forEach(sec => {
+      const io = new IntersectionObserver(es => {
+        if (!es.some(e => e.isIntersecting)) return;
+        io.disconnect();
+        $$('img[loading="lazy"]', sec).forEach(im => { im.loading = 'eager'; });
+      }, { rootMargin: '100% 0px' });
+      io.observe(sec);
+    });
+  }
+
   /* ── Side-scrolling rails: drag with a mouse, arrow buttons, progress ── */
   $$('[data-rail]').forEach(rail => {
     const ctrl = rail.id ? $(`[data-rail-ctrl="${rail.id}"]`) : null;

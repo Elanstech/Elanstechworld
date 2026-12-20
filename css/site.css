@@ -1282,3 +1282,4 @@ html.motion .how__step:not(.is-on) .how__n { color: transparent; -webkit-text-st
 @media (min-width: 960px) { .guide__in { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: start; } .guide__side { position: sticky; top: calc(var(--header-h) + 30px); } }
 .has-callbar .site-footer__base { padding-bottom: 26px; }
 @media (max-width: 759px) { .has-callbar .site-footer__base { padding-bottom: calc(86px + env(safe-area-inset-bottom)); } }
+@media (min-width: 600px) and (max-width: 959px) { .sv__screen { aspect-ratio: 16 / 7.6; } }
