@@ -1,6 +1,6 @@
 import { SITE, DATA, esc, page, words, pageHero, breadcrumbSchema, businessId } from '../layout.mjs';
 import { shotImg, host, hasShot, stage, device } from '../media.mjs';
-import { logoMarquee, reviewsSection } from './home.mjs';
+import { logoMarquee, reviewsSection, showroomSection } from './home.mjs';
 
 const clip = (t, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,.;:]$/, '') + '…');
 
@@ -79,6 +79,8 @@ ${pageHero({
       ${used.map(([k, label]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(label)} <span>${allProjects.filter(p => kindsOf(p).includes(k)).length}</span></button>`).join('\n      ')}
     </div>`,
   })}
+
+${showroomSection()}
 
 <section class="wp sec sec--sheet t-night2" id="websites" aria-label="Websites">
   <div class="wrap wp__grid">${allProjects.map(tile).join('')}

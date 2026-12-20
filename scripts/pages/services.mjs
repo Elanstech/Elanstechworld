@@ -1,6 +1,6 @@
 import { SITE, DATA, esc, page, words, pageHero, workCard, callBar, businessSchema, breadcrumbSchema, faqSchema, faqs, businessId } from '../layout.mjs';
 import { serviceVis, DARK_VIS } from '../vis.mjs';
-import { vowSection, processSection } from './home.mjs';
+import { vowSection, processSection, pathSection } from './home.mjs';
 
 const AREAS = ['New York City', 'Queens', 'Brooklyn', 'Manhattan', 'The Bronx', 'Staten Island', 'Long Island'];
 
@@ -65,6 +65,8 @@ ${groups.map((g, gi) => `<section class="sec sec--sheet svc-group${gi % 2 ? '' :
     </ol>
   </div>
 </section>
+
+${pathSection()}
 
 ${processSection()}
 

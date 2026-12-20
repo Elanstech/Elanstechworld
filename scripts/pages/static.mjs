@@ -1,5 +1,5 @@
 import { SITE, DATA, esc, page, words, pageHero, businessSchema, breadcrumbSchema, faqSchema, faqs, businessId } from '../layout.mjs';
-import { vowSection, reviewsSection, processSection } from './home.mjs';
+import { vowSection, reviewsSection, processSection, oneStudioSection } from './home.mjs';
 
 /* ─────────────────────────── WHY US ─────────────────────────── */
 const WHY_FAQS = [
@@ -57,6 +57,8 @@ ${pageHero({
     lede: "Elan's Tech World (ETW) is the studio New York businesses hire instead of a template builder, five separate vendors or a 40-person agency. Here's the honest version of why.",
     extra: `<div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/" data-magnet>Book a free call<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="/portfolio/" data-magnet>See the work</a></div>`,
   })}
+
+${oneStudioSection()}
 
 <section class="sec sec--sheet t-paper short-answer">
   <div class="wrap">

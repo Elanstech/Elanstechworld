@@ -97,7 +97,7 @@
 
   /* ── Hero wall: the pointer is a flashlight ── */
   const wall = $('.wall');
-  if (wall && fine && !reduced) {
+  if (wall && wall.closest('.hero') && fine && !reduced) {
     const hero = wall.closest('.hero');
     let tx = 62, ty = 38, x = 62, y = 38, raf = 0;
     const tick = () => {
@@ -225,6 +225,13 @@
     if ($('.hero .wall')) {
       gsap.to('.hero .wall', { yPercent: 14, scale: 1.14, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
       gsap.to('.hero__in', { yPercent: -10, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
+    }
+
+    // The reel opens from a rounded window to the full width of the screen as it arrives.
+    const band = $('.band__frame');
+    if (band) {
+      mm.add('(min-width: 760px)', () => { gsap.fromTo(band, { clipPath: 'inset(0% 4% round 28px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: band, start: 'top 85%', end: 'top 12%', scrub: .4 } }); });
+      gsap.fromTo($('.wall', band), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
     }
 
     // Ribbon: scroll faster and the type runs faster and leans.

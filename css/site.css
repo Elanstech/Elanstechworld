@@ -1398,3 +1398,102 @@ html.motion .how__step:not(.is-on) .how__n { color: transparent; -webkit-text-st
 .sv__card { grid-template-columns: minmax(0, 1fr); }
 .sv__card > * { grid-column: 1; }
 .sv__card .sv__more { grid-column: 1; }
+
+/* ════════════════ Third pass, Dec 20 2026: calm ════════════════
+   Elan, shown dd.nyc and Lounge Lizard: "look how they market themselves, ours is so busy it doesnt look wow"; the seal
+   "looks cheap". So: one sentence on the first screen, six sections on the home page, one typeface in sentence case,
+   thin lines instead of sheets, dots, stamps, grain and colour blocks. Everything below overrides the louder rules above. */
+:root { --mono: var(--f); }
+.sec--sheet, .site-footer, .sr.sec--sheet { border-radius: 0; margin-top: 0; }
+.grain::before, .page-hero__glow, .site-footer__glow, .site-footer__word, .sv__count, .srow__list, .bundle::before, .tier--lead::before { display: none; }
+.cur { display: none !important; }
+.t-night2, .t-tint { --bg: #fff; }
+.kicker { font-size: .88rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.kicker::before { width: 26px; height: 1.5px; border-radius: 0; background: currentColor; box-shadow: none; opacity: .45; }
+.h-mega, .h-xl, .h-l { text-transform: none; font-stretch: 86%; font-weight: 720; letter-spacing: -0.046em; line-height: .97; }
+.h-xl { font-size: clamp(2.3rem, 5.4vw, 5rem); }
+.h-mega { font-size: clamp(3rem, min(9.4vw, 17vh), 9rem); }
+.h-l { font-size: clamp(2rem, 4.2vw, 3.6rem); letter-spacing: -0.04em; }
+.sv__name, .srow__name, .sv__card-t, .mobile-nav__main a { text-transform: none; font-stretch: 86%; font-weight: 720; letter-spacing: -0.044em; }
+.page-hero { padding-bottom: clamp(56px, 8vw, 110px); }
+.sv__screen { box-shadow: 0 0 0 1px rgba(14, 24, 48, .08); }
+.wt { background: var(--ground); }
+.site-footer__base { margin-top: clamp(40px, 6vw, 80px); }
+
+/* ── Hero: one sentence ── */
+.hero2 { padding: calc(var(--header-h) + clamp(40px, 11vh, 140px)) 0 clamp(36px, 6vh, 72px); background: var(--ground); }
+.hero2__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-bottom: 18px; border-bottom: 1px solid var(--line); font-size: .92rem; font-weight: 600; color: var(--fg-2); }
+.hero2 .hero2__title { margin-top: clamp(26px, 6vh, 64px); font-size: clamp(2.7rem, 7.6vw, 7.8rem); font-weight: 720; font-stretch: 86%; line-height: .96; letter-spacing: -0.05em; text-transform: none; text-shadow: none; text-wrap: balance; }
+.hero2__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px 48px; margin-top: clamp(28px, 6vh, 64px); }
+.hero2__row .lede { max-width: 44ch; }
+@media (prefers-reduced-motion: no-preference) { .hero2__top { animation: fadeUp .9s var(--ease) .05s backwards; } .hero2__row { animation: fadeUp 1s var(--ease) .5s backwards; } }
+
+/* ── The reel: every client site, moving, in one wide window ── */
+.band { background: var(--ground); padding-bottom: clamp(56px, 9vw, 130px); }
+.band__frame { position: relative; display: block; height: clamp(280px, 58vw, 84vh); overflow: hidden; clip-path: inset(0 4% round 28px); background: var(--paper-2); }
+.band .wall { position: absolute; inset: 0; z-index: 0; min-height: 0; border-radius: 0; flex: none; perspective: 1600px; }
+.band .wall__tilt { width: max(1700px, 150vw); transform: translate(-50%, -50%) rotateX(34deg) rotateZ(-16deg); animation: none; }
+.band .wall__run img { box-shadow: 0 0 0 1px rgba(14, 24, 48, .08); }
+
+/* ── The pitch and four real numbers ── */
+.nums__in { display: grid; gap: clamp(40px, 6vw, 88px); }
+.nums__say { display: grid; gap: 22px; justify-items: start; max-width: 64ch; }
+.nums__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; }
+.nums__grid > div { display: grid; gap: 12px; align-content: start; padding-top: 20px; border-top: 1px solid var(--fg); }
+.nums__grid dt { font-size: clamp(2.8rem, 6.2vw, 5.8rem); font-weight: 720; font-stretch: 84%; letter-spacing: -0.05em; line-height: .9; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nums__grid dt small { font-size: .3em; font-weight: 600; letter-spacing: 0; }
+.nums__grid dd { max-width: 22ch; line-height: 1.35; color: var(--fg-2); }
+.nums__grid dd a { color: inherit; }
+.nums__press { font-size: .94rem; color: var(--fg-3); }
+.nums__press a { font-weight: 650; color: var(--fg); }
+@media (min-width: 900px) { .nums__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ── Selected work: four large pictures ── */
+.picks__grid { display: grid; gap: clamp(32px, 5vw, 72px) clamp(20px, 3vw, 48px); }
+.wpick { display: grid; gap: 16px; align-content: start; text-decoration: none; }
+.wpick__img { display: block; overflow: hidden; aspect-ratio: 1440 / 940; border-radius: 18px; background: var(--paper-2); }
+.wpick__img img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.4s var(--ease); }
+.wpick:hover .wpick__img img { transform: scale(1.04); }
+.wpick__row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 14px; }
+.wpick__n { font-size: .82rem; font-weight: 600; color: var(--fg-3); }
+.wpick__t { display: grid; gap: 3px; }
+.wpick__t b { font-size: clamp(1.3rem, 2.2vw, 1.9rem); font-weight: 720; letter-spacing: -0.03em; line-height: 1.05; }
+.wpick__t span { font-size: .95rem; color: var(--fg-2); }
+.wpick__go { font-size: .95rem; font-weight: 650; white-space: nowrap; padding-bottom: 2px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.wpick:hover .wpick__go { color: var(--sun-ink); }
+.picks__all { display: flex; justify-content: center; margin-top: clamp(40px, 6vw, 88px); }
+@media (min-width: 900px) { .picks__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .wpick:nth-child(even) { margin-top: clamp(40px, 9vw, 140px); } }
+@media (max-width: 599px) { .wpick__go { display: none; } .wpick__row { grid-template-columns: auto minmax(0, 1fr); } }
+
+/* ── Reviews: the score, then what they wrote, as plain lines ── */
+.rv2__in { display: grid; gap: clamp(32px, 6vw, 96px); }
+.rv2__score { display: grid; gap: 22px; justify-items: start; align-content: start; }
+.rv2__num { display: flex; align-items: center; gap: 18px; }
+.rv2__num b { font-size: clamp(4.4rem, 9vw, 8rem); font-weight: 720; font-stretch: 84%; letter-spacing: -0.05em; line-height: .85; }
+.rv2__num > span { display: grid; gap: 4px; font-weight: 600; color: var(--fg-2); }
+.rv2__num .stars { font-size: 1.3rem; }
+.rv2__list li { display: grid; gap: 14px; padding: clamp(22px, 3vw, 36px) 0; border-top: 1px solid var(--line); }
+.rv2__list li:last-child { border-bottom: 1px solid var(--line); }
+.rv2__list blockquote { font-size: clamp(1.3rem, 2.3vw, 2rem); font-weight: 620; letter-spacing: -0.026em; line-height: 1.18; }
+.rv2__list p { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .95rem; }
+.rv2__list p span { color: var(--fg-2); }
+@media (min-width: 900px) { .rv2__in { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; } .rv2__score { position: sticky; top: calc(var(--header-h) + 40px); } }
+
+/* ── The four commitments: a plain list (the orange sheet and its stamp are gone) ── */
+.vow__head { gap: 18px; }
+.vow__list li { grid-template-columns: 3.2em minmax(0, 1fr); gap: 8px 0; border-top: 1px solid var(--line); }
+.vow__list li:last-child { border-bottom: 1px solid var(--line); }
+.vow__n { grid-row: auto; min-width: 0; padding-top: .55em; font-size: .84rem; font-weight: 600; font-stretch: 100%; line-height: 1; color: var(--sun-ink); }
+.vow__list p { grid-column: 2; }
+
+@media (max-width: 759px) {
+  .hero2 { padding-top: calc(var(--header-h) + 16px); padding-bottom: 28px; }
+  .hero2__top { padding-bottom: 12px; font-size: .84rem; }
+  .hero2 .hero2__title { margin-top: 18px; font-size: min(13.4vw, 8.2svh); text-wrap: wrap; }
+  .hero2__row { margin-top: 18px; gap: 16px; }
+  .hero2__row .ctas .btn { flex: 1 1 0; min-height: 56px; padding: 0 .5em; font-size: 1rem; }
+  .hero2__row .ctas .btn i { display: none; }
+  .hero2__row .ctas { flex-wrap: nowrap; width: 100%; }
+  .band__frame { height: 62vw; clip-path: inset(0 var(--gutter) round 20px); }
+  .band .wall__tilt { width: 1100px; }
+}
