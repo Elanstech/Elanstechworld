@@ -11,7 +11,7 @@ import { shotImg, hasShot } from '../media.mjs';
 // Google Business Profile changes. Each excerpt is a short piece of a real client review (kept under 15 words).
 const GOOGLE = {
   rating: '5.0',
-  count: 6,
+  count: 11,   // read on the Google listing Dec 19 2026
   url: 'https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus',
   quotes: [
     ['…he helped transform our entire online presence.', "Laura's Beauty Touch", 'Day spa, Rego Park'],
@@ -132,7 +132,7 @@ export function landing(l) {
       <p class="lp-kicker">${esc(l.kicker || 'Your one-stop shop · Rego Park, Queens')}</p>
       <h1 class="lp-hero__title">${esc(l.h1)}</h1>
       <p class="lp-hero__lede">${esc(l.lede)}</p>
-      <p class="lp-rating"><a href="#reviews"><span class="lp-stars" aria-hidden="true">★★★★★</span> ${GOOGLE.rating} on Google · ${GOOGLE.count} client reviews</a></p>
+      <p class="lp-rating"><a href="#reviews"><span class="lp-stars" aria-hidden="true">★★★★★</span> ${GOOGLE.rating} on Google · ${GOOGLE.count} reviews</a></p>
       ${pressStrip('press--lp')}
       <div class="lp-proof">
         <ul class="lp-proof__strip" aria-label="Websites we built for local businesses">
