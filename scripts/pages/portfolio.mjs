@@ -1,6 +1,6 @@
-import { SITE, DATA, esc, page, breadcrumbSchema, businessId } from '../layout.mjs';
+import { SITE, DATA, esc, page, words, pageHero, breadcrumbSchema, businessId } from '../layout.mjs';
 import { shotImg, host, hasShot, stage, device } from '../media.mjs';
-import { logoMarquee } from './home.mjs';
+import { logoMarquee, reviewsSection } from './home.mjs';
 
 const clip = (t, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n - 1)).replace(/[,.;:]$/, '') + '…');
 
@@ -17,28 +17,40 @@ const visitBtn = (p, cls = 'btn btn--line') => {
   return `<a class="${cls} is-ext" href="${esc(url)}" target="_blank" rel="noopener">${p.liveUrl ? `Visit ${esc(host(url))}` : 'Preview the site'}</a>`;
 };
 
+// The kind of business, for the filter on the Work page and for the industry pages.
+export const KINDS = [
+  ['medical', 'Medical & wellness', /iv therapy|medical spa|psycholog|therapy/i],
+  ['beauty', 'Salons & beauty', /salon|day spa|makeup|lash|medical spa/i],
+  ['professional', 'Professional services', /account|tax|coaching/i],
+  ['property', 'Real estate & property', /real estate|property|co-op/i],
+  ['store', 'Online stores', /e-commerce|store/i],
+];
+export const kindsOf = p => KINDS.filter(([, , re]) => re.test(p.type)).map(([k]) => k);
+
 export function portfolioIndex() {
   const { allProjects } = DATA;
-  const LEAD = 3;   // the first few get a full-width tile; the rest sit two to a row
   const withGbp = allProjects.filter(p => p.gbp && hasShot(p.slug, 'gbp'));
+  const used = KINDS.filter(([k]) => allProjects.some(p => kindsOf(p).includes(k)));
 
   const tile = (p, i) => {
-    const big = i < LEAD;
+    const big = i === 0;
     return `
-      <article class="wt${big ? ' wt--lead' : ''}" style="--tint:${p.tint || '#b48a5a'}" data-reveal>
-        <div class="wt__text">
-          <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
-          <p class="wt__meta">${esc(p.type)} · ${esc(p.location)}${p.isNew ? ' <span class="tag tag--new">New</span>' : ''}${p.status ? ` <span class="tag">${esc(p.status)}</span>` : ''}</p>
-          <h2><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h2>
-          ${big ? `<p class="wt__sum">${esc(p.summary)}</p>` : ''}
-          <div class="wt__ctas">
-            <a class="btn btn--ink btn--sm" href="/portfolio/${p.slug}/">Case study</a>
-            ${visitBtn(p, 'btn btn--line btn--sm')}
+      <article class="wt${big ? ' wt--lead' : ''}" data-kind="${kindsOf(p).join(' ')}" style="--tint:${p.tint || '#3d8bff'}">
+        <header class="wt__top">
+          <div>
+            <p class="wt__meta"><b>${String(i + 1).padStart(2, '0')}</b>${esc(p.type)} · ${esc(p.location)}${p.isNew ? ' <span class="tag tag--new">New</span>' : ''}${p.status ? ` <span class="tag">${esc(p.status)}</span>` : ''}</p>
+            <h2 class="${big ? 'h-xl' : 'h-l'}"><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h2>
+            ${big ? `<p class="wt__sum">${esc(p.summary)}</p>` : ''}
           </div>
-        </div>
-        <a class="wt__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true">
+          <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
+        </header>
+        <a class="wt__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true" data-cursor="View">
         ${stage(p, { lazy: i > 0, trio: big, scale: big ? 'min(1180px, 92vw)' : '(min-width: 900px) min(600px, 46vw), 92vw' })}
         </a>
+        <footer class="wt__foot">
+          <a class="link-arrow" href="/portfolio/${p.slug}/">Case study</a>
+          ${visitBtn(p, 'link-arrow')}
+        </footer>
       </article>`;
   };
 
@@ -58,38 +70,38 @@ export function portfolioIndex() {
   ];
 
   const body = `
-<section class="page-hero wp-hero">
-  <div class="wrap">
-    <h1 class="page-hero__title" data-reveal="chars">Work</h1>
-    <p class="page-hero__lede">Brands we built end to end for practices, firms and buildings across New York — logos, websites, Google profiles and more. Open a case study for the full story, or go straight to the live site.</p>
-    <nav class="jump" aria-label="On this page">
-      <a href="#websites">Websites <span>${allProjects.length}</span></a>
-      ${withGbp.length ? `<a href="#google">Google profiles <span>${withGbp.length}</span></a>` : ''}
-      <a href="#logos">Logos <span>${allProjects.length}</span></a>
-    </nav>
-  </div>
-</section>
+${pageHero({
+    kicker: `${allProjects.length} New York businesses · logos, websites, Google profiles`,
+    title: 'Work',
+    lede: 'Brands we built end to end for practices, firms and buildings across New York — logos, websites, Google profiles and more. Open a case study for the full story, or go straight to the live site.',
+    extra: `<div class="filter" data-filter role="group" aria-label="Filter by kind of business">
+      <button type="button" data-k="all" aria-pressed="true">All <span>${allProjects.length}</span></button>
+      ${used.map(([k, label]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(label)} <span>${allProjects.filter(p => kindsOf(p).includes(k)).length}</span></button>`).join('\n      ')}
+    </div>`,
+  })}
 
-<section class="wp" id="websites" aria-label="Websites">
+<section class="wp sec sec--sheet t-night2" id="websites" aria-label="Websites">
   <div class="wrap wp__grid">${allProjects.map(tile).join('')}
   </div>
 </section>
 
-${withGbp.length ? `<section class="gp" id="google" aria-labelledby="gp-title">
+${withGbp.length ? `<section class="gp sec sec--sheet" id="google" aria-labelledby="gp-title">
   <div class="wrap">
-    <div class="split-head">
-      <h2 id="gp-title" data-reveal="lines">Found on Google</h2>
-      <p>A website is half of it. We also set up and look after the Google Business Profile — photos, hours, posts and reviews — so the business shows up on Maps when someone nearby is searching.</p>
+    <div class="head head--split">
+      <p class="kicker">Google Business Profiles</p>
+      <h2 class="h-xl" id="gp-title" data-rv="words">${words('Found on Google')}</h2>
+      <p class="lede">A website is half of it. We also set up and look after the Google Business Profile — photos, hours, posts and reviews — so the business shows up on Maps when someone nearby is searching.</p>
     </div>
   </div>
-  <div class="gp__rail" id="gpRail" data-rail role="region" aria-label="Google Business Profiles — scroll sideways" tabindex="0">
-    ${withGbp.map(p => `<figure class="gp__item">
+  <div class="gp__rail" id="gpRail" data-rail data-cursor="Drag" role="region" aria-label="Google Business Profiles — scroll sideways" tabindex="0">
+    ${withGbp.map(p => `<figure class="gp__item" data-rail-item>
       <a href="/portfolio/${p.slug}/" aria-label="${esc(p.name)} case study">${device('iphone', shotImg(p, 'gbp', { sizes: '260px', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '280px' })}</a>
       <figcaption>${esc(p.name)}<span>${esc(p.location)}</span></figcaption>
     </figure>`).join('\n    ')}
   </div>
-  <div class="wrap wk__ctrl" data-rail-ctrl="gpRail">
-    <p class="gp__note">Captured from Google Maps, December 2026.</p>
+  <div class="wrap reel__ctrl" data-rail-ctrl="gpRail">
+    <span class="reel__bar" aria-hidden="true"><i></i></span>
+    <p class="fine">Captured from Google Maps, December 2026.</p>
     <div class="paddles">
       <button class="paddle" type="button" data-dir="-1" aria-label="Previous profile" disabled></button>
       <button class="paddle" type="button" data-dir="1" aria-label="Next profile"></button>
@@ -97,7 +109,9 @@ ${withGbp.length ? `<section class="gp" id="google" aria-labelledby="gp-title">
   </div>
 </section>` : ''}
 
-${logoMarquee(allProjects, { sectionId: 'logos' })}`;
+${logoMarquee(allProjects, { sectionId: 'logos' })}
+
+${reviewsSection()}`;
 
   return page({
     meta: {
@@ -121,7 +135,7 @@ export function caseStudy(p) {
   const phones = (p.mobile || []).filter(m => hasShot(p.slug, m));
   const duoShots = phones.length && hasShot(p.slug, 'duo');   // new captures: show them on the iPhone Duo
   const gbp = p.gbp && hasShot(p.slug, 'gbp');
-  const heroCtas = [visitBtn(p, 'btn btn--sun'), p.liveUrl ? '' : `<span class="tag">${esc(p.status || 'Launching soon')}</span>`].filter(Boolean).join('\n        ');
+  const heroCtas = [visitBtn(p, 'btn btn--sun btn--lg'), `<a class="btn btn--line btn--lg" href="/contact/">Start a project like this</a>`, p.liveUrl ? '' : `<span class="tag">${esc(p.status || 'Launching soon')}</span>`].filter(Boolean).join('\n        ');
 
   const schema = [
     {
@@ -148,20 +162,20 @@ export function caseStudy(p) {
   ];
 
   const body = `
-<article class="cs" style="--c1:${p.palette[0].hex};--c2:${p.palette[1].hex};--c3:${(p.palette[2] || p.palette[1]).hex}">
-  <header class="cs-hero">
-    <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/portfolio/">Work</a><span aria-hidden="true">/</span><span aria-current="page">${esc(p.name)}</span></nav>
-      <h1 class="cs-hero__title" data-reveal="chars">${esc(p.name)}</h1>
-      <p class="cs-hero__lede">${esc(p.summary)}</p>
-      <dl class="facts">
+<article class="cs" style="--c1:${p.palette[0].hex};--c2:${p.palette[1].hex};--c3:${(p.palette[2] || p.palette[1]).hex};--tint:${p.tint || p.palette[1].hex}">
+  ${pageHero({
+    cls: 'cs-hero',
+    size: 'h-mega',
+    crumbs: [['/portfolio/', 'Work'], [null, p.name]],
+    title: p.name,
+    lede: esc(p.summary),
+    extra: `<dl class="facts">
         ${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('\n        ')}
       </dl>
-      ${heroCtas ? `<div class="cs-hero__ctas">${heroCtas}</div>` : ''}
-    </div>
-  </header>
+      <div class="ctas">${heroCtas}</div>`,
+  })}
 
-  <section class="cs-stage" aria-label="Home page" style="--tint:${p.tint || '#b48a5a'}">
+  <section class="cs-stage" aria-label="Home page">
     <div class="wrap">
       <div class="cs-stage__in">
         ${stage(p, { lazy: false, scale: 'min(1240px, 92vw)' })}
@@ -169,76 +183,80 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  <section class="cs-story">
+  <section class="sec sec--sheet t-paper cs-story">
     <div class="wrap cs-story__in">
       <div>
-        <h2>The brief</h2>
-        <p class="cs-story__brief">${esc(p.brief)}</p>
+        <p class="kicker">The brief</p>
+        <h2 class="sr-only">The brief</h2>
+        <p class="cs-story__brief" data-rv="light">${esc(p.brief)}</p>
       </div>
       <div>
-        <h2>What we built</h2>
-        <ul class="ticks">${p.built.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+        <h2 class="h-m">What we built</h2>
+        <ol class="ticks" data-rv="stagger">${p.built.map(b => `<li>${esc(b)}</li>`).join('')}</ol>
       </div>
     </div>
   </section>
 
-  ${gallery.length ? `<section class="cs-gallery" aria-label="Screens">
+  ${gallery.length ? `<section class="sec sec--sheet cs-gallery" aria-label="Screens">
     <div class="wrap">
-      <h2 class="sr-only">Screens</h2>
+      <div class="head"><p class="kicker">Inside the site</p><h2 class="h-xl" data-rv="words">${words('Page by page')}</h2></div>
       <div class="shots">
         ${gallery.map((s, k) => `<figure class="shot${k === 0 || k === 3 ? ' shot--wide' : ''}">
-          <div class="device">${shotImg(p, s.file, { sizes: k === 0 || k === 3 ? '(min-width: 1320px) 1240px, 94vw' : '(min-width: 900px) 46vw, 94vw', alt: `${p.name} — ${s.caption}` })}</div>
-          <figcaption>${esc(s.caption)}</figcaption>
+          <div class="device" data-rv="clip">${shotImg(p, s.file, { sizes: k === 0 || k === 3 ? '(min-width: 1320px) 1240px, 94vw' : '(min-width: 900px) 46vw, 94vw', alt: `${p.name} — ${s.caption}` })}</div>
+          <figcaption><b>${String(k + 1).padStart(2, '0')}</b>${esc(s.caption)}</figcaption>
         </figure>`).join('\n        ')}
       </div>
     </div>
   </section>` : ''}
 
-  ${phones.length ? `<section class="cs-phones" aria-label="On phones">
+  ${phones.length ? `<section class="sec sec--sheet t-night2 cs-phones" aria-label="On phones">
     <div class="wrap cs-phones__in">
       <div class="cs-phones__text">
-        <h2 data-reveal="lines">Built for the phone first</h2>
-        <p>Most visitors find ${esc(p.name)} on a phone. Every layout was designed and tested for small screens before desktop${duoShots ? ' — shown here on the iPhone Duo, folded and open' : ''}.</p>
+        <p class="kicker">Phones first</p>
+        <h2 class="h-xl" data-rv="words">${words('Built for the phone first')}</h2>
+        <p class="lede">Most visitors find ${esc(p.name)} on a phone. Every layout was designed and tested for small screens before desktop${duoShots ? ' — shown here on the iPhone Duo, folded and open' : ''}.</p>
       </div>
       ${duoShots ? `<div class="cs-phones__row cs-phones__row--duo">
-        ${device('duo', shotImg(p, phones[0], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw' })}
-        ${device('duoOpen', shotImg(p, 'duo', { sizes: '(min-width: 900px) 300px, 42vw', alt: `${p.name} on the iPhone Duo, unfolded` }), { sizes: '(min-width: 900px) 320px, 44vw' })}
-        ${phones[1] ? device('duo', shotImg(p, phones[1], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw', cls: 'dev--third' }) : ''}
+        <span data-parallax="34">${device('duo', shotImg(p, phones[0], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw' })}</span>
+        <span data-parallax="-20">${device('duoOpen', shotImg(p, 'duo', { sizes: '(min-width: 900px) 300px, 42vw', alt: `${p.name} on the iPhone Duo, unfolded` }), { sizes: '(min-width: 900px) 320px, 44vw' })}</span>
+        ${phones[1] ? `<span data-parallax="46" class="cs-phones__third">${device('duo', shotImg(p, phones[1], { sizes: '(min-width: 900px) 200px, 30vw', alt: `${p.name} on the iPhone Duo cover screen` }), { sizes: '(min-width: 900px) 220px, 32vw' })}</span>` : ''}
       </div>` : `<div class="cs-phones__row">
         ${phones.map(m => `<div class="phone">${shotImg(p, m, { sizes: '(min-width: 900px) 280px, 44vw', alt: `${p.name} on a phone` })}</div>`).join('\n        ')}
       </div>`}
     </div>
   </section>` : ''}
 
-  ${gbp ? `<section class="cs-gbp" aria-labelledby="gbp-title">
+  ${gbp ? `<section class="sec sec--sheet t-paper cs-gbp" aria-labelledby="gbp-title">
     <div class="wrap cs-gbp__in">
-      <div class="cs-gbp__phone">${device('iphone', shotImg(p, 'gbp', { sizes: '(min-width: 900px) 300px, 60vw', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '(min-width: 900px) 320px, 64vw' })}</div>
+      <div class="cs-gbp__phone" data-parallax="30">${device('iphone', shotImg(p, 'gbp', { sizes: '(min-width: 900px) 300px, 60vw', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '(min-width: 900px) 320px, 64vw' })}</div>
       <div class="cs-gbp__text">
-        <h2 id="gbp-title" data-reveal="lines">Found on Google</h2>
-        <p>The website is where people land. The Google Business Profile is how they find it — on Maps, on a phone, a few blocks away. We set up and look after ${esc(p.name)}'s profile: photos, hours, services and reviews.</p>
+        <p class="kicker">Google Business Profile</p>
+        <h2 class="h-xl" id="gbp-title" data-rv="words">${words('Found on Google')}</h2>
+        <p class="lede">The website is where people land. The Google Business Profile is how they find it — on Maps, on a phone, a few blocks away. We set up and look after ${esc(p.name)}'s profile: photos, hours, services and reviews.</p>
         <a class="link-arrow" href="/services/google-business-profile/">Google Business Profile management</a>
       </div>
     </div>
   </section>` : ''}
 
-  ${p.logo ? `<section class="cs-logo" aria-labelledby="logo-title">
+  ${p.logo ? `<section class="sec sec--sheet cs-logo" aria-labelledby="logo-title">
     <div class="wrap cs-logo__in">
       <div class="cs-logo__text">
-        <h2 id="logo-title" data-reveal="lines">${p.photos && p.photos.some(ph => ph.file.startsWith('social-')) ? 'The logo &amp; online presence' : 'The logo'}</h2>
-        <p>${p.services.includes('Logo design') ? "Designed by Elan's Tech World, then carried through the website, social media, print and signs." : 'The brand, carried through every page of the website we built.'}</p>
+        <p class="kicker">Identity</p>
+        <h2 class="h-xl" id="logo-title" data-rv="words">${words(p.photos && p.photos.some(ph => ph.file.startsWith('social-')) ? 'The logo & online presence' : 'The logo')}</h2>
+        <p class="lede">${p.services.includes('Logo design') ? "Designed by Elan's Tech World, then carried through the website, social media, print and signs." : 'The brand, carried through every page of the website we built.'}</p>
       </div>
-      <div class="cs-logo__plate${p.logoDark ? ' is-dark' : ''}" data-reveal><img src="/assets/work/${p.slug}/${p.logo}" alt="${esc(p.name)} logo" loading="lazy"></div>
+      <div class="cs-logo__plate${p.logoDark ? ' is-dark' : ''}" data-rv="clip"><img src="/assets/work/${p.slug}/${p.logo}" alt="${esc(p.name)} logo" loading="lazy"></div>
     </div>
-    ${(p.photos || []).length ? `<div class="wrap cs-photos" data-reveal="stagger">
-      ${p.photos.map(ph => `<figure class="${[ph.wide ? 'is-wide' : '', ph.contain ? 'is-shot' : ''].join(' ').trim()}"><img src="/assets/work/${p.slug}/${ph.file}.webp" alt="${esc(p.name)} — ${esc(ph.caption)}" loading="lazy" width="${ph.w || 1600}" height="${ph.h || 1067}"><figcaption>${esc(ph.caption)}</figcaption></figure>`).join('\n      ')}
+    ${(p.photos || []).length ? `<div class="wrap cs-photos">
+      ${p.photos.map(ph => `<figure class="${[ph.wide ? 'is-wide' : '', ph.contain ? 'is-shot' : ''].join(' ').trim()}" data-rv="clip"><img src="/assets/work/${p.slug}/${ph.file}.webp" alt="${esc(p.name)} — ${esc(ph.caption)}" loading="lazy" width="${ph.w || 1600}" height="${ph.h || 1067}"><figcaption>${esc(ph.caption)}</figcaption></figure>`).join('\n      ')}
     </div>` : ''}
   </section>` : ''}
 
-  <section class="cs-brand" aria-labelledby="brand-title">
+  <section class="sec sec--sheet t-paper cs-brand" aria-labelledby="brand-title">
     <div class="wrap">
-      <h2 id="brand-title" data-reveal="lines">The brand system</h2>
+      <div class="head"><p class="kicker">Colour, type, build</p><h2 class="h-xl" id="brand-title" data-rv="words">${words('The brand system')}</h2></div>
       <div class="cs-brand__grid">
-        <ul class="swatches">
+        <ul class="swatches" data-rv="stagger">
           ${p.palette.map(c => `<li style="--sw:${c.hex}"><span class="swatches__chip"></span><span class="swatches__name">${esc(c.name)}</span><code>${c.hex}</code></li>`).join('\n          ')}
         </ul>
         <ul class="specimens">
@@ -252,11 +270,12 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  <nav class="cs-next" aria-label="Next project">
-    <a class="wrap cs-next__in" href="/portfolio/${next.slug}/">
-      <span class="cs-next__label">Next project</span>
-      <span class="cs-next__name">${esc(next.name)}</span>
+  <nav class="cs-next sec sec--sheet" aria-label="Next project" style="--tint:${next.tint || '#3d8bff'}">
+    <a class="wrap cs-next__in" href="/portfolio/${next.slug}/" data-cursor="Next">
+      <span class="kicker">Next project</span>
+      <span class="h-mega cs-next__name">${esc(next.name)}</span>
       <span class="cs-next__meta">${esc(next.type)}, ${esc(next.location)}</span>
+      <span class="cs-next__shot" aria-hidden="true"><img src="/assets/work/${next.slug}/wall.webp" alt="" width="560" height="366" loading="lazy"></span>
     </a>
   </nav>
 </article>`;

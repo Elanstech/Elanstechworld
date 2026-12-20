@@ -8,9 +8,9 @@ import { SITE, DATA } from './layout.mjs';
 import { ROOT } from './media.mjs';
 import { homePage } from './pages/home.mjs';
 import { portfolioIndex, caseStudy } from './pages/portfolio.mjs';
-import { whyUsPage, contactPage, notFoundPage, privacyPage } from './pages/static.mjs';
+import { whyUsPage, contactPage, notFoundPage, privacyPage, pricingPage } from './pages/static.mjs';
 import { servicesIndex, servicePage } from './pages/services.mjs';
-import { LANDINGS, landing } from './pages/landing.mjs';
+import { LANDINGS, landing, GOOGLE } from './pages/landing.mjs';
 import { HOME_FAQS } from './pages/home.mjs';
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/portfolio.json'), 'utf8'));
@@ -18,7 +18,7 @@ const allProjects = data.projects.filter(p => !p.hidden);
 const projects = allProjects.filter(p => p.featured);
 const svc = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/services.json'), 'utf8'));
 const services = svc.services.filter(s => !s.hidden);
-Object.assign(DATA, { projects, allProjects, services, groups: svc.groups });
+Object.assign(DATA, { projects, allProjects, services, groups: svc.groups, google: GOOGLE });
 for (const s of services) {
   for (const k of ['slug', 'group', 'menu', 'name', 'blurb', 'title', 'description', 'h1', 'lede', 'body', 'includes', 'faqs']) if (s[k] == null) throw new Error(`services.json: "${s.slug}" is missing "${k}"`);
   if (!svc.groups.includes(s.group)) throw new Error(`services.json: "${s.slug}" has unknown group "${s.group}"`);
@@ -44,6 +44,7 @@ write('index.html', homePage());
 write('services/index.html', servicesIndex());
 services.forEach(s => write(`services/${s.slug}/index.html`, servicePage(s)));
 write('whyus/index.html', whyUsPage());
+write('pricing/index.html', pricingPage());
 write('contact/index.html', contactPage());
 write('privacy/index.html', privacyPage());
 write('portfolio/index.html', portfolioIndex());
@@ -73,7 +74,7 @@ const lastmod = u => {
   return mods[u].date;
 };
 const urls = [
-  ['/', '1.0'], ['/services/', '0.9'], ...services.map(x => [`/services/${x.slug}/`, '0.9']), ['/portfolio/', '0.9'], ['/whyus/', '0.7'], ['/contact/', '0.8'],
+  ['/', '1.0'], ['/services/', '0.9'], ...services.map(x => [`/services/${x.slug}/`, '0.9']), ['/portfolio/', '0.9'], ['/pricing/', '0.9'], ['/whyus/', '0.7'], ['/contact/', '0.8'],
   ...allProjects.map(p => [`/portfolio/${p.slug}/`, p.featured ? '0.8' : '0.7']),
   ['/events/', '0.5'],   // hand-made page (not generated here)
   ['/privacy/', '0.3'],

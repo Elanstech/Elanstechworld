@@ -1,118 +1,122 @@
 {
  "/": {
-  "hash": "9e4da542e2b5",
-  "date": "2026-12-09"
+  "hash": "34f80f723ba4",
+  "date": "2026-12-20"
  },
  "/services/": {
-  "hash": "9e6572a9f3db",
-  "date": "2026-12-09"
+  "hash": "8acd003efcd8",
+  "date": "2026-12-20"
  },
  "/services/web-design/": {
-  "hash": "92e6d4edf764",
-  "date": "2026-12-04"
+  "hash": "144b595f492b",
+  "date": "2026-12-20"
  },
  "/services/seo/": {
-  "hash": "f16ba45e11aa",
-  "date": "2026-12-04"
+  "hash": "e75b60558e90",
+  "date": "2026-12-20"
  },
  "/services/google-business-profile/": {
-  "hash": "205e07d0137b",
-  "date": "2026-12-04"
+  "hash": "b7480aef83f7",
+  "date": "2026-12-20"
  },
  "/services/social-media/": {
-  "hash": "4375e28c01ad",
-  "date": "2026-12-04"
+  "hash": "b01ff9e08673",
+  "date": "2026-12-20"
  },
  "/services/video-production/": {
-  "hash": "3ad09dc1db32",
-  "date": "2026-12-04"
+  "hash": "9e5821a5e3f2",
+  "date": "2026-12-20"
  },
  "/services/branding/": {
-  "hash": "2fa0bd2a65cf",
-  "date": "2026-12-04"
+  "hash": "ae02fc23ec00",
+  "date": "2026-12-20"
  },
  "/services/print/": {
-  "hash": "d39b0d8ccdba",
-  "date": "2026-12-04"
+  "hash": "cdbf116ce978",
+  "date": "2026-12-20"
  },
  "/services/signage/": {
-  "hash": "0ac4b271fe55",
-  "date": "2026-12-04"
+  "hash": "7e9df557f946",
+  "date": "2026-12-20"
  },
  "/services/property-management-systems/": {
-  "hash": "ee51dd643d25",
-  "date": "2026-12-04"
+  "hash": "174e63629975",
+  "date": "2026-12-20"
  },
  "/portfolio/": {
-  "hash": "b6343ac3a6e9",
-  "date": "2026-12-04"
+  "hash": "3e39cf1a8c65",
+  "date": "2026-12-20"
+ },
+ "/pricing/": {
+  "hash": "95c3fdd01fda",
+  "date": "2026-12-20"
  },
  "/whyus/": {
-  "hash": "91088ad1e5bc",
-  "date": "2026-12-09"
+  "hash": "3cf32978e4aa",
+  "date": "2026-12-20"
  },
  "/contact/": {
-  "hash": "d3aa856708e0",
-  "date": "2026-12-09"
+  "hash": "24fc97a9fd37",
+  "date": "2026-12-20"
  },
  "/portfolio/alpha-vital-elite-iv/": {
-  "hash": "38b599dd16b9",
-  "date": "2026-12-04"
+  "hash": "7a9e427cfff4",
+  "date": "2026-12-20"
  },
  "/portfolio/cohen-associates/": {
-  "hash": "82b37f2523e3",
-  "date": "2026-12-04"
+  "hash": "94a93b24da0f",
+  "date": "2026-12-20"
  },
  "/portfolio/child-family-psychological-services/": {
-  "hash": "9547128816ad",
-  "date": "2026-12-04"
+  "hash": "a0e61c990854",
+  "date": "2026-12-20"
  },
  "/portfolio/holistic-mental-health-services/": {
-  "hash": "3716507ba9a3",
-  "date": "2026-12-04"
+  "hash": "657c6959cab9",
+  "date": "2026-12-20"
  },
  "/portfolio/evia-aesthetics/": {
-  "hash": "c0f90d5692c9",
-  "date": "2026-12-04"
+  "hash": "cd5beaf53c79",
+  "date": "2026-12-20"
  },
  "/portfolio/park-city-34/": {
-  "hash": "367fa2e2c201",
-  "date": "2026-12-04"
+  "hash": "e25b60ec24c6",
+  "date": "2026-12-20"
  },
  "/portfolio/lauras-beauty-touch/": {
-  "hash": "3739e6df00ce",
-  "date": "2026-12-04"
+  "hash": "67e45b8be030",
+  "date": "2026-12-20"
  },
  "/portfolio/nyc-panache-salon/": {
-  "hash": "776b55ef9f6f",
-  "date": "2026-12-04"
+  "hash": "492f2fb7d637",
+  "date": "2026-12-20"
  },
  "/portfolio/doug-uhlig-psychological/": {
-  "hash": "c48d7c04eaf0",
-  "date": "2026-12-04"
+  "hash": "460815d364d3",
+  "date": "2026-12-20"
  },
  "/portfolio/century-one-management/": {
-  "hash": "171fb0d57466",
-  "date": "2026-12-04"
+  "hash": "8f044fd369a9",
+  "date": "2026-12-20"
  },
  "/portfolio/east-coast-realty/": {
-  "hash": "7cd2c6cb86de",
-  "date": "2026-12-04"
+  "hash": "2f3c3f53275a",
+  "date": "2026-12-20"
  },
  "/portfolio/iconic-aesthetics/": {
-  "hash": "bad23bca670d",
-  "date": "2026-12-04"
+  "hash": "1d40ee206374",
+  "date": "2026-12-20"
  },
  "/portfolio/barber-world-nyc/": {
-  "hash": "e0d139b898a1",
-  "date": "2026-12-04"
+  "hash": "ffd07ddf42de",
+  "date": "2026-12-20"
  },
  "/events/": {
   "hash": "9e3551f82126",
   "date": "2026-12-04"
  },
  "/privacy/": {
-  "hash": "bbfdeb5684e8",
-  "date": "2026-12-04"
+  "hash": "15460c339376",
+  "date": "2026-12-20"
  }
 }

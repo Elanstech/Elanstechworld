@@ -9,7 +9,7 @@ import { shotImg, hasShot } from '../media.mjs';
 
 // Google reviews shown on the ad landing pages. The rating and the count are TYPED IN: update both when the
 // Google Business Profile changes. Each excerpt is a short piece of a real client review (kept under 15 words).
-const GOOGLE = {
+export const GOOGLE = {
   rating: '5.0',
   count: 11,   // read on the Google listing Dec 19 2026
   url: 'https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus',
