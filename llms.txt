@@ -42,6 +42,32 @@
 - [Iconic Aesthetics](https://www.elanstechworld.com/portfolio/iconic-aesthetics/): Permanent makeup & lash studio, Rego Park, Queens. A Rego Park studio for permanent makeup, lashes, brows and facials, led by founder and lead aesthetician Ilanit Shalom.
 - [Barber World](https://www.elanstechworld.com/portfolio/barber-world-nyc/): E-commerce store, Ships from New York. An online store for professional barber clippers, trimmers and shavers from BaBylissPRO, StyleCraft, JRL and more.
 
+## Who we build for
+
+- [Medical practices & med spas](https://www.elanstechworld.com/industries/medical-practices/): A patient decides in the first screen whether a practice is real, who the doctor is and what a visit costs. We build that screen, then everything behind it.
+- [Therapists & psychology practices](https://www.elanstechworld.com/industries/therapists/): People looking for a therapist often arrive worried and unsure what kind of help they need. The site has to be calm, plain and quick to the right office.
+- [Salons, spas & beauty studios](https://www.elanstechworld.com/industries/salons-spas/): Your work is visual and your clients are on their phones. The site shows the real results, lists every price, and puts booking one tap away.
+- [Accountants & professional firms](https://www.elanstechworld.com/industries/professional-firms/): A prospective client wants three things: who you serve, what you handle, and how to start. The site answers all three and sends the inquiry straight to your team.
+- [Real estate & property management](https://www.elanstechworld.com/industries/real-estate-property-management/): Buildings, managers and brokers each need a different thing from a website: residents need forms, owners need trust, buyers need listings and numbers.
+
+## Where we work (one office, in Rego Park, Queens)
+
+- [Queens](https://www.elanstechworld.com/areas/queens/): Rego Park — Cohen & Associates, Park City 3 & 4, Laura's Beauty Touch, Century One Management, East Coast Realty by Zarina, Iconic Aesthetics; Forest Hills — NYC Panache Salon; Middle Village — Alpha Vital Elite IV
+- [Manhattan](https://www.elanstechworld.com/areas/manhattan/): Midtown — Eviaesthetics; Manhattan, Brooklyn and Queens offices — Doug Uhlig Psychological Services
+- [Long Island](https://www.elanstechworld.com/areas/long-island/): Long Island practices — Child & Family Psychological Services, Holistic Mental Health Services
+
+## Guides
+
+- [How much does a small business website cost in NYC?](https://www.elanstechworld.com/guides/website-cost-nyc/): In New York in 2026, a small business website typically costs a monthly fee forever on a DIY builder, $300–$1,500 from a marketplace freelancer, $15,000–$60,000 from a large agency, and from $2,000 one time at Elan's Tech World (online stores from $3,500).
+- [Wix or Squarespace vs a custom website](https://www.elanstechworld.com/guides/wix-vs-custom-website/): A DIY builder is the right call when you need a simple site this week, will maintain it yourself and are fine with a template and a monthly fee. A custom site is the right call when the website is how customers find and choose you, and you want to own it.
+- [How to get more Google reviews, the honest way](https://www.elanstechworld.com/guides/get-more-google-reviews/): Ask every customer the same neutral way, at the moment they are happiest, with a direct link or a QR code that opens your Google review page. Reply to every review. Never pay for reviews, and never ask only the happy customers.
+- [Google Business Profile checklist](https://www.elanstechworld.com/guides/google-business-profile-checklist/): Google ranks local results on relevance, distance and prominence. You cannot change distance. You can make the profile accurate and complete: the real name, the most specific true category, correct hours, real services, real photos, and steady honest reviews.
+- [How AI assistants find and describe a local business](https://www.elanstechworld.com/guides/ai-search-for-local-business/): AI assistants describe a business from what they can read about it: your website, your Google profile and other listings. A business gets named correctly when its facts are written in plain text, answered in whole sentences, and identical everywhere they appear.
+
+## Reviews
+
+- Google rating: 5.0 out of 5 from 11 reviews (read on the Google listing, December 19 2026): https://www.google.com/maps/search/?api=1&query=Elan%27s+Tech+World&query_place_id=ChIJFZ9cIcEvRooRc6EqpmPDPus
+
 ## Press
 
 - [Elan's Tech World (ETW): A Marketing Agency in Queens Built Around One Team](https://nyreview.com/elans-tech-world-etw-a-marketing-agency-in-queens-built-around-one-team/) — NY Review, 2026-12-09
@@ -79,4 +105,9 @@ Yes. You receive the complete source code of your website, and every video, phot
 - [All services](https://www.elanstechworld.com/services/)
 - [Portfolio](https://www.elanstechworld.com/portfolio/)
 - [Why us](https://www.elanstechworld.com/whyus/)
+- [Pricing](https://www.elanstechworld.com/pricing/)
+- [Industries](https://www.elanstechworld.com/industries/)
+- [Areas](https://www.elanstechworld.com/areas/)
+- [Guides](https://www.elanstechworld.com/guides/)
 - [Contact — book a free call](https://www.elanstechworld.com/contact/)
+- [Full text of the guides and trade pages](https://www.elanstechworld.com/llms-full.txt)

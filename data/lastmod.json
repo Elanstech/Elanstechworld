@@ -1,114 +1,178 @@
 {
  "/": {
-  "hash": "34f80f723ba4",
+  "hash": "3df1804109c5",
   "date": "2026-12-20"
  },
  "/services/": {
-  "hash": "8acd003efcd8",
+  "hash": "2bbc694c3cb1",
   "date": "2026-12-20"
  },
  "/services/web-design/": {
-  "hash": "144b595f492b",
+  "hash": "e2eacde82e70",
   "date": "2026-12-20"
  },
  "/services/seo/": {
-  "hash": "e75b60558e90",
+  "hash": "4ccf282f1b0e",
   "date": "2026-12-20"
  },
  "/services/google-business-profile/": {
-  "hash": "b7480aef83f7",
+  "hash": "c08fd3f2982e",
   "date": "2026-12-20"
  },
  "/services/social-media/": {
-  "hash": "b01ff9e08673",
+  "hash": "d0d06b6d42cb",
   "date": "2026-12-20"
  },
  "/services/video-production/": {
-  "hash": "9e5821a5e3f2",
+  "hash": "70f6fd41ef9c",
   "date": "2026-12-20"
  },
  "/services/branding/": {
-  "hash": "ae02fc23ec00",
+  "hash": "004e0db49617",
   "date": "2026-12-20"
  },
  "/services/print/": {
-  "hash": "cdbf116ce978",
+  "hash": "99dd2e6ebfba",
   "date": "2026-12-20"
  },
  "/services/signage/": {
-  "hash": "7e9df557f946",
+  "hash": "a9554ac5ebbd",
   "date": "2026-12-20"
  },
  "/services/property-management-systems/": {
-  "hash": "174e63629975",
+  "hash": "c96ed2ea0602",
   "date": "2026-12-20"
  },
  "/portfolio/": {
-  "hash": "3e39cf1a8c65",
+  "hash": "77728b14aeb2",
   "date": "2026-12-20"
  },
  "/pricing/": {
-  "hash": "95c3fdd01fda",
+  "hash": "fe5c1fd2ee0b",
   "date": "2026-12-20"
  },
  "/whyus/": {
-  "hash": "3cf32978e4aa",
+  "hash": "b6c79dee2392",
   "date": "2026-12-20"
  },
  "/contact/": {
-  "hash": "24fc97a9fd37",
+  "hash": "b96ddcb5ba85",
   "date": "2026-12-20"
  },
  "/portfolio/alpha-vital-elite-iv/": {
-  "hash": "7a9e427cfff4",
+  "hash": "6f36a075f279",
   "date": "2026-12-20"
  },
  "/portfolio/cohen-associates/": {
-  "hash": "94a93b24da0f",
+  "hash": "049631b9b003",
   "date": "2026-12-20"
  },
  "/portfolio/child-family-psychological-services/": {
-  "hash": "a0e61c990854",
+  "hash": "3cca1444e6b1",
   "date": "2026-12-20"
  },
  "/portfolio/holistic-mental-health-services/": {
-  "hash": "657c6959cab9",
+  "hash": "3b47d3a8ff7c",
   "date": "2026-12-20"
  },
  "/portfolio/evia-aesthetics/": {
-  "hash": "cd5beaf53c79",
+  "hash": "50c51a04adda",
   "date": "2026-12-20"
  },
  "/portfolio/park-city-34/": {
-  "hash": "e25b60ec24c6",
+  "hash": "82e7622d28b7",
   "date": "2026-12-20"
  },
  "/portfolio/lauras-beauty-touch/": {
-  "hash": "67e45b8be030",
+  "hash": "571b8b4773bb",
   "date": "2026-12-20"
  },
  "/portfolio/nyc-panache-salon/": {
-  "hash": "492f2fb7d637",
+  "hash": "264ca12f19cf",
   "date": "2026-12-20"
  },
  "/portfolio/doug-uhlig-psychological/": {
-  "hash": "460815d364d3",
+  "hash": "9cb659418afa",
   "date": "2026-12-20"
  },
  "/portfolio/century-one-management/": {
-  "hash": "8f044fd369a9",
+  "hash": "6ea52a9be97b",
   "date": "2026-12-20"
  },
  "/portfolio/east-coast-realty/": {
-  "hash": "2f3c3f53275a",
+  "hash": "2de2db756c75",
   "date": "2026-12-20"
  },
  "/portfolio/iconic-aesthetics/": {
-  "hash": "1d40ee206374",
+  "hash": "a1fe8682dbb7",
   "date": "2026-12-20"
  },
  "/portfolio/barber-world-nyc/": {
-  "hash": "ffd07ddf42de",
+  "hash": "ed1a50dd1dda",
+  "date": "2026-12-20"
+ },
+ "/industries/": {
+  "hash": "e1014d8c833d",
+  "date": "2026-12-20"
+ },
+ "/industries/medical-practices/": {
+  "hash": "5f9254a9d77e",
+  "date": "2026-12-20"
+ },
+ "/industries/therapists/": {
+  "hash": "4e0281c8fbf9",
+  "date": "2026-12-20"
+ },
+ "/industries/salons-spas/": {
+  "hash": "49a301531e57",
+  "date": "2026-12-20"
+ },
+ "/industries/professional-firms/": {
+  "hash": "044b998d2530",
+  "date": "2026-12-20"
+ },
+ "/industries/real-estate-property-management/": {
+  "hash": "71818582f80c",
+  "date": "2026-12-20"
+ },
+ "/areas/": {
+  "hash": "554529304358",
+  "date": "2026-12-20"
+ },
+ "/areas/queens/": {
+  "hash": "14ecdb77a081",
+  "date": "2026-12-20"
+ },
+ "/areas/manhattan/": {
+  "hash": "2ab991e91025",
+  "date": "2026-12-20"
+ },
+ "/areas/long-island/": {
+  "hash": "7cd72cab6a2e",
+  "date": "2026-12-20"
+ },
+ "/guides/": {
+  "hash": "419090c93051",
+  "date": "2026-12-20"
+ },
+ "/guides/website-cost-nyc/": {
+  "hash": "9ffd5c5b1b03",
+  "date": "2026-12-20"
+ },
+ "/guides/wix-vs-custom-website/": {
+  "hash": "b32ca602c6bc",
+  "date": "2026-12-20"
+ },
+ "/guides/get-more-google-reviews/": {
+  "hash": "6fa9de2232fb",
+  "date": "2026-12-20"
+ },
+ "/guides/google-business-profile-checklist/": {
+  "hash": "8034ea81db5e",
+  "date": "2026-12-20"
+ },
+ "/guides/ai-search-for-local-business/": {
+  "hash": "2d5d25376162",
   "date": "2026-12-20"
  },
  "/events/": {
@@ -116,7 +180,7 @@
   "date": "2026-12-04"
  },
  "/privacy/": {
-  "hash": "15460c339376",
+  "hash": "67f573d0a572",
   "date": "2026-12-20"
  }
 }
