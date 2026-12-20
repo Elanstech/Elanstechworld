@@ -242,6 +242,33 @@
       });
     }
 
+    // One studio: the five vendors are struck out one by one, then the list gives way to "One studio."
+    const one = $('.one');
+    if (one) {
+      const lis = $$('.one__list li', one), list = $('.one__list', one), end = $('.one__end', one), big = $$('.one__big .w > span', one);
+      mm.add({ big: '(min-width: 1000px) and (min-height: 620px)', small: '(max-width: 999px), (max-height: 619px)' }, ctx => {
+        if (ctx.conditions.big) {
+          const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: one, start: 'top top', end: 'bottom bottom', scrub: .5 } });
+          lis.forEach((li, i) => {
+            tl.fromTo(li, { '--s': 0 }, { '--s': 1, duration: .09 }, .05 + i * .11)
+              .fromTo($('span', li), { opacity: 1 }, { opacity: .3, duration: .09 }, .07 + i * .11);
+          });
+          tl.to(list, { yPercent: -10, autoAlpha: 0, duration: .1 }, .64)
+            .fromTo(end, { autoAlpha: 0 }, { autoAlpha: 1, duration: .06 }, .7)
+            .fromTo(big, { y: 0, yPercent: 112 }, { y: 0, yPercent: 0, duration: .14, stagger: .04, ease: 'power3.out' }, .7)
+            .fromTo($('.one__row', one), { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: .1, ease: 'power2.out' }, .8)
+            .to({}, { duration: .1 });
+        } else {
+          lis.forEach(li => {
+            gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: li, start: 'top 78%', end: 'top 46%', scrub: .4 } })
+              .fromTo(li, { '--s': 0 }, { '--s': 1 }, 0)
+              .fromTo($('span', li), { opacity: 1 }, { opacity: .3 }, .2);
+          });
+          gsap.fromTo(big, { y: 0, yPercent: 112 }, { y: 0, yPercent: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: end, start: 'top 86%', once: true } });
+        }
+      });
+    }
+
     // Five vendors pull apart, collapse into one team, and the services fan out around it.
     const merge = $('.merge');
     if (merge) {
@@ -538,6 +565,48 @@
     }, { passive: true });
     sceneEl.addEventListener('click', () => { if (!swiped) location.href = cap.cas.href; swiped = false; });
     countdown(run);
+  }
+
+  /* ── It all works together: one client's path plays on the phone; tap a step to jump to it ── */
+  const pathEl = $('[data-path]');
+  if (pathEl) {
+    const steps = $$('.path__step', pathEl), scrs = $$('.path__scr', pathEl);
+    const HOLD = 4200;
+    let cur = 0, run = 0, seen = false, held = false, wasT = 0;
+    const show = i => {
+      if (i === cur) return;
+      clearTimeout(wasT);
+      scrs.forEach(x => x.classList.remove('was-on'));
+      const old = scrs[cur];
+      old.classList.remove('is-on'); old.classList.add('was-on');
+      steps[cur].classList.remove('is-on'); $('button', steps[cur]).setAttribute('aria-pressed', 'false');
+      cur = i;
+      scrs[i].classList.add('is-on');
+      steps[i].classList.add('is-on'); $('button', steps[i]).setAttribute('aria-pressed', 'true');
+      wasT = setTimeout(() => old.classList.remove('was-on'), 950);
+    };
+    const count = () => {
+      const my = ++run;
+      if (reduced) return;
+      let t = 0, last = performance.now();
+      const tick = now => {
+        if (my !== run) return;
+        if (seen && !held && !document.hidden) t += Math.min(100, now - last);
+        last = now;
+        const k = Math.min(1, t / HOLD);
+        steps[cur].style.setProperty('--p', k.toFixed(4));
+        if (k >= 1) { show((cur + 1) % steps.length); return count(); }
+        if (!seen) return setTimeout(() => requestAnimationFrame(x => { last = x; tick(x); }), 400);
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    steps.forEach((s, i) => $('button', s).addEventListener('click', () => { show(i); count(); }));
+    const side = $('.path__steps', pathEl);
+    side.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') held = true; });
+    side.addEventListener('pointerleave', () => { held = false; });
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; }, { threshold: .3 }).observe(pathEl);
+    count();
   }
 
   /* ── Sideways scenes: start loading their pictures a screen early, so nothing slides in blank ── */

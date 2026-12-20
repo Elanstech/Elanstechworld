@@ -199,25 +199,6 @@ export function homePage() {
     return `<div class="wall__col"><div class="wall__run">${cards}${cards}</div></div>`;
   };
 
-  // Recent work: each brand on a MacBook Pro and iPhone Duo; the page's own scroll moves the reel sideways on desktop.
-  const panels = projects.map((p, i) => `
-        <article class="reel__panel" data-rail-item style="--tint:${p.tint || '#b48a5a'}" aria-label="${esc(p.name)}">
-          <header class="reel__top">
-            <div>
-              <p class="reel__meta"><b>${String(i + 1).padStart(2, '0')}</b><span>/ ${String(projects.length).padStart(2, '0')}</span>${esc(p.type)} · ${esc(p.location)}</p>
-              <h3 class="h-l"><a href="/portfolio/${p.slug}/">${esc(p.name)}</a></h3>
-            </div>
-            <span class="reel__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
-          </header>
-          <a class="reel__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true" data-cursor="View">
-          ${stage(p, { scale: 'min(1000px, 84vw)' })}
-          </a>
-          <footer class="reel__foot">
-            <ul class="chips">${p.services.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-            <a class="link-arrow" href="/portfolio/${p.slug}/">See the case study</a>
-          </footer>
-        </article>`).join('');
-
   const body = `
 <section class="hero grain" aria-labelledby="hero-title">
   <div class="wall" aria-hidden="true">
@@ -254,23 +235,24 @@ export function homePage() {
   ${[0, 1].map(r => `<div class="ribbon__row${r ? ' ribbon__row--alt' : ''}"><div class="ribbon__track">${[0, 1].map(() => RIBBON.map(x => `<span>${x}</span><i></i>`).join('')).join('')}</div></div>`).join('\n  ')}
 </div>
 
-<section class="merge sec t-night2" id="pitch" aria-labelledby="merge-title">
-  <div class="merge__pin">
-    <div class="wrap merge__in">
-      <div class="merge__text">
-        <p class="kicker">Why one studio</p>
-        <h2 class="h-xl" id="merge-title" data-rv="words">${words('Why one studio beats five vendors')}</h2>
-        <ol class="merge__beats">
-          <li class="is-on"><p>Most local businesses end up with a web designer, an SEO company, a social media person, a printer and a sign shop.</p></li>
-          <li><p>Five vendors who never talk to each other. Five invoices. Nobody owns the result.</p></li>
-          <li><p><b>We replace all five.</b> One team, one brand, one number to call: <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p></li>
-        </ol>
+<section class="one t-blue" id="pitch" aria-labelledby="one-title">
+  <div class="one__pin">
+    <div class="wrap one__in">
+      <div class="one__top">
+        <h2 class="one__label" id="one-title">Why one studio beats five vendors</h2>
+        <p class="one__note">Most local businesses end up with five vendors who never talk to each other. Five invoices. Nobody owns the result.</p>
       </div>
-      <div class="merge__stage" aria-hidden="true">
-        <span class="merge__ring"></span><span class="merge__ring merge__ring--2"></span>
-        ${VENDORS.map((v, i) => `<span class="merge__v" style="--a:${-90 + i * 72}deg"><em>Vendor ${i + 1}</em>${v}</span>`).join('')}
-        ${ORBIT.map((c, i) => `<span class="merge__chip" style="--a:${-90 + i * 40}deg">${c}</span>`).join('')}
-        <span class="merge__one"><img src="/assets/images/etw-logo-lg.webp" alt="" width="720" height="676" loading="lazy"><b>One team.</b><span>${SITE.phone}</span></span>
+      <div class="one__stage">
+        <ol class="one__list" aria-label="The five vendors we replace">
+          ${VENDORS.map(v => `<li><span>${v}</span></li>`).join('')}
+        </ol>
+        <div class="one__end">
+          <p class="one__big">${words('One studio')}<span class="w"><span class="one__dot">.</span></span></p>
+          <div class="one__row">
+            <p class="lede"><b>We replace all five.</b> One team, one brand, one number to call.</p>
+            <div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/" data-magnet>Book a free call<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}" data-magnet>${SITE.phone}</a></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -286,7 +268,7 @@ export function homePage() {
       <h2 class="sr__title" id="sr-title">One brand. Every screen.</h2>
     </div>
     <div class="sr__stage">
-      <div class="sr__scene" id="srScene" data-cursor="Open">
+      <div class="sr__scene" id="srScene">
         <div class="sr__item sr__item--ipad" data-dev="ipad"><div class="sr__pose">${device('ipad', ipadScreen(layers(s0.ipad, { sizes: '(min-width: 1024px) 440px, 40vw' }), s0.host), { sizes: '(min-width: 1024px) 460px, 40vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
         <div class="sr__item sr__item--mac" data-dev="mac"><div class="sr__pose">${device('macbook', macScreen(layers(s0.mac, { sizes: '(min-width: 1024px) 640px, 76vw' }), s0.host), { sizes: '(min-width: 1024px) 760px, 90vw' })}<span class="sr__shadow" aria-hidden="true"></span></div></div>
         <div class="sr__item sr__item--phone" data-dev="phone" aria-hidden="true"><div class="sr__pose">${device('iphone', `${showroom.map(brandCard).join('')}<span class="sr__edge"></span>`, { sizes: '(min-width: 1024px) 140px, 18vw' })}<span class="sr__shadow"></span></div></div>
@@ -303,41 +285,13 @@ export function homePage() {
         <div class="sr__links">
           <a class="btn btn--sun" id="srCase" href="/portfolio/${s0.slug}/">See the case study</a>
           <a class="sr__visit" id="srVisit" href="${esc(s0.url)}" target="_blank" rel="noopener">Visit <span id="srDomain">${esc(s0.domain)}</span></a>
+          <a class="sr__more" href="/portfolio/">All ${allProjects.length} projects</a>
         </div>
       </div>
       <div class="sr__nav" aria-label="Choose a client">${srNav}</div>
     </div>
   </div>
   <script type="application/json" id="srData">${JSON.stringify(sr).replace(/</g, '\\u003c')}</script>
-</section>
-
-<section class="reel sec" aria-labelledby="work-title">
-  <div class="reel__pin">
-    <div class="wrap reel__head">
-      <div>
-        <p class="kicker">Recent work</p>
-        <h2 class="h-xl" id="work-title" data-rv="words">${words('Recent work')}</h2>
-      </div>
-      <p class="lede">Six brands we built end to end — logo, website and more — for medical practices, therapists, an accounting firm and a six-building co-op across Queens, Long Island and Manhattan.</p>
-    </div>
-    <div class="reel__rail" id="workRail" data-rail data-reel role="region" aria-label="Recent work — scroll sideways" tabindex="0">
-      <div class="reel__track">${panels}
-        <article class="reel__panel reel__panel--end" data-rail-item aria-label="Start a project">
-          <p class="h-xl">Yours could be <span class="sun">next.</span></p>
-          <p class="lede">Tell us what your business does and who you want to reach. We'll show you what we'd build — from the logo to the sign on the door.</p>
-          <div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/">Start a project<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="/portfolio/">See all ${allProjects.length} projects</a></div>
-        </article>
-      </div>
-    </div>
-    <div class="wrap reel__ctrl" data-rail-ctrl="workRail">
-      <span class="reel__bar" aria-hidden="true"><i></i></span>
-      <a class="link-arrow" href="/portfolio/">See all ${allProjects.length} projects</a>
-      <div class="paddles">
-        <button class="paddle" type="button" data-dir="-1" aria-label="Previous project" disabled></button>
-        <button class="paddle" type="button" data-dir="1" aria-label="Next project"></button>
-      </div>
-    </div>
-  </div>
 </section>
 
 <section class="sv sec sec--sheet t-paper" aria-labelledby="svc-title">
@@ -347,6 +301,16 @@ export function homePage() {
       <h2 class="h-xl" id="svc-title" data-rv="words">${words('Everything, under one roof')}</h2>
       <p class="lede">One studio for the website and everything that brings people to it — and through your door. Every picture here is real work for a real client.</p>
     </div>
+    <div class="sv__cards" id="svRail" data-rail role="region" aria-label="Services — swipe sideways" tabindex="0">
+      ${services.map((x, i) => `<a class="sv__card" data-rail-item href="/services/${x.slug}/">
+        <span class="vpane${DARK_VIS.has(x.slug) ? ' is-dark' : ''} sv__pane--${x.slug} is-on"><span class="bx__vis">${serviceVis(x.slug, showroom)}</span></span>
+        <span class="sv__card-n">${String(i + 1).padStart(2, '0')} / ${String(services.length).padStart(2, '0')}</span>
+        <span class="sv__card-t">${esc(x.menu)}</span>
+        <span class="sv__card-d">${esc(x.blurb)}</span>
+        <span class="sv__more">${esc(x.price[0][1])}<i aria-hidden="true"></i></span>
+      </a>`).join('\n      ')}
+    </div>
+    <div class="sv__ctrl reel__ctrl" data-rail-ctrl="svRail"><span class="reel__bar" aria-hidden="true"><i></i></span><span class="sv__hint">Swipe</span></div>
     <div class="sv__grid" data-sv>
       <div class="sv__view" aria-hidden="true">
         <div class="sv__screen">
@@ -366,24 +330,38 @@ export function homePage() {
   </div>
 </section>
 
-<section class="loop sec sec--sheet grain" aria-labelledby="loop-title">
+${(() => {
+    const av = allProjects.find(p => p.slug === 'alpha-vital-elite-iv');
+    if (!av) return '';
+    const STEPS4 = [
+      ['At the counter', 'A QR stand asks for the review', 'A customer scans it on the way out and lands on the Google review page. We designed and produced the stand.', `<img class="path__photo" src="/assets/work/${av.slug}/photo-qr-stand.webp" alt="QR review stand on the front desk at Alpha Vital Elite IV" width="1600" height="1066" loading="lazy" decoding="async"><i class="path__scan" aria-hidden="true"></i>`],
+      ['On Google Maps', 'Reviews keep the profile alive', 'Fresh reviews, photos, hours and posts on the Google Business Profile we look after.', shotImg(av, 'gbp', { sizes: '330px', alt: 'Alpha Vital Elite IV on Google Maps' })],
+      ['On the website', 'The same reviews, on the home page', 'The rating and what patients wrote sit on the site itself, one tap from Google.', shotImg(av, 'cover-2', { sizes: '330px', alt: 'Google reviews shown on the Alpha Vital Elite IV website' })],
+      ['One tap away', 'The website gets the call', 'Hand-coded, fast on every phone, with the phone number and the screening one tap away.', shotImg(av, 'cover', { sizes: '330px', alt: 'Alpha Vital Elite IV website on a phone' })],
+    ];
+    return `<section class="path sec sec--sheet t-paper" aria-labelledby="loop-title">
   <div class="wrap">
     <div class="head head--split">
       <p class="kicker">How the pieces connect</p>
       <h2 class="h-xl" id="loop-title" data-rv="words">${words('It all works together')}</h2>
       <p class="lede">QR stands bring in the reviews your Google profile needs. Reels point to the website. The website is hand-coded to rank. Every piece feeds the next.</p>
     </div>
-    <div class="loop__map" data-loop>
-      <div class="loop__orbit" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><circle cx="50" cy="50" r="49" pathLength="100"/></svg><span class="loop__comet"><i></i></span><p class="loop__core"><b>One brand</b>every step</p></div>
-      <ol class="loop__nodes">
-        <li class="loop__node"><span class="loop__pic"><img src="/assets/work/alpha-vital-elite-iv/photo-qr-stand.webp" alt="QR review stand on the front desk at Alpha Vital Elite IV" width="1600" height="1066" loading="lazy"></span><div><span class="loop__k">01 · At the counter</span><h3 class="h-s">A QR stand asks for the review</h3><p>A customer scans it on the way out and lands on your Google review page.</p></div></li>
-        <li class="loop__node"><span class="loop__pic"><img src="/assets/work/lauras-beauty-touch/gbp-408.webp" alt="Laura's Beauty Touch on Google Maps" width="408" height="886" loading="lazy"></span><div><span class="loop__k">02 · On Google Maps</span><h3 class="h-s">Reviews keep the profile alive</h3><p>Fresh reviews, photos, hours and posts on the Google Business Profile we look after.</p></div></li>
-        <li class="loop__node"><span class="loop__pic"><img src="/assets/work/evia-aesthetics/social-instagram.webp" alt="Eviaesthetics on Instagram" width="1600" height="1087" loading="lazy"></span><div><span class="loop__k">03 · On Instagram</span><h3 class="h-s">Reels point to the website</h3><p>Scripted, filmed on-site, edited and posted by the same team.</p></div></li>
-        <li class="loop__node"><span class="loop__pic"><img src="/assets/work/cohen-associates/sr-mac-1200.webp" alt="Cohen &amp; Associates website" width="1200" height="717" loading="lazy"></span><div><span class="loop__k">04 · On your site</span><h3 class="h-s">The website gets the call</h3><p>Hand-coded, fast on every phone, with the phone number and the form one tap away.</p></div></li>
-      </ol>
+    <div class="path__in" data-path>
+      <div class="path__stage">
+        <span class="path__halo" aria-hidden="true"></span>
+        <div class="path__phone" data-tilt>${device('iphone', STEPS4.map((x, i) => `<span class="path__scr${i === 0 ? ' is-on' : ''}">${x[3]}</span>`).join(''), { sizes: '(min-width: 900px) 340px, 60vw' })}</div>
+      </div>
+      <div class="path__side">
+        <p class="path__who"><span class="path__logo"><img src="/assets/work/${av.slug}/logo-320.webp" alt="" loading="lazy"></span><span>One client, start to finish<a href="/portfolio/${av.slug}/">${esc(av.name)} · ${esc(av.location)}</a></span></p>
+        <ol class="path__steps">
+          ${STEPS4.map(([k, t, d], i) => `<li class="path__step${i === 0 ? ' is-on' : ''}"><button type="button" aria-pressed="${i === 0}"><span class="path__n">0${i + 1}</span><span class="path__txt"><span class="path__k">${esc(k)}</span><span class="path__t">${esc(t)}</span><span class="path__d"><span>${esc(d)}</span></span></span><span class="path__bar" aria-hidden="true"><i></i></span></button></li>`).join('\n          ')}
+        </ol>
+        <a class="link-arrow" href="/portfolio/${av.slug}/">See the whole ${esc(av.name)} project</a>
+      </div>
     </div>
   </div>
-</section>
+</section>`;
+  })()}
 
 ${reviewsSection()}
 
