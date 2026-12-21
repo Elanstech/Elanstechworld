@@ -90,7 +90,7 @@ const logoImg = p => {
 };
 
 // Logos on a slow horizontal scroll: it drifts by itself, and you can swipe or drag it.
-export const logoMarquee = (list, { id = 'logos-title', sectionId = '', theme = '' } = {}) => `<section class="lm sec sec--sheet ${theme}"${sectionId ? ` id="${sectionId}"` : ''} aria-labelledby="${id}">
+export const logoMarquee = (list, { id = 'logos-title', sectionId = '', theme = '' } = {}) => `<section class="lm sec ${theme}"${sectionId ? ` id="${sectionId}"` : ''} aria-labelledby="${id}">
   <div class="wrap">
     <div class="head head--split">
       <p class="kicker">Brand identity</p>
@@ -98,7 +98,7 @@ export const logoMarquee = (list, { id = 'logos-title', sectionId = '', theme = 
       <p class="lede">Every brand in our portfolio started here — then carried onto the website, Instagram, print and the front door.</p>
     </div>
   </div>
-  <div class="lm__rail" data-rail data-marquee data-cursor="Drag" role="region" aria-label="Logos we've designed — scroll sideways" tabindex="0">
+  <div class="lm__rail" data-rail data-marquee role="region" aria-label="Logos we've designed — scroll sideways" tabindex="0">
     <ul class="lm__track">
       ${list.map(p => `<li><a href="/portfolio/${p.slug}/"><span class="lm__plate${p.logoDark ? ' is-dark' : ''}">${logoImg(p)}</span><span class="lm__name">${esc(p.name)}</span></a></li>`).join('\n      ')}
     </ul>
@@ -107,8 +107,6 @@ export const logoMarquee = (list, { id = 'logos-title', sectionId = '', theme = 
 
 const ROTATE = ['websites', 'ads', 'reels', 'brands', 'logos', 'signs'];
 const VENDORS = ['Web designer', 'SEO company', 'Social media person', 'Printer', 'Sign shop'];
-const ORBIT = ['Websites', 'SEO', 'Google Ads', 'Maps profile', 'Instagram', 'Video', 'Logos', 'Print', 'Signs'];
-const RIBBON = ['Websites', 'SEO', 'Google Ads', 'Instagram', 'Video', 'Branding', 'Print', 'Signs'];
 
 // The four commitments (also on the Why us page).
 export const VOWS = [
@@ -202,7 +200,7 @@ export function showroomSection() {
   const layers = (d, { sizes } = {}) => `<img class="lay is-on" src="${d.src}"${d.srcset ? ` srcset="${d.srcset}" sizes="${sizes}"` : ''} alt="${esc(d.alt)}" loading="lazy" decoding="async"><img class="lay" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" decoding="async"><span class="sr__edge" aria-hidden="true"></span>`;
   const srNav = sr.map((s, i) => `<button class="sr__tab" type="button" data-i="${i}" aria-pressed="${i === 0}"><span class="sr__bar"><i></i></span><span class="sr__tab-t"><b>${String(i + 1).padStart(2, '0')}</b>${esc(s.name)}</span></button>`).join('');
 
-  return `<section class="sr sec--sheet" id="showroom" aria-labelledby="sr-title" style="--glow:${s0.glow}">
+  return `<section class="sr" id="showroom" aria-labelledby="sr-title" style="--glow:${s0.glow}">
   <div class="sr__bg" aria-hidden="true"></div>
   <div class="sr__pin">
     <span class="sr__glow" aria-hidden="true"></span>
@@ -250,7 +248,7 @@ export function pathSection() {
       ['On the website', 'The same reviews, on the home page', 'The rating and what patients wrote sit on the site itself, one tap from Google.', shotImg(av, 'cover-2', { sizes: '330px', alt: 'Google reviews shown on the Alpha Vital Elite IV website' })],
       ['One tap away', 'The website gets the call', 'Hand-coded, fast on every phone, with the phone number and the screening one tap away.', shotImg(av, 'cover', { sizes: '330px', alt: 'Alpha Vital Elite IV website on a phone' })],
     ];
-    return `<section class="path sec sec--sheet t-paper" aria-labelledby="loop-title">
+    return `<section class="path sec t-paper" aria-labelledby="loop-title">
   <div class="wrap">
     <div class="head head--split">
       <p class="kicker">How the pieces connect</p>

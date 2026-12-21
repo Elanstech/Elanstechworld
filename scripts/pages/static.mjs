@@ -27,7 +27,7 @@ export const compareTable = () => `<div class="table-scroll" tabindex="0" role="
     </div>
     <p class="fine">Ranges reflect typical New York market pricing in 2026.</p>`;
 
-export const compareSection = ({ theme = '' } = {}) => `<section class="sec sec--sheet compare-sec${theme ? ` ${theme}` : ''}">
+export const compareSection = ({ theme = '' } = {}) => `<section class="sec compare-sec${theme ? ` ${theme}` : ''}">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">Side by side</p><h2 class="h-xl" data-rv="words">${words('Your four real options')}</h2><p class="lede">Each one is right for somebody. Here's how to tell which one is you.</p></div>
     ${compareTable()}
@@ -60,7 +60,7 @@ ${pageHero({
 
 ${oneStudioSection()}
 
-<section class="sec sec--sheet t-paper short-answer">
+<section class="sec t-paper short-answer">
   <div class="wrap">
     <div class="head"><p class="kicker">In one minute</p><h2 class="h-xl" data-rv="words">${words('The short answer')}</h2></div>
     <dl class="qa" data-rv="stagger">
@@ -69,7 +69,7 @@ ${oneStudioSection()}
   </div>
 </section>
 
-<section class="sec sec--sheet reasons">
+<section class="sec reasons">
   <div class="wrap">
     <div class="head"><p class="kicker">Don't take our word for it</p><h2 class="h-xl" data-rv="words">${words('Six reasons, and how to check each one')}</h2></div>
     <ol class="reason-list">
@@ -80,7 +80,7 @@ ${oneStudioSection()}
 
 ${compareSection({ theme: 't-paper' })}
 
-<section class="sec sec--sheet founder">
+<section class="sec founder">
   <div class="wrap founder__in">
     <div class="founder__mark" data-parallax="26"><img src="/assets/images/etw-logo-lg.webp" alt="Elan's Tech World logo" width="720" height="676" loading="lazy"></div>
     <div class="founder__text">
@@ -95,7 +95,7 @@ ${compareSection({ theme: 't-paper' })}
 
 ${reviewsSection()}
 
-<section class="sec sec--sheet areas">
+<section class="sec areas">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">Service area</p><h2 class="h-xl" data-rv="words">${words('Where we work')}</h2><p class="lede">Queens first, everywhere after. We're a subway ride from most clients and a video call from the rest.</p></div>
     <div class="areas__grid" data-rv="stagger">
@@ -147,7 +147,7 @@ ${pageHero({
     extra: `<div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/" data-magnet>Get your exact price<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}" data-magnet>${SITE.phone}</a></div>`,
   })}
 
-<section class="sec sec--sheet t-paper tiers-sec">
+<section class="sec t-paper tiers-sec">
   <div class="wrap">
     <div class="head"><p class="kicker">Websites</p><h2 class="h-xl" data-rv="words">${words('Two prices we can print')}</h2></div>
     <div class="tiers" data-rv="stagger">
@@ -163,7 +163,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="sec sec--sheet price-list">
+<section class="sec price-list">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">Everything else</p><h2 class="h-xl" data-rv="words">${words('How each service is priced')}</h2><p class="lede">We quote the rest after a free call, because a sign, a shoot and a monthly plan depend on what your business needs. The quote is fixed before work starts.</p></div>
     <ul class="plist" data-rv="stagger">
@@ -176,7 +176,7 @@ ${compareSection({ theme: 't-paper' })}
 
 ${vowSection()}
 
-<section class="home-faq sec sec--sheet t-paper">
+<section class="home-faq sec t-paper">
   <div class="wrap faq-split">
     <div class="faq-split__head"><p class="kicker">About the money</p><h2 class="h-l" data-rv="words">${words('Pricing questions')}</h2><p class="lede">Want a number today? Text Elan at <a href="${SITE.sms}">${SITE.phone}</a>.</p></div>
     ${faqs(PRICE_FAQS)}
@@ -211,7 +211,7 @@ ${pageHero({
     lede: 'A few lines is plenty. Elan replies personally, usually the same day.',
   })}
 
-<section class="sec sec--sheet t-paper contact">
+<section class="sec t-paper contact">
   <div class="wrap contact__in">
     <form class="form" id="contactForm" novalidate>
       <div class="form__row">
@@ -306,7 +306,7 @@ ${pageHero({
     lede: `Short version: we only collect what you send us, we use it to answer you and do the work, and we never sell it. Last updated ${updated}.`,
   })}
 
-<section class="sec sec--sheet t-paper legal">
+<section class="sec t-paper legal">
   <div class="wrap"><div class="legal__in">
     <h2>Who we are</h2>
     <p>${SITE.name} is a creative and digital studio in ${SITE.area}. This policy covers <a href="/">${SITE.origin.replace('https://', '')}</a>, our Instagram (${SITE.instagramHandle}) and Facebook pages, and the ads we run on Meta and Google. Questions go to <a href="mailto:${SITE.email}">${SITE.email}</a> or <a href="tel:${SITE.tel}">${SITE.phone}</a>.</p>

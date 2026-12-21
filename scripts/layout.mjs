@@ -243,13 +243,11 @@ export function footer() {
   const { services } = DATA;
   const year = new Date().getFullYear();
   const col = (title, items) => items.length ? `<nav aria-label="Footer: ${esc(title.toLowerCase())}"><h3>${esc(title)}</h3><ul>${items.map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul></nav>` : '';
-  const big = "Let's build it.";
-  return `<footer class="site-footer grain">
-  <div class="site-footer__glow" aria-hidden="true"></div>
+  return `<footer class="site-footer">
   <div class="wrap">
     <div class="site-footer__cta">
       <p class="kicker">Free 30-minute call · fixed quote after · no obligation</p>
-      <h2 class="h-mega site-footer__big" data-rv="chars">${big}</h2>
+      <h2 class="h-mega site-footer__big" data-rv="chars">Let's build it.</h2>
       <div class="site-footer__row">
         <p class="lede">Tell us what your business does and who you want to reach. Elan replies personally, usually the same day.</p>
         <div class="ctas">
@@ -275,14 +273,12 @@ export function footer() {
       ${col('Where we work', FOOT.areas)}
       ${col('Studio', [['/portfolio/', 'Work'], ['/pricing/', 'Pricing'], ['/whyus/', 'Why us'], ...(FOOT.guides.length ? [['/guides/', 'Guides']] : []), ['/contact/', 'Contact'], ['/privacy/', 'Privacy policy']])}
     </div>
-    <p class="site-footer__word" aria-hidden="true">${"Elan's Tech World".split('').map(c => `<span>${c === ' ' ? '&nbsp;' : esc(c)}</span>`).join('')}</p>
     <div class="site-footer__base">
       <p>© ${year} ${SITE.legalName}, doing business as Elan's Tech World (ETW). Every page of this site was written by hand.</p>
       <a href="#top">Back to top</a>
     </div>
   </div>
-</footer>
-<div class="cur" aria-hidden="true"><span class="cur__dot"></span></div>`;
+</footer>`;
 }
 
 export function scripts({ extra = '', landing = false } = {}) {
@@ -389,8 +385,7 @@ ${list.map(f => `  <details class="faq__item">
 </div>`;
 
 // Inner-page hero: breadcrumb, small label, a headline whose words rise (pure CSS), a lede and anything extra.
-export const pageHero = ({ kicker = '', title, lede = '', extra = '', crumbs = null, cls = '', size = 'h-mega', side = '' }) => `<section class="page-hero grain${cls ? ` ${cls}` : ''}${side ? ' page-hero--split' : ''}">
-  <div class="page-hero__glow" aria-hidden="true"></div>
+export const pageHero = ({ kicker = '', title, lede = '', extra = '', crumbs = null, cls = '', size = 'h-mega', side = '' }) => `<section class="page-hero${cls ? ` ${cls}` : ''}${side ? ' page-hero--split' : ''}">
   <div class="wrap page-hero__in">
     <div class="page-hero__main">
       ${crumbs ? `<nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([h, t]) => (h ? `<a href="${h}">${esc(t)}</a><span aria-hidden="true">/</span>` : `<span aria-current="page">${esc(t)}</span>`)).join('')}</nav>` : ''}
@@ -404,7 +399,7 @@ export const pageHero = ({ kicker = '', title, lede = '', extra = '', crumbs = n
 </section>`;
 
 // A project as a card: the client's home page, logo, name and place. Used on service, industry and area pages.
-export const workCard = p => `<a class="wcard" href="/portfolio/${p.slug}/" data-cursor="View" style="--tint:${p.tint || '#3d8bff'}">
+export const workCard = p => `<a class="wcard" href="/portfolio/${p.slug}/" style="--tint:${p.tint || '#3d8bff'}">
   <span class="wcard__shot"><img src="/assets/work/${p.slug}/hero-1440.webp" alt="${esc(p.name)} website, designed and built by Elan's Tech World" width="1440" height="940" loading="lazy" decoding="async"></span>
   <span class="wcard__row"><span class="wcard__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="" loading="lazy"></span><span class="wcard__t"><b>${esc(p.name)}</b><span>${esc(p.type)} · ${esc(p.location)}</span></span><i aria-hidden="true"></i></span>
 </a>`;

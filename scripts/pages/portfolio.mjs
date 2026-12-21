@@ -44,7 +44,7 @@ export function portfolioIndex() {
           </div>
           <span class="wt__logo${p.logoDark ? ' is-dark' : ''}"><img src="/assets/work/${p.slug}/logo-320.webp" alt="${esc(p.name)} logo" loading="lazy"></span>
         </header>
-        <a class="wt__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true" data-cursor="View">
+        <a class="wt__stage" href="/portfolio/${p.slug}/" tabindex="-1" aria-hidden="true">
         ${stage(p, { lazy: i > 0, trio: big, scale: big ? 'min(1180px, 92vw)' : '(min-width: 900px) min(600px, 46vw), 92vw' })}
         </a>
         <footer class="wt__foot">
@@ -82,12 +82,12 @@ ${pageHero({
 
 ${showroomSection()}
 
-<section class="wp sec sec--sheet t-night2" id="websites" aria-label="Websites">
+<section class="wp sec t-night2" id="websites" aria-label="Websites">
   <div class="wrap wp__grid">${allProjects.map(tile).join('')}
   </div>
 </section>
 
-${withGbp.length ? `<section class="gp sec sec--sheet" id="google" aria-labelledby="gp-title">
+${withGbp.length ? `<section class="gp sec" id="google" aria-labelledby="gp-title">
   <div class="wrap">
     <div class="head head--split">
       <p class="kicker">Google Business Profiles</p>
@@ -95,7 +95,7 @@ ${withGbp.length ? `<section class="gp sec sec--sheet" id="google" aria-labelled
       <p class="lede">A website is half of it. We also set up and look after the Google Business Profile — photos, hours, posts and reviews — so the business shows up on Maps when someone nearby is searching.</p>
     </div>
   </div>
-  <div class="gp__rail" id="gpRail" data-rail data-cursor="Drag" role="region" aria-label="Google Business Profiles — scroll sideways" tabindex="0">
+  <div class="gp__rail" id="gpRail" data-rail role="region" aria-label="Google Business Profiles — scroll sideways" tabindex="0">
     ${withGbp.map(p => `<figure class="gp__item" data-rail-item>
       <a href="/portfolio/${p.slug}/" aria-label="${esc(p.name)} case study">${device('iphone', shotImg(p, 'gbp', { sizes: '260px', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '280px' })}</a>
       <figcaption>${esc(p.name)}<span>${esc(p.location)}</span></figcaption>
@@ -185,7 +185,7 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  <section class="sec sec--sheet t-paper cs-story">
+  <section class="sec t-paper cs-story">
     <div class="wrap cs-story__in">
       <div>
         <p class="kicker">The brief</p>
@@ -199,7 +199,7 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  ${gallery.length ? `<section class="sec sec--sheet cs-gallery" aria-label="Screens">
+  ${gallery.length ? `<section class="sec cs-gallery" aria-label="Screens">
     <div class="wrap">
       <div class="head"><p class="kicker">Inside the site</p><h2 class="h-xl" data-rv="words">${words('Page by page')}</h2></div>
       <div class="shots">
@@ -211,7 +211,7 @@ export function caseStudy(p) {
     </div>
   </section>` : ''}
 
-  ${phones.length ? `<section class="sec sec--sheet t-night2 cs-phones" aria-label="On phones">
+  ${phones.length ? `<section class="sec t-night2 cs-phones" aria-label="On phones">
     <div class="wrap cs-phones__in">
       <div class="cs-phones__text">
         <p class="kicker">Phones first</p>
@@ -228,7 +228,7 @@ export function caseStudy(p) {
     </div>
   </section>` : ''}
 
-  ${gbp ? `<section class="sec sec--sheet t-paper cs-gbp" aria-labelledby="gbp-title">
+  ${gbp ? `<section class="sec t-paper cs-gbp" aria-labelledby="gbp-title">
     <div class="wrap cs-gbp__in">
       <div class="cs-gbp__phone" data-parallax="30">${device('iphone', shotImg(p, 'gbp', { sizes: '(min-width: 900px) 300px, 60vw', alt: `${p.name} Google Business Profile on Google Maps` }), { sizes: '(min-width: 900px) 320px, 64vw' })}</div>
       <div class="cs-gbp__text">
@@ -240,7 +240,7 @@ export function caseStudy(p) {
     </div>
   </section>` : ''}
 
-  ${p.logo ? `<section class="sec sec--sheet cs-logo" aria-labelledby="logo-title">
+  ${p.logo ? `<section class="sec cs-logo" aria-labelledby="logo-title">
     <div class="wrap cs-logo__in">
       <div class="cs-logo__text">
         <p class="kicker">Identity</p>
@@ -254,7 +254,7 @@ export function caseStudy(p) {
     </div>` : ''}
   </section>` : ''}
 
-  <section class="sec sec--sheet t-paper cs-brand" aria-labelledby="brand-title">
+  <section class="sec t-paper cs-brand" aria-labelledby="brand-title">
     <div class="wrap">
       <div class="head"><p class="kicker">Colour, type, build</p><h2 class="h-xl" id="brand-title" data-rv="words">${words('The brand system')}</h2></div>
       <div class="cs-brand__grid">
@@ -272,8 +272,8 @@ export function caseStudy(p) {
     </div>
   </section>
 
-  <nav class="cs-next sec sec--sheet" aria-label="Next project" style="--tint:${next.tint || '#3d8bff'}">
-    <a class="wrap cs-next__in" href="/portfolio/${next.slug}/" data-cursor="Next">
+  <nav class="cs-next sec" aria-label="Next project" style="--tint:${next.tint || '#3d8bff'}">
+    <a class="wrap cs-next__in" href="/portfolio/${next.slug}/">
       <span class="kicker">Next project</span>
       <span class="h-mega cs-next__name">${esc(next.name)}</span>
       <span class="cs-next__meta">${esc(next.type)}, ${esc(next.location)}</span>

@@ -95,25 +95,6 @@
     })();
   });
 
-  /* ── Hero wall: the pointer is a flashlight ── */
-  const wall = $('.wall');
-  if (wall && wall.closest('.hero') && fine && !reduced) {
-    const hero = wall.closest('.hero');
-    let tx = 62, ty = 38, x = 62, y = 38, raf = 0;
-    const tick = () => {
-      x += (tx - x) * .09; y += (ty - y) * .09;
-      wall.style.setProperty('--mx', `${x.toFixed(2)}%`);
-      wall.style.setProperty('--my', `${y.toFixed(2)}%`);
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > .05 ? requestAnimationFrame(tick) : 0;
-    };
-    hero.addEventListener('pointermove', e => {
-      const r = wall.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100;
-      wall.classList.add('is-live');
-      if (!raf) raf = requestAnimationFrame(tick);
-    });
-  }
-
   /* ── Text splitting for reveals (letters) ── */
   const splitChars = el => {
     if (el.dataset.split) return $$('.w > span', el);
@@ -215,38 +196,11 @@
     $$('[data-rv="light"]').forEach(el => gsap.to(splitLight(el), { opacity: 1, ease: 'none', stagger: .08, scrollTrigger: { trigger: el, start: 'top 82%', end: 'bottom 55%', scrub: .5 } }));
     // Pictures drift a little against the scroll.
     $$('[data-parallax]').forEach(el => { const k = parseFloat(el.dataset.parallax) || 40; gsap.fromTo(el, { y: k }, { y: -k, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } }); });
-    // Real numbers count up once (the real number is already in the HTML).
-    $$('[data-count]').forEach(el => {
-      const to = parseFloat(el.dataset.count), dec = +(el.dataset.dec || 0), o = { v: 0 };
-      gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', onUpdate: () => { el.textContent = o.v.toFixed(dec); }, onComplete: () => { el.textContent = to.toFixed(dec); }, scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
-    });
-
-    // Hero: the wall sinks back and the copy lifts as you scroll away.
-    if ($('.hero .wall')) {
-      gsap.to('.hero .wall', { yPercent: 14, scale: 1.14, opacity: .35, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
-      gsap.to('.hero__in', { yPercent: -10, opacity: .2, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
-    }
-
     // The reel opens from a rounded window to the full width of the screen as it arrives.
     const band = $('.band__frame');
     if (band) {
       mm.add('(min-width: 760px)', () => { gsap.fromTo(band, { clipPath: 'inset(0% 4% round 28px)' }, { clipPath: 'inset(0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: band, start: 'top 85%', end: 'top 12%', scrub: .4 } }); });
       gsap.fromTo($('.wall', band), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: band, start: 'top bottom', end: 'bottom top', scrub: true } });
-    }
-
-    // Ribbon: scroll faster and the type runs faster and leans.
-    const tracks = $$('.ribbon__track');
-    if (tracks.length) {
-      const rows = $$('.ribbon__row');
-      let vel = 0;
-      ScrollTrigger.create({ onUpdate: self => { vel = self.getVelocity(); } });
-      const skew = rows.map(r => gsap.quickTo(r, 'skewX', { duration: .5, ease: 'power3' }));
-      gsap.ticker.add(() => {
-        vel *= .9;
-        const rate = 1 + Math.min(7, Math.abs(vel) / 320);
-        tracks.forEach(t => { const a = t.getAnimations?.()[0]; if (a) a.playbackRate = rate; });
-        skew.forEach(s => s(clamp(vel / -260, -9, 9)));
-      });
     }
 
     // One studio: the five vendors are struck out one by one, then the list gives way to "One studio."
@@ -272,30 +226,6 @@
               .fromTo($('span', li), { opacity: 1 }, { opacity: .3 }, .2);
           });
           gsap.fromTo(big, { y: 0, yPercent: 112 }, { y: 0, yPercent: 0, duration: 1.1, stagger: .08, ease: 'expo.out', scrollTrigger: { trigger: end, start: 'top 86%', once: true } });
-        }
-      });
-    }
-
-    // Five vendors pull apart, collapse into one team, and the services fan out around it.
-    const merge = $('.merge');
-    if (merge) {
-      const vs = $$('.merge__v', merge), chips = $$('.merge__chip', merge), one = $('.merge__one', merge), beats = $$('.merge__beats li', merge);
-      const build = tl => tl
-        .fromTo(vs, { '--rad': '37%' }, { '--rad': '46%', rotate: i => (i % 2 ? 7 : -7), duration: .28, ease: 'power1.inOut' }, 0)
-        .to($('.merge__ring', merge), { rotate: 60, duration: 1, ease: 'none' }, 0)
-        .to(vs, { '--rad': '0%', rotate: 0, scale: .4, duration: .26, ease: 'power3.in', stagger: .02 }, .34)
-        .to(vs, { opacity: 0, duration: .06 }, .6)
-        .fromTo(one, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: .16, ease: 'back.out(1.8)' }, .6)
-        .fromTo($('.merge__ring--2', merge), { scale: .4, opacity: 0 }, { scale: 1, opacity: 1, duration: .2, ease: 'power2.out' }, .62)
-        .fromTo(chips, { '--rad': '0%', opacity: 0, scale: .4 }, { '--rad': '45%', opacity: 1, scale: 1, duration: .2, ease: 'back.out(1.4)', stagger: .012 }, .7)
-        .to({}, { duration: .08 });
-      mm.add({ big: '(min-width: 1000px) and (min-height: 620px)', small: '(max-width: 999px), (max-height: 619px)' }, ctx => {
-        if (ctx.conditions.big) {
-          const mark = p => beats.forEach((b, i) => b.classList.toggle('is-on', i === (p < .3 ? 0 : p < .6 ? 1 : 2)));
-          build(gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: merge, start: 'top top', end: 'bottom bottom', scrub: .6, onUpdate: self => mark(self.progress) } }));
-        } else {
-          beats.forEach(b => b.classList.add('is-on'));
-          build(gsap.timeline({ scrollTrigger: { trigger: $('.merge__stage', merge), start: 'top 72%', once: true } })).timeScale(.3);
         }
       });
     }
@@ -346,54 +276,13 @@
       }
     }
 
-    // Recent work: on desktop the page's own scroll pulls the reel sideways.
-    const reel = $('.reel');
-    if (reel) {
-      const rail = $('.reel__rail', reel), track = $('.reel__track', reel), bar = $('.reel__bar', reel);
-      mm.add('(min-width: 1024px) and (min-height: 640px)', () => {
-        reel.classList.add('is-pinned');
-        rail.scrollLeft = 0;
-        const dist = () => Math.max(0, track.scrollWidth - rail.clientWidth);
-        const size = () => { reel.style.height = `${innerHeight + dist()}px`; };
-        size();
-        gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: reel, start: 'top top', end: () => `+=${dist()}`, scrub: .6, invalidateOnRefresh: true, onRefreshInit: size, onUpdate: self => bar?.style.setProperty('--p', Math.max(.04, self.progress).toFixed(4)) } });
-        const onFocus = e => {
-          const item = e.target.closest('[data-rail-item]');
-          rail.scrollLeft = 0;
-          if (!item) return;
-          const top = reel.getBoundingClientRect().top + scrollY;
-          const y = top + clamp(item.offsetLeft - $$('[data-rail-item]', rail)[0].offsetLeft, 0, dist());
-          (window.__lenis ? window.__lenis.scrollTo(y, { immediate: true }) : scrollTo(0, y));
-        };
-        rail.addEventListener('focusin', onFocus);
-        return () => { rail.removeEventListener('focusin', onFocus); reel.classList.remove('is-pinned'); reel.style.height = ''; gsap.set(track, { clearProps: 'transform' }); };
-      });
-    }
-
     // Device line-ups: the MacBook settles first, then the iPhones step in front of it.
     $$('.stage').forEach(st => {
-      if (st.closest('.reel.is-pinned')) return;
       const mac = $('.dev--macbook', st), phones = $$('.dev--duo-open, .dev--duo', st);
       const tl = gsap.timeline({ scrollTrigger: { trigger: st, start: 'top 92%', once: true } });
       tl.from(mac, { y: 46, opacity: 0, scale: .97, duration: 1.2, ease: 'expo.out' });
       if (phones.length) tl.from(phones, { y: 70, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12 }, '<.18');
     });
-
-    // It all works together: the orbit draws, each piece lights up in turn.
-    const loop = $('[data-loop]');
-    if (loop) {
-      const nodes = $$('.loop__node', loop);
-      mm.add({ big: '(min-width: 1000px)', small: '(max-width: 999px)' }, ctx => {
-        if (ctx.conditions.big) {
-          loop.style.setProperty('--draw', 100);
-          gsap.fromTo(nodes, { opacity: 0, scale: .9 }, { opacity: 1, scale: 1, duration: .9, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: loop, start: 'top 78%', once: true } });
-          ScrollTrigger.create({ trigger: loop, start: 'top 70%', end: 'center 45%', scrub: .5, onUpdate: self => { loop.style.setProperty('--draw', (100 - self.progress * 100).toFixed(2)); nodes.forEach((n, i) => n.classList.toggle('is-on', self.progress >= i * .25 + .04)); } });
-        } else {
-          nodes.forEach(n => ScrollTrigger.create({ trigger: n, start: 'top 72%', end: 'bottom 40%', toggleClass: 'is-on' }));
-          gsap.fromTo(nodes, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: loop, start: 'top 82%', once: true } });
-        }
-      });
-    }
 
     // Process: the line draws through the four steps and each one switches on as it is reached.
     $$('[data-how]').forEach(how => {
@@ -401,19 +290,6 @@
       how.style.setProperty('--p', 0);
       ScrollTrigger.create({ trigger: how, start: 'top 78%', end: 'bottom 62%', scrub: .5, onUpdate: self => { how.style.setProperty('--p', self.progress.toFixed(4)); steps.forEach((s, i) => s.classList.toggle('is-on', self.progress >= i / steps.length + .02)); } });
     });
-
-    // The seal lands like a stamp.
-    $$('[data-stamp]').forEach(el => gsap.from(el, { scale: 2.6, opacity: 0, rotate: 40, duration: .65, ease: 'back.out(1.5)', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
-
-    // Review cards tip a little as the next one slides over.
-    $$('.rv__card').forEach((card, i, all) => {
-      if (i === all.length - 1) return;
-      gsap.to(card, { scale: .94, ease: 'none', scrollTrigger: { trigger: all[i + 1], start: 'top 80%', end: 'top 20%', scrub: true } });
-    });
-
-    // Footer wordmark: letters rise one by one.
-    const word = $$('.site-footer__word span');
-    if (word.length) gsap.from(word, { yPercent: 110, duration: 1.2, ease: 'expo.out', stagger: .035, scrollTrigger: { trigger: '.site-footer__word', start: 'top 98%', once: true } });
 
     if (fine) {
       // Buttons lean toward the pointer.
@@ -431,22 +307,6 @@
         card.addEventListener('pointermove', e => { const r = card.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 9); rx(((e.clientY - r.top) / r.height - .5) * -7); card.style.setProperty('--px', `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`); card.style.setProperty('--py', `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`); });
         card.addEventListener('pointerleave', () => { rx(0); ry(0); });
       });
-      // The pointer grows into a label over the work.
-      const cur = $('.cur');
-      if (cur) {
-        root.classList.add('has-cursor');
-        const dot = $('.cur__dot', cur);
-        const cx = gsap.quickTo(cur, 'x', { duration: .35, ease: 'power3' });
-        const cy = gsap.quickTo(cur, 'y', { duration: .35, ease: 'power3' });
-        addEventListener('pointermove', e => { cx(e.clientX); cy(e.clientY); }, { passive: true });
-        document.addEventListener('pointerover', e => {
-          const t = e.target.closest?.('[data-cursor]');
-          const on = !!t && !e.target.closest('a.btn, button');
-          cur.classList.toggle('is-on', on);
-          if (on) { dot.textContent = t.dataset.cursor; cur.classList.toggle('is-drag', t.dataset.cursor === 'Drag'); }
-        });
-        document.addEventListener('pointerleave', () => cur.classList.remove('is-on'));
-      }
     }
 
     addEventListener('load', () => ScrollTrigger.refresh());
@@ -618,7 +478,7 @@
 
   /* ── Sideways scenes: start loading their pictures a screen early, so nothing slides in blank ── */
   if ('IntersectionObserver' in window) {
-    $$('.reel, .gp, .sv').forEach(sec => {
+    $$('.gp, .sv, .picks, .path').forEach(sec => {
       const io = new IntersectionObserver(es => {
         if (!es.some(e => e.isIntersecting)) return;
         io.disconnect();

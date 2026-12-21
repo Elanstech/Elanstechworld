@@ -35,11 +35,11 @@ ${pageHero({
     extra: `<nav class="jump" aria-label="Service groups">${groups.map(g => `<a href="#${gid(g)}">${esc(g)}</a>`).join('')}</nav>`,
   })}
 
-${groups.map((g, gi) => `<section class="sec sec--sheet svc-group${gi % 2 ? '' : ' t-paper'}" id="${gid(g)}">
+${groups.map((g, gi) => `<section class="sec svc-group${gi % 2 ? '' : ' t-paper'}" id="${gid(g)}">
   <div class="wrap">
     <div class="head"><p class="kicker">Group ${gi + 1} of ${groups.length}</p><h2 class="h-xl" data-rv="words">${words(g)}</h2></div>
     <ul class="srows">
-      ${services.filter(s => s.group === g).map(s => `<li><a class="srow" href="/services/${s.slug}/" data-cursor="Open">
+      ${services.filter(s => s.group === g).map(s => `<li><a class="srow" href="/services/${s.slug}/">
         <span class="srow__n">${String(++n).padStart(2, '0')}</span>
         <span class="srow__txt">
           <span class="srow__name">${esc(s.name)}</span>
@@ -53,7 +53,7 @@ ${groups.map((g, gi) => `<section class="sec sec--sheet svc-group${gi % 2 ? '' :
   </div>
 </section>`).join('\n')}
 
-<section class="sec sec--sheet bundles${groups.length % 2 ? '' : ' t-paper'}">
+<section class="sec bundles${groups.length % 2 ? '' : ' t-paper'}">
   <div class="wrap">
     <div class="head head--split">
       <p class="kicker">Starting points</p>
@@ -70,7 +70,7 @@ ${pathSection()}
 
 ${processSection()}
 
-<section class="home-faq sec sec--sheet t-paper">
+<section class="home-faq sec t-paper">
   <div class="wrap faq-split">
     <div class="faq-split__head"><p class="kicker">Before you ask</p><h2 class="h-l" data-rv="words">${words('Questions about services')}</h2></div>
     ${faqs(qs)}
@@ -130,7 +130,7 @@ ${pageHero({
     side: `<div class="svc-hero__vis" data-parallax="24">${pane(s)}</div>`,
   })}
 
-<section class="sec sec--sheet t-paper svc-detail">
+<section class="sec t-paper svc-detail">
   <div class="wrap svc-detail__in">
     <div class="svc-detail__body">
       <p class="kicker">What it is</p>
@@ -143,7 +143,7 @@ ${pageHero({
   </div>
 </section>
 
-${(s.photos || []).length ? `<section class="sec sec--sheet svc-photo">
+${(s.photos || []).length ? `<section class="sec svc-photo">
   <div class="wrap svc-photo__grid${s.photos.length > 1 ? ' is-multi' : ''}">
     ${s.photos.map((ph, k) => `<figure class="svc-photo__fig${ph.contain ? ' is-shot' : ''}${k === 0 ? ' is-lead' : ''}" data-rv="clip">
       <img src="${ph.src}" alt="${esc(ph.alt)}" width="${ph.w || 1600}" height="${ph.h || 1066}" loading="lazy" decoding="async">
@@ -152,7 +152,7 @@ ${(s.photos || []).length ? `<section class="sec sec--sheet svc-photo">
   </div>
 </section>` : ''}
 
-${work.length ? `<section class="sec sec--sheet svc-work">
+${work.length ? `<section class="sec svc-work">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">Proof</p><h2 class="h-xl" data-rv="words">${words('See it in our work')}</h2><p class="lede">Real clients, live sites. Open any of them for the full story.</p></div>
     <div class="wcards" data-rv="stagger">
@@ -163,14 +163,14 @@ ${work.length ? `<section class="sec sec--sheet svc-work">
 
 ${vowSection()}
 
-<section class="home-faq sec sec--sheet t-paper svc-faq">
+<section class="home-faq sec t-paper svc-faq">
   <div class="wrap faq-split">
     <div class="faq-split__head"><p class="kicker">Straight answers</p><h2 class="h-l" data-rv="words">${words(`${s.menu} questions`)}</h2><p class="lede">Something else? Text Elan at <a href="${SITE.sms}">${SITE.phone}</a>.</p></div>
     ${faqs(s.faqs)}
   </div>
 </section>
 
-<section class="sec sec--sheet svc-related">
+<section class="sec svc-related">
   <div class="wrap">
     <div class="head"><p class="kicker">Next</p><h2 class="h-xl" data-rv="words">${words('Pairs well with')}</h2></div>
     <ul class="srows">

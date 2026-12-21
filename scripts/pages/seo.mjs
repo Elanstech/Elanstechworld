@@ -124,7 +124,7 @@ ${pageHero({
     title: 'Built for your trade',
     lede: 'Every trade has its own rules: what a patient needs to see, what a board allows, what a renter looks for. These are the kinds of New York businesses we have built for, with the work to show for it.',
   })}
-<section class="sec sec--sheet t-paper">
+<section class="sec t-paper">
   <div class="wrap">
     <ul class="srows">
       ${INDUSTRIES.map((x, i) => `<li><a class="srow srow--mini" href="/industries/${x.slug}/"><span class="srow__n">${String(i + 1).padStart(2, '0')}</span><span class="srow__txt"><span class="srow__name">${esc(x.menu)}</span><span class="srow__blurb">${esc(x.lede)}</span><span class="srow__go">${x.projects.length} projects · see them<i aria-hidden="true"></i></span></span></a></li>`).join('\n      ')}
@@ -161,7 +161,7 @@ ${pageHero({
     extra: `<div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/" data-magnet>Book a free call<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}" data-magnet>${SITE.phone}</a></div>`,
   })}
 
-<section class="sec sec--sheet t-paper">
+<section class="sec t-paper">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">What goes on the page</p><h2 class="h-xl" data-rv="words">${words('What this kind of site has to do')}</h2><p class="lede">Each point below is something we have already built for a client in this trade.</p></div>
     <ol class="reason-list reason-list--2">
@@ -170,7 +170,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="sec sec--sheet">
+<section class="sec">
   <div class="wrap">
     <div class="head head--split"><p class="kicker">The work</p><h2 class="h-xl" data-rv="words">${words('Built for this trade')}</h2><p class="lede">Real clients with live sites. Open any of them for the full case study.</p></div>
     <div class="cases">
@@ -187,7 +187,7 @@ ${pageHero({
   </div>
 </section>
 
-<section class="sec sec--sheet t-tint">
+<section class="sec t-tint">
   <div class="wrap">
     <div class="head"><p class="kicker">Usually paired with</p><h2 class="h-xl" data-rv="words">${words('What these clients hire us for')}</h2></div>
     <ul class="srows">
@@ -198,7 +198,7 @@ ${pageHero({
 
 ${vowSection()}
 
-<section class="home-faq sec sec--sheet t-paper">
+<section class="home-faq sec t-paper">
   <div class="wrap faq-split">
     <div class="faq-split__head"><p class="kicker">Straight answers</p><h2 class="h-l" data-rv="words">${words('Questions from this trade')}</h2><p class="lede">Something else? Text Elan at <a href="${SITE.sms}">${SITE.phone}</a>.</p></div>
     ${faqs(x.faqs)}
@@ -270,7 +270,7 @@ ${pageHero({
     title: 'New York, by area',
     lede: 'Our one office is in Rego Park, Queens. We work across the five boroughs and Long Island, in person or over video. These pages show the clients we built for in each area.',
   })}
-<section class="sec sec--sheet t-paper">
+<section class="sec t-paper">
   <div class="wrap">
     <ul class="srows">
       ${AREAS.map((a, i) => `<li><a class="srow srow--mini" href="/areas/${a.slug}/"><span class="srow__n">0${i + 1}</span><span class="srow__txt"><span class="srow__name">${esc(a.menu)}</span><span class="srow__blurb">${esc(a.lede)}</span><span class="srow__go">${a.groups.reduce((n, g) => n + g[1].length, 0)} projects · see them<i aria-hidden="true"></i></span></span></a></li>`).join('\n      ')}
@@ -305,7 +305,7 @@ ${pageHero({
     extra: `<div class="ctas"><a class="btn btn--sun btn--lg" href="/contact/" data-magnet>Book a free call<i aria-hidden="true"></i></a><a class="btn btn--line btn--lg" href="tel:${SITE.tel}" data-magnet>${SITE.phone}</a></div>`,
   })}
 
-${a.groups.map(([place, slugs], gi) => `<section class="sec sec--sheet${gi % 2 ? '' : ' t-paper'}">
+${a.groups.map(([place, slugs], gi) => `<section class="sec${gi % 2 ? '' : ' t-paper'}">
   <div class="wrap">
     <div class="head"><p class="kicker">${slugs.length} ${slugs.length === 1 ? 'project' : 'projects'}</p><h2 class="h-xl" data-rv="words">${words(place)}</h2></div>
     <div class="wcards" data-rv="stagger">
@@ -314,7 +314,7 @@ ${a.groups.map(([place, slugs], gi) => `<section class="sec sec--sheet${gi % 2 ?
   </div>
 </section>`).join('\n')}
 
-<section class="sec sec--sheet t-tint">
+<section class="sec t-tint">
   <div class="wrap">
     <div class="head"><p class="kicker">Working together</p><h2 class="h-xl" data-rv="words">${words('What working nearby looks like')}</h2></div>
     <dl class="qa" data-rv="stagger">
@@ -421,7 +421,7 @@ ${pageHero({
     title: 'Guides',
     lede: 'The questions New York business owners ask us most, answered the way we would answer them on a call: the short answer first, then the reasoning.',
   })}
-<section class="sec sec--sheet t-paper">
+<section class="sec t-paper">
   <div class="wrap">
     <ul class="srows">
       ${GUIDES.map((g, i) => `<li><a class="srow srow--mini" href="/guides/${g.slug}/"><span class="srow__n">0${i + 1}</span><span class="srow__txt"><span class="srow__name">${esc(g.h1)}</span><span class="srow__blurb">${esc(g.answer)}</span><span class="srow__go">Read the guide<i aria-hidden="true"></i></span></span></a></li>`).join('\n      ')}
@@ -465,7 +465,7 @@ ${pageHero({
     lede: `By ${esc(SITE.founder)}, founder of Elan's Tech World · Updated December 20, 2026`,
   })}
 
-<article class="sec sec--sheet t-paper guide">
+<article class="sec t-paper guide">
   <div class="wrap guide__in">
     <aside class="guide__side">
       <nav aria-label="In this guide"><p class="kicker">In this guide</p><ol>${g.sections.map(([t]) => `<li><a href="#${id(t)}">${esc(t)}</a></li>`).join('')}</ol></nav>
